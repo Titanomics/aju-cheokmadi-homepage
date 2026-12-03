@@ -2,7 +2,7 @@
  * 2026-11-29 — 워드프레스 안 예약 작업(aju-core Jobs): GitHub Actions(column-sync.yml 매시 · consult-retention.yml 매일 03:40) 대신 WP-Cron.
  * - 예약 2개가 등록돼 있다(상담 03:40 KST daily · 칼럼 10:10/22:10 KST twicedaily) — 관리 화면 표에 다음 예정·마지막 실행·결과
  * - 칼럼 미리보기(운영 설정 ajoutntn, 게시 꺼짐): [지금 실행] → 올릴 후보 11건(도구 cli.test 의 같은 사본 결과와 같은 수) · 글 페이지 요청 0
- * - 실제 WP-Cron 경로: 예약을 지금으로 당기고 /wp-cron.php → 칼럼 게시(사본 글 1편) · 다시 돌리면 0(중복 0) · 기록 via = 예약
+ * - 실제 WP-Cron 경로: 예약을 지금으로 당기고 /wp-cron.php → 칼럼 게시(사본 글 2편, 정형외과 단어 허용) · 다시 돌리면 0(중복 0) · 기록 via = 예약
  * - 수집 판정: RSS 빈 응답·500 이면 "실패"(0건으로 치지 않음)
  * - 칼럼 자동 게시 켜기·끄기(관리 화면) · 직원 알림판 위젯 "자동 작업"(보기만, 설정 화면 403)
  * 네이버 요청은 로컬 전용 dev/mu-plugins/aju-column-fixtures.php 가 사본으로 답한다(실제 네이버 0).
@@ -13,7 +13,6 @@ import { login, publicView, restDelete, restGet, restPost, type Actor } from './
 test.describe.configure({ mode: 'serial' });
 
 const COLUMNS = 'aju_column_sync';
-const BLOG = { blogId: 'ajoutntn', rss: 'https://rss.blog.naver.com/ajoutntn.xml', allowCategories: ['비수술통증치료'], excludeLogNos: [] };
 const kst = (ts: number) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ts * 1000));
 
 let admin: Actor;
@@ -103,33 +102,41 @@ test('칼럼 미리보기(운영 설정 ajoutntn · 게시 꺼짐) — [지금 �
 
 test('WP-Cron 경로 — 예약을 지금으로 당기고 /wp-cron.php → 사본 있는 글 게시(사본 없는 글은 실패 기록) · 다시 돌리면 새 글 0 · /columns/ 에 보임', async ({ baseURL }) => {
   test.setTimeout(400_000);
-  // 사본이 있는 글 2편은 RSS 의 최신 글 — 한 번에 다 보도록 한도를 늘린다(운영 기본 10건).
-  await setup({ reset: true, config: { ...BLOG, runLimit: 40, runPauseMs: 0 }, publish: true });
-  const first = await runByCron(baseURL!, COLUMNS);
-  expect(first.via).toBe('cron');
-  // 사본이 있는 글만 올라가고(1편 이상) 사본 없는 글은 실패로 기록된다.
-  expect(first.summary, first.summary).toMatch(/새로 올림 [1-9]\d*/);
-  expect(first.summary).toMatch(/실패 [1-9]\d*/);
-  expect(first.state, '실패한 글이 있으면 결과 = 실패(화면에 빨리 보이게)').toBe('fail');
-  const posts = await restGet(admin, `/wp/v2/posts?per_page=100&context=edit&status=publish,draft,pending`);
-  const made = (posts.body as any[]).filter((p) => p.meta?.aju_naver_log_no === '224102670359');
-  expect(made, '원문 번호 224102670359 글 1개').toHaveLength(1);
+  const sourceIds = ['224102670359', '224113058273'];
   try {
+    // 운영의 허용 분류를 그대로 쓰고 한도·대기만 바꾼다. 사본 2편은 서로 다른 분류다.
+    await setup({ reset: true, config: { runLimit: 40, runPauseMs: 0 }, publish: true });
+    const first = await runByCron(baseURL!, COLUMNS);
+    expect(first.via).toBe('cron');
+    // 12/4 결정: '정형외과'가 든 제목도 허용해 사본 2편 모두 게시한다. 다른 금지 표현 검사는 유지한다.
+    expect(first.summary, first.summary).toContain('새로 올림 2');
+    expect(first.summary).toMatch(/실패 [1-9]\d*/);
+    expect(first.state, '실패한 글이 있으면 결과 = 실패(화면에 빨리 보이게)').toBe('fail');
+    const posts = await restGet(admin, `/wp/v2/posts?per_page=100&context=edit&status=publish,draft,pending`);
+    const made = (posts.body as any[]).filter((p) => sourceIds.includes(p.meta?.aju_naver_log_no));
+    expect(made.map(p => p.meta.aju_naver_log_no).sort(), '정형외과 제목을 포함한 사본 글 2편').toEqual(sourceIds);
     const list = await publicView(baseURL!, new URL('/columns/', baseURL!).href);
-    expect(list.html).toContain(new URL(made[0].link).pathname);
-    const detail = await publicView(baseURL!, made[0].link);
-    expect(detail.status).toBe(200);
-    expect(detail.html, '네이버 사진 주소 직접 연결 0').not.toMatch(/pstatic\.net/);
+    for (const p of made) {
+      expect(list.html).toContain(new URL(p.link).pathname);
+      const detail = await publicView(baseURL!, p.link);
+      expect(detail.status).toBe(200);
+      expect(detail.html, '네이버 사진 주소 직접 연결 0').not.toMatch(/pstatic\.net/);
+    }
 
     const second = await runByCron(baseURL!, COLUMNS);
     expect(second.summary, second.summary).toContain('새로 올림 0');
     expect(second.state, '실패 글은 24시간 안 다시 묻지 않음 → 이번엔 실패 0').toBe('ok');
     const again = await restGet(admin, `/wp/v2/posts?per_page=100&context=edit&status=publish,draft,pending`);
-    expect((again.body as any[]).filter((p) => p.meta?.aju_naver_log_no === '224102670359')).toHaveLength(1);
+    expect((again.body as any[]).filter((p) => sourceIds.includes(p.meta?.aju_naver_log_no))).toHaveLength(2);
     const next = (await jobs()).next[COLUMNS] as number;
     expect(next, '돈 뒤 다음 예약은 미래(12시간 뒤)').toBeGreaterThan(Date.now() / 1000);
   } finally {
-    for (const p of made) expect((await restDelete(admin, `/wp/v2/posts/${p.id}?force=true`)).status).toBe(200);
+    // 앞쪽 검증이 실패해도 이 시험이 올린 글을 남기지 않는다.
+    const left = await restGet(admin, `/wp/v2/posts?per_page=100&context=edit&status=publish,draft,pending`);
+    expect(left.status).toBe(200);
+    for (const p of (left.body as any[]).filter((p) => sourceIds.includes(p.meta?.aju_naver_log_no))) {
+      expect((await restDelete(admin, `/wp/v2/posts/${p.id}?force=true`)).status).toBe(200);
+    }
     await setup({ reset: true, config: null, publish: false, reschedule: true });
   }
 });

@@ -254,8 +254,11 @@ describe('홈 제목·홈 쪽 나눔', () => {
 
   it('홈에 rel=next → 실패 home-paged, 다른 목록의 rel=next 는 통과', async () => {
     const r = await run({ pages: { '/': { body: `<link rel="next" href="${BASE}/page/2/" /><p>홈 본문 <a href="/spine/height/">목디스크 안내</a></p>` } } });
-    expect(checksOf(fails(r))).toEqual(['home-paged']);
-    const ok = await run({ pages: { '/notices/': { body: `<link rel="next" href="${BASE}/notices/page/2/" /><p>목록</p>` } } });
+    expect(checksOf(fails(r))).toEqual(['home-paged', 'link']);
+    const ok = await run({
+      pages: { '/notices/': { body: `<link rel="next" href="${BASE}/notices/page/2/" /><p>목록</p>` } },
+      override: { '/notices/page/2/': { status: 200, type: 'text/plain', body: '목록 2쪽' } },
+    });
     expect(fails(ok)).toEqual([]);
   });
 

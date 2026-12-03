@@ -162,7 +162,7 @@ export function normalizeUrl(href: string, base: string): string | null {
   }
 }
 
-/** 문서의 모든 <a href> 중 같은 호스트(스킴 무관)의 주소. tel:·mailto:·#조각만·바깥 주소는 뺀다. */
+/** 내부 <a>와 <link>(RSS·Atom·canonical·next·prev)를 수집한다. 스타일·API·외부 주소는 제외한다. */
 export function internalLinks(html: string, pageUrl: string, origin: string): string[] {
   const host = new URL(origin).host;
   const out = new Set<string>();
@@ -170,6 +170,14 @@ export function internalLinks(html: string, pageUrl: string, origin: string): st
     const href = attrs(tag).href;
     if (href === undefined || href.trim() === '' || href.trim().startsWith('#')) continue;
     const u = normalizeUrl(href.trim(), pageUrl);
+    if (u && new URL(u).host === host) out.add(u);
+  }
+  for (const tag of tags(stripNonVisible(html), 'link')) {
+    const a = attrs(tag);
+    const rel = (a.rel ?? '').toLowerCase().split(/\s+/);
+    const feed = rel.includes('alternate') && /rss|atom/i.test(a.type ?? '');
+    if (!feed && !rel.some((r) => ['canonical', 'next', 'prev'].includes(r))) continue;
+    const u = a.href?.trim() ? normalizeUrl(a.href.trim(), pageUrl) : null;
     if (u && new URL(u).host === host) out.add(u);
   }
   return [...out];

@@ -4,11 +4,11 @@
  * Slug: aju/home-hero
  * Categories: aju
  * Inserter: no
- * Description: 글자 이미지 없이 HTML 글자. 첫 줄 = H1(병원 이름), 다음 = 병원 정의 한 문장(aju/clinic-definition — config/clinic.php). 슬로건 = 병원 기획안의 대안 문구(설계서 §3). 사진 = 진료실의 원장(병원 제공 사진).
+ * Description: 글자 이미지 없이 HTML 글자. 첫 줄 = H1(병원 이름), 다음 = 병원 정의 한 문장(aju/clinic-definition — config/clinic.php). 슬로건·뒷모습 상담 사진 = 2026-12-04 대표 승인(얼굴·개인정보 없음, A27A2680 원본 그대로).
  */
 
 defined( 'ABSPATH' ) || exit;
-$aju_img = esc_url( get_theme_file_uri( 'assets/img/doctors/park-kwangho-desk.webp' ) );
+$aju_img = esc_url( get_theme_file_uri( 'assets/img/doctors/park-kwangho-consultation.jpg' ) );
 ?>
 <!-- wp:group {"tagName":"section","className":"aju-section aju-home-hero","layout":{"type":"default"}} -->
 <section class="wp-block-group aju-section aju-home-hero"><!-- wp:group {"tagName":"div","className":"aju-hero","layout":{"type":"default"}} -->
@@ -39,7 +39,7 @@ $aju_img = esc_url( get_theme_file_uri( 'assets/img/doctors/park-kwangho-desk.we
 <!-- /wp:group -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"aju-hero__media"} -->
-<figure class="wp-block-image size-full aju-hero__media"><img src="<?php echo $aju_img; // phpcs:ignore WordPress.Security.EscapeOutput -- esc_url 위 ?>" alt="진료실 책상에 앉은 박광호 대표원장"/></figure>
+<figure class="wp-block-image size-full aju-hero__media"><img src="<?php echo $aju_img; // phpcs:ignore WordPress.Security.EscapeOutput -- esc_url 위 ?>" alt="환자에게 자료를 보며 설명하는 박광호 대표원장"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

@@ -1,5 +1,11 @@
 [
  {
+  "file": "doctors/park-kwangho-consultation.jpg",
+  "sha256": "e1574a46aee483302088a4121e620ebe46594e40fdc91b16acd552a55c4689e3",
+  "approved_on": "2026-12-04",
+  "basis": "대표 승인: 얼굴·개인정보가 안 보이는 뒷모습 환자 사진 그대로 사용. A27A2680.jpg 상담 장면을 눈으로 확인하고 원본과 같은 바이트로 복사"
+ },
+ {
   "file": "doctors/park-kwangho-coat.webp",
   "sha256": "9a8896be638831d1341f51fd2a893993f822850b7959a0ca7d17a6d528106e08",
   "approved_on": "2026-12-03",

@@ -60,6 +60,13 @@ describe('CLI', () => {
     expect(t.out.join('\n')).toContain('실패 1');
   });
 
+  it('옛 주소 검증 실패도 종료 1과 보고서에 포함한다', async () => {
+    const t = io(tmp());
+    expect(await main([BASE], { ...t.io, redirects: ['/missing-old'] })).toBe(1);
+    expect(t.out.join('\n')).toContain('옛 주소 1개');
+    expect(t.out.join('\n')).toContain('old-url');
+  });
+
   it.each([[[]], [['ftp://example.com']], [['example.com']], [['https://user:pw@example.com']], [['https://example.com/?a=1']], [[BASE, 'extra']]])(
     '잘못된 인자 %j → 2, 요청 0',
     async (argv) => {

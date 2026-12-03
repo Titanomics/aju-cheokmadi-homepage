@@ -3,10 +3,20 @@
  * 종료 코드: 0 = 실패 0(경고는 있어도 됨) · 1 = 실패 있음 · 2 = 잘못된 인자(요청 0).
  * 읽기(GET)만 하므로 인증·관문이 없다. 대상: http(s) 절대 주소(사용자 정보·쿼리·조각 없음). 운영 주소 실행은 대표가 한다(runbook).
  */
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runVerify } from './crawl';
 import { toMarkdown, writeReport } from './report';
+
+/** 404 이후 적용되는 옛 주소 목록도 빠짐없이 검사한다. 쿼리 조건은 그대로 붙인다. */
+export function oldUrls(): string[] {
+  const csv = readFileSync(new URL('../../../wp-content/plugins/aju-core/config/redirects.csv', import.meta.url), 'utf8');
+  return csv.split(/\r?\n/).slice(1).filter((l) => l.trim()).map((line) => {
+    const [from, query] = line.split(',').map((value) => value.trim());
+    return from + (!query || query === '*' ? '' : `?${query}`);
+  });
+}
 
 const USAGE = '사용법: pnpm verify http://127.0.0.1:9413  (운영: pnpm verify https://사이트주소)';
 
@@ -27,7 +37,7 @@ export function parseTarget(input: string | undefined): string {
 
 export async function main(
   argv: string[],
-  io: { cwd: string; log: (s: string) => void; error: (s: string) => void; fetchImpl?: typeof fetch; now?: () => Date } = {
+  io: { cwd: string; log: (s: string) => void; error: (s: string) => void; fetchImpl?: typeof fetch; now?: () => Date; redirects?: string[] } = {
     cwd: process.cwd(),
     log: (s) => console.log(s),
     error: (s) => console.error(s),
@@ -43,7 +53,9 @@ export async function main(
   }
   const now = io.now ?? (() => new Date());
   io.log(`검증 시작: ${base}`);
-  const r = await runVerify(base, { fetchImpl: io.fetchImpl, log: io.log, now });
+  // 가짜 사이트 시험은 별도 목록을 주고, 실제 실행은 CSV 전체를 검사한다.
+  const redirects = io.redirects ?? (io.fetchImpl ? [] : oldUrls());
+  const r = await runVerify(base, { fetchImpl: io.fetchImpl, log: io.log, now, redirects });
   const files = writeReport(r, join(io.cwd, 'reports'), now());
   const md = toMarkdown(r, 50);
   io.log(md.split('\n## 쪽')[0]);

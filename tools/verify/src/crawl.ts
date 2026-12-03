@@ -2,7 +2,7 @@
  * 크롤러 눈 수집(Task 14) — 쿠키 없는 익명 GET, 자바스크립트 없음, 리다이렉트는 따라가지 않고 그대로 기록.
  *
  * 순서: robots.txt → llms.txt → 사이트맵 색인(하위 사이트맵까지) → RSS(/feed/) → 없는 주소(404 확인) → 홈 /page/2/(홈으로 301 또는 404 — 2026-11-26) →
- *   [사이트맵 전 URL + llms 링크 + 홈]에서 시작해, 받은 HTML 쪽마다 내부 링크(머리 메뉴·본문·CTA·바닥글 <a href> 전부)를 따라간다.
+ *   [사이트맵 전 URL + llms 링크 + 홈]에서 시작해, HTML의 <a>·head <link>(RSS·canonical·next·prev)를 따라간다. 옛 주소 목록은 301 → 200을 따로 확인한다.
  *   - 같은 호스트만. robots.txt 의 `User-agent: *` 그룹이 막은 주소(상담 글쓰기·관리자 등)는 요청하지 않는다(건너뜀 수만 센다).
  *   - 모든 내부 링크는 200 이어야 한다(301 도 실패 — 최종 주소로 걸어야 함). 200 HTML 쪽은 checks.analyzePage 로 판정.
  * 읽기만 한다(GET). 운영 주소도 받을 수 있지만 운영 실행은 대표가 한다(runbook).
@@ -85,7 +85,7 @@ const statusText = (f: Fetched) => (f.status === 0 ? `연결 오류(${f.error ??
 
 export async function runVerify(
   baseUrl: string,
-  deps: { fetchImpl?: typeof fetch; concurrency?: number; maxPages?: number; log?: (s: string) => void; now?: () => Date } = {},
+  deps: { fetchImpl?: typeof fetch; concurrency?: number; maxPages?: number; log?: (s: string) => void; now?: () => Date; redirects?: string[] } = {},
 ): Promise<VerifyResult> {
   const fetchImpl = deps.fetchImpl ?? fetch;
   const concurrency = deps.concurrency ?? 4;
@@ -183,6 +183,23 @@ export async function runVerify(
     log(`쪽 ${pages.length} · 주소 ${fetched.size}`);
   }
   if (pageCount >= maxPages) issues.push({ level: 'warn', check: 'max-pages', url: base, detail: `쪽 ${maxPages}개에서 멈춤` });
+
+  await pool(deps.redirects ?? [], concurrency, async (from) => {
+    const r = await get(new URL(abs(from)).href, fetchImpl);
+    const fail = (detail: string) => { issues.push({ level: 'fail', check: 'old-url', url: r.url, detail }); };
+    if (r.status !== 301) return fail(`옛 주소 HTTP ${statusText(r)}(301 이어야 함)`);
+    if (!r.location.trim()) return fail('옛 주소 Location 없음');
+    let to: URL;
+    try {
+      to = new URL(r.location, r.url);
+    } catch {
+      return fail(`옛 주소 Location 형식 오류: ${r.location}`);
+    }
+    if (to.origin !== origin) return fail(`옛 주소가 다른 사이트로: ${r.location}`);
+    const target = fetched.get(to.href) ?? await get(to.href, fetchImpl);
+    if (target.status !== 200) fail(`옛 주소 → ${to.pathname} HTTP ${statusText(target)}(200 이어야 함)`);
+  });
+  log(`옛 주소 ${(deps.redirects ?? []).length}개`);
 
   // 링크 상태(사이트맵 주소는 sitemap-url, 그 밖은 link)
   const links: LinkRow[] = [];

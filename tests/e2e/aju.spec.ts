@@ -46,6 +46,8 @@ test('홈 — 사이트 이름·MedicalClinic 구조화 데이터·원장 1명·
   expect('postalCode' in (clinic.address as object), '빈 우편번호는 내지 않는다').toBe(false);
   expect((html.match(/aju-doctor__name[" ]/g) ?? []).length, '원장 1명').toBe(1);
   expect(html).toContain('박광호');
+  expect(visible(html), '12/4 확정 홈 슬로건').toContain('통증, 원인부터 찾습니다');
+  expect(html, '12/4 승인 뒷모습 상담 사진').toContain('assets/img/doctors/park-kwangho-consultation.jpg');
   expect(visible(html), '병원 정의 문장').toContain('아주척마디의원은 경기도 평택시 비전동에 있는 척추·관절 통증을 진료하는 의원입니다.');
   expect(visible(html), '바닥글 사업자등록번호').toContain('794-94-01758');
   expect(html).toMatch(/aju-today-bar__text">[^<]+/);
@@ -87,13 +89,18 @@ test('비급여 진료비 — 표 42줄·범위 금액·기준일, 직원은 관
 });
 
 test('옛 주소(qshop 빌더 주소) → 301 새 주소(같은 사이트) → 200, 그대로 쓰는 /spine/·/joint/·/injection/ 은 200', async ({ request, baseURL }) => {
+  test.setTimeout(600_000);
   const rows = readFileSync('wp-content/plugins/aju-core/config/redirects.csv', 'utf8').trim().split('\n').slice(1).map((l) => l.split(','));
   expect(rows.length).toBe(20);
-  for (const [from, , to] of rows.filter(([f]) => !f.startsWith('/blog') && f !== '/news')) {
-    const res = await request.get(from, { maxRedirects: 0 });
+  for (const [from, query, rawTo] of rows) {
+    const to = rawTo.trim();
+    const res = await request.get(from + (query === '*' || !query ? '' : `?${query}`), { maxRedirects: 0 });
     expect(res.status(), from).toBe(301);
-    expect(new URL(res.headers()['location'], baseURL).pathname, from).toBe(to.trim());
-    expect((await request.get(to.trim())).status(), to).toBe(200);
+    const location = new URL(res.headers()['location'], baseURL);
+    expect(location.origin, from).toBe(new URL(baseURL!).origin);
+    expect((await request.get(location.href, { maxRedirects: 0 })).status(), from).toBe(200);
+    // 빈 게시판은 공개 허브나 홈으로 간다. 목적지가 공개돼 있으면 그 주소로 바로 가야 한다.
+    if ((await request.get(to, { maxRedirects: 0 })).status() === 200) expect(location.pathname, from).toBe(to);
   }
   for (const kept of ['/spine/', '/joint/', '/injection/']) expect((await request.get(kept, { maxRedirects: 0 })).status(), kept).toBe(200);
   for (const noSlash of ['/spine', '/joint', '/injection']) {

@@ -103,7 +103,11 @@ export interface T2Input {
   aftercare: string[];
   info: Pair[];
   faq: Pair[];
+  /** 소제목 바꾸기(테마 aju_t2_markup 의 headings 와 같은 키) — 질환 설명 쪽(topic disease)에만 넣는다. */
+  headings?: Record<string, string>;
 }
+/** 질환 설명 쪽(원고 topic: disease)의 소제목 — 기본은 치료 쪽 소제목("어떤 치료인가요" 등). */
+export const DISEASE_HEADINGS: Record<string, string> = { principle: '어떤 질환인가요', process: '진료 과정', audience: '이런 증상이 있다면' };
 export interface T3Input {
   title: string;
   answer: string;
@@ -153,14 +157,14 @@ function t2(c: T2Input): string {
   for (const s of c.answer) answer += `\n\n${p(s)}`;
   answer += `\n\n${BADGE}`;
   out.push(`<!-- wp:group {"tagName":"div","className":"aju-answer","layout":{"type":"default"}} -->\n<div class="wp-block-group aju-answer">${answer}</div>\n<!-- /wp:group -->`);
-  out.push(section('principle', `${h2('어떤 치료인가요')}\n\n${c.principle.map((t) => p(t)).join('\n\n')}`));
-  out.push(section('process', `${h2('치료 과정')}\n\n${ul(c.process, true)}`));
+  out.push(section('principle', `${h2(c.headings?.principle ?? '어떤 치료인가요')}\n\n${c.principle.map((t) => p(t)).join('\n\n')}`));
+  out.push(section('process', `${h2(c.headings?.process ?? '치료 과정')}\n\n${ul(c.process, true)}`));
   if (c.compare) {
     const notes = c.compare.notes.map((n) => `\n\n${p(n, 'aju-table-note')}`).join('');
     out.push(section('compare', `${h2('한눈에 비교')}\n\n${table(c.compare.head, c.compare.rows, c.compare.caption)}${notes}`));
   }
   if (c.audience) {
-    let aud = h2('이런 분께 권합니다') + (c.audience.intro === '' ? '' : `\n\n${p(c.audience.intro)}`);
+    let aud = h2(c.headings?.audience ?? '이런 분께 권합니다') + (c.audience.intro === '' ? '' : `\n\n${p(c.audience.intro)}`);
     for (const [label, items] of Object.entries(c.audience.groups)) aud += `${label === '' ? '' : `\n\n${h(3, label)}`}\n\n${ul(items)}`;
     out.push(section('audience', aud));
   }
@@ -373,6 +377,7 @@ export function toMarkupInput(src: PageSource, themeUrl?: string): MarkupCall {
           aftercare: '치료 후 관리' in src.sections ? lines(src, '치료 후 관리') : [],
           info: pairs(src, '정보표'),
           faq: src.faq.map((f) => [f.q, f.a] as Pair),
+          ...(src.topic === 'disease' ? { headings: { ...DISEASE_HEADINGS } } : {}),
         },
       };
     case 'guide': {

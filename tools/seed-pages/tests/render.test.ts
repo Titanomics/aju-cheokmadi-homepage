@@ -126,3 +126,32 @@ describe('원장 이력 — 이력 표 + 묶음 칸', () => {
     expect(() => renderPage(parseSource(text, '_entity-doctor.md').src)).toThrow(msg);
   });
 });
+
+describe('진료 상세 소제목 — 질환 설명 쪽(topic: disease)과 치료 쪽', () => {
+  const page = (name: string) => readFileSync(new URL(`../../../content/pages/${name}`, import.meta.url), 'utf8');
+  const theme = 'http://127.0.0.1:9413/wp-content/themes/aju';
+  const h2s = (html: string) => [...html.matchAll(/<h2 class="wp-block-heading">(.*?)<\/h2>/g)].map((m) => m[1]);
+
+  it('목디스크(질환) → 어떤 질환인가요 · 진료 과정 · 이런 증상이 있다면, 부작용 구역 제목은 그대로', () => {
+    const { src } = parseSource(page('spine__cervical-disc.md'), 'spine__cervical-disc.md');
+    expect(src.topic).toBe('disease');
+    const got = h2s(renderPage(src, theme));
+    expect(got.slice(0, 2)).toEqual(['어떤 질환인가요', '진료 과정']);
+    expect(got).toContain('이런 증상이 있다면');
+    expect(got).toContain('부작용과 주의사항');
+    expect(got).not.toContain('어떤 치료인가요');
+  });
+
+  it('도수치료(치료) → 기본 소제목(어떤 치료인가요 · 치료 과정 · 이런 분께 권합니다)', () => {
+    const { src } = parseSource(page('injection__manual-therapy.md'), 'injection__manual-therapy.md');
+    expect(src.topic).toBeUndefined();
+    const got = h2s(renderPage(src, theme));
+    expect(got.slice(0, 2)).toEqual(['어떤 치료인가요', '치료 과정']);
+    expect(got).toContain('이런 분께 권합니다');
+  });
+
+  it('topic 은 clinic 원고에만, 값은 disease·treatment 뿐', () => {
+    const bad = page('spine__cervical-disc.md').replace('topic: disease', 'topic: other');
+    expect(() => parseSource(bad, 'spine__cervical-disc.md')).toThrow(/topic/);
+  });
+});

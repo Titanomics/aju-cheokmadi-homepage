@@ -2937,6 +2937,9 @@ body .aju-lang-page > * {
 	grid-template-columns: 1fr;
 	margin-block: 20px;
 }
+.aju-philosophy > .aju-philosophy__item {
+	margin-block: 0;
+}
 .aju-philosophy__item {
 	background: var(--aju-tint);
 	border-radius: var(--aju-radius);

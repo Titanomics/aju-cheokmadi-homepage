@@ -341,9 +341,8 @@ test('llms.txt — text/plain·병원 요약·갱신일·인용 안내·Store �
     expect(t).toMatch(/^인용할 때는 해당 페이지 주소를 함께 적어 주세요\.$/m);
     expect(t).toContain('- 주소: 경기도 평택시 평남로 941, 우성메디피아 5층 (501·502호)');
     expect(t).toContain('- 전화: 031-615-4555');
-    expect(t).toContain('- 월·수·금: 09:30~18:30 (점심 12:30~14:00)');
-    expect(t).toContain('- 화·목: 09:30~20:30 (점심 12:30~14:00)');
-    expect(t).toContain('- 토: 09:30~14:00');
+    expect(t).toContain('- 월~금: 09:00~19:00 (점심 13:00~14:00)');
+    expect(t).toContain('- 토: 09:00~14:00');
     expect(t).toContain('- 휴진: 매주 일요일 · 공휴일');
     for (const hubSlug of HUBS) expect(t, `허브 ${hubSlug}`).toContain(`(${baseURL}/${hubSlug}/)`);
     expect(t).toContain(`(${baseURL}/injection/manual-therapy/)`);

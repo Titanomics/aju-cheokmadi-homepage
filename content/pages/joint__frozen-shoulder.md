@@ -4,6 +4,7 @@ title: 오십견
 kind: clinic
 question: 오십견은 어떤 병이고 어떻게 진료하나요?
 answer: 어깨 관절 주변에 염증과 유착이 생겨 아프고 팔을 움직이기 어려워지는 질환입니다. 진찰과 초음파로 다른 어깨 질환과 구분한 뒤 치료를 정합니다.
+topic: disease
 data_asof: 2026-12-03
 sources:
   - title: 아주척마디의원 기존 홈페이지 — 관절클리닉

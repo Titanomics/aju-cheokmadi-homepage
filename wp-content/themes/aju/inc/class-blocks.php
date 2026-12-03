@@ -1373,7 +1373,8 @@ final class Aju_Theme_Blocks {
 	public static function consultGuide( array $attrs, $block ): string {
 		$c     = self::clinic();
 		$has   = array() !== self::shortcuts();
-		$lead  = $has ? '진료 예약·문의는 아래 네이버·카카오톡 창구나 전화로 해 주세요.' : '진료 예약·문의는 전화로 해 주세요.';
+		// 창구 이름은 적지 않는다 — 값이 있는 바로가기만 단추로 나오므로(이 병원은 지금 네이버 예약뿐) 글자가 단추와 어긋나지 않게.
+		$lead  = $has ? '진료 예약·문의는 아래 바로가기나 전화로 해 주세요.' : '진료 예약·문의는 전화로 해 주세요.';
 		$links = self::shortcutButtons( 'aju-btn aju-btn--line' )
 			. self::a( self::tel(), aju_icon( 'phone' ) . '<span>전화 ' . esc_html( $c['telephone'] ) . '</span>', 'aju-btn aju-btn--primary' );
 		return self::wrap(

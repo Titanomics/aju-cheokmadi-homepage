@@ -340,10 +340,10 @@ test('T6 공지 상세(시드 공지 #37) — 제목 → 작성일 → 작성자
     expect(await pathOf('prev'), '이전 = 같은 카테고리').toBe(new URL(n1.link).pathname);
     expect(await pathOf('next'), '다음 = 같은 카테고리').toBe(new URL(n3.link).pathname);
 
-    const seeded = (await restGet(admin, '/wp/v2/posts?slug=hours-night')).body as { link: string }[];
+    const seeded = (await restGet(admin, '/wp/v2/posts?slug=hours-guide')).body as { link: string }[];
     expect(seeded.length, '시드 공지 #37').toBe(1);
     await go(page, seeded[0].link);
-    await expect(page.locator('.aju-post-meta__dates')).toHaveText(/작성일 2026\.12\.02/);
+    await expect(page.locator('.aju-post-meta__dates')).toHaveText(/작성일 2026\.12\.03/);
     await expect(page.locator('.aju-post-meta__author')).toContainText('아주척마디의원');
   } finally {
     await page.context().close();

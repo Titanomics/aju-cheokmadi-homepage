@@ -6,11 +6,19 @@ mkdirSync(out, { recursive: true });
 const shots = [
   ['home-1440', '/', 1440, 900],
   ['home-390', '/', 390, 844],
-  ['clinic-revision-1440', '/spine/cervical-disc/', 1440, 900],
-  ['clinic-wisdom-390', '/injection/manual-therapy/', 390, 844],
-  ['doctor-1440', '/about/doctors/kim-hyerin/', 1440, 900],
+  ['about-1440', '/about/', 1440, 900],
+  ['doctor-1440', '/about/doctors/park-kwangho/', 1440, 900],
+  ['equipment-1440', '/about/equipment/', 1440, 900],
+  ['tour-1440', '/about/tour/', 1440, 900],
+  ['spine-hub-1440', '/spine/', 1440, 900],
+  ['clinic-cervical-disc-1440', '/spine/cervical-disc/', 1440, 900],
+  ['clinic-frozen-shoulder-390', '/joint/frozen-shoulder/', 390, 844],
+  ['clinic-c-arm-1440', '/injection/c-arm-nerve-block/', 1440, 900],
+  ['clinic-manual-therapy-390', '/injection/manual-therapy/', 390, 844],
+  ['first-visit-1440', '/guide/first-visit/', 1440, 900],
   ['fees-1440', '/guide/fees/', 1440, 900],
   ['hours-390', '/guide/hours/', 390, 844],
+  ['consult-390', '/consult/', 390, 844],
 ];
 const b = await chromium.launch();
 for (const [name, path, w, h] of shots) {

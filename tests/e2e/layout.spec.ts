@@ -127,7 +127,7 @@ test('390 — 하단 바: 전화·네이버 예약·진료시간·오시는 길 
   }
 });
 
-test('1440 — 하단 바 숨김 · 우측 퀵바(전화·네이버 예약·카카오톡·진료시간·블로그·맨 위로) 보임', async ({ browser, baseURL }) => {
+test('1440 — 하단 바 숨김 · 우측 퀵바(전화·네이버 예약·진료시간·블로그·맨 위로 — 카카오톡 채널은 주소가 없어 단추 없음) 보임', async ({ browser, baseURL }) => {
   const page = await open(browser, baseURL!, 1440);
   try {
     await page.goto('/');
@@ -135,18 +135,19 @@ test('1440 — 하단 바 숨김 · 우측 퀵바(전화·네이버 예약·카�
     const quick = page.locator('.aju-quick-bar');
     await expect(quick).toBeVisible();
     const links = quick.locator('a');
-    await expect(links).toHaveCount(6);
-    for (let i = 0; i < 6; i++) await expect(links.nth(i)).toBeVisible();
+    await expect(links).toHaveCount(5);
+    for (let i = 0; i < 5; i++) await expect(links.nth(i)).toBeVisible();
     expect(await links.nth(0).getAttribute('href')).toBe('tel:0316154555');
     expect(await links.nth(1).getAttribute('href')).toMatch(/^https:\/\/booking\.naver\.com\//);
-    expect(await links.nth(2).getAttribute('href')).toBe('https://pf.kakao.com/_qNyMX');
-    expect(path(await links.nth(3).getAttribute('href'))).toBe('/guide/hours/');
-    expect(await links.nth(4).getAttribute('href')).toBe('https://blog.naver.com/ajoutntn');
-    for (const i of [1, 2, 4]) {
+    expect(await links.nth(1).getAttribute('href')).toContain('/bizes/1365083');
+    expect(await quick.locator('a[href*="kakao"]').count(), '카카오 단추 없음').toBe(0);
+    expect(path(await links.nth(2).getAttribute('href'))).toBe('/guide/hours/');
+    expect(await links.nth(3).getAttribute('href')).toBe('https://blog.naver.com/ajoutntn');
+    for (const i of [1, 3]) {
       expect(await links.nth(i).getAttribute('target')).toBe('_blank');
       expect(await links.nth(i).getAttribute('rel')).toBe('noopener');
     }
-    await expect(links.nth(5)).toHaveAccessibleName(/맨 위로/);
+    await expect(links.nth(4)).toHaveAccessibleName(/맨 위로/);
     // 퀵바는 본문 폭 바깥 여백에 있다(본문을 가리지 않음).
     const box = await quick.boundingBox();
     const content = await page.locator('.aju-section__inner').first().boundingBox();

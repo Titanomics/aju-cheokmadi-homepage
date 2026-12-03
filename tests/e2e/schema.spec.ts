@@ -255,8 +255,7 @@ test('메타 있는 페이지 — application/ld+json 1개, @graph 에 MedicalCl
   expect(clinic).toMatchObject({
     name: '아주척마디의원',
     telephone: '031-615-4555',
-
-    medicalSpecialty: 'https://schema.org/MedicalClinicry',
+    faxNumber: '070-7585-4555',
     address: { '@type': 'PostalAddress', streetAddress: '평남로 941, 우성메디피아 5층 (501·502호)', addressLocality: '평택시', addressRegion: '경기도', addressCountry: 'KR' },
   });
   // 일요일·공휴일 휴진: 주간 명세에 일요일 없음, 공휴일은 특별 명세에 opens·closes 00:00.

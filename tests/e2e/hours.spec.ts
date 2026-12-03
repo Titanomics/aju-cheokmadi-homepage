@@ -6,7 +6,7 @@
  * 로컬 전용 시험 도우미(dev/mu-plugins/aju-hours-test.php)뿐이고, 배포 코드(aju-core)는 요청 값으로 시각을 바꾸지 않는다.
  * 관리자 화면(src/Hours/Admin.php): 메뉴 `진료시간`(권한 aju_manage_hours), 날짜별 예외(임시 휴진+사유 / 임시 진료시간) 추가·삭제.
  *
- * 기본 진료시간(config/hours.php): 월·수·금 09:30~18:30 · 화·목 09:30~20:30(야간) · 토 09:30~14:00 · 점심 12:30~14:00 / 휴진 일요일·공휴일.
+ * 기본 진료시간(config/hours.php): 월~금 09:00~19:00 · 토 09:00~14:00(점심 없이) · 평일 점심 13:00~14:00 / 휴진 일요일·공휴일(야간진료 없음).
  */
 import { expect, request as playwrightRequest, test, type Browser, type Page } from '@playwright/test';
 import { login, restDelete, restGet, restPost, type Actor } from './wp';
@@ -148,15 +148,16 @@ test('11-29(일) 10:00 KST → 바 "오늘 휴진 · 정기 휴진(일요일)"',
   expect(v.bar).toBe('오늘 휴진 · 정기 휴진(일요일)');
 });
 
-test('11-17(화, 야간진료) → "오늘 진료 09:30~20:30 (점심 12:30~14:00)" · 11-18(수) → 18:30 까지 · 11-21(토) → "오늘 진료 09:30~14:00"', async ({ baseURL }) => {
-  expect((await view(baseURL!, link, kst('2026-11-17'))).bar).toBe('오늘 진료 09:30~20:30 (점심 12:30~14:00)');
-  expect((await view(baseURL!, link, kst('2026-11-18'))).bar).toBe('오늘 진료 09:30~18:30 (점심 12:30~14:00)');
-  expect((await view(baseURL!, link, kst('2026-11-21'))).bar).toBe('오늘 진료 09:30~14:00');
+test('11-17(화)·11-18(수) → "오늘 진료 09:00~19:00 (점심 13:00~14:00)"(야간 문구 없음) · 11-21(토) → "오늘 진료 09:00~14:00"', async ({ baseURL }) => {
+  expect((await view(baseURL!, link, kst('2026-11-17'))).bar).toBe('오늘 진료 09:00~19:00 (점심 13:00~14:00)');
+  expect((await view(baseURL!, link, kst('2026-11-18'))).bar).toBe('오늘 진료 09:00~19:00 (점심 13:00~14:00)');
+  expect((await view(baseURL!, link, kst('2026-11-21'))).bar).toBe('오늘 진료 09:00~14:00');
 });
 
-test('시간대 — UTC 2026-11-16 15:30(= KST 11-17 00:30)의 오늘은 11-17(화) → 야간진료', async ({ baseURL }) => {
-  const v = await view(baseURL!, link, '2026-11-16T15:30:00Z');
-  expect(v.bar).toBe('오늘 진료 09:30~20:30 (점심 12:30~14:00)');
+test('시간대 — UTC 2026-11-21 15:30(토)(= KST 11-22 00:30 일요일)의 오늘은 휴진, UTC 2026-11-15 15:30(일)(= KST 11-16 월요일)은 진료', async ({ baseURL }) => {
+  const v = await view(baseURL!, link, '2026-11-21T15:30:00Z');
+  expect(v.bar).toBe('오늘 휴진 · 정기 휴진(일요일)');
+  expect((await view(baseURL!, link, '2026-11-15T15:30:00Z')).bar).toBe('오늘 진료 09:00~19:00 (점심 13:00~14:00)');
 });
 
 test('공휴일 12-25(금, 기독탄신일) → "오늘 휴진 · 공휴일 휴진(기독탄신일)"', async ({ baseURL }) => {
@@ -168,13 +169,13 @@ test('공휴일 12-25(금, 기독탄신일) → "오늘 휴진 · 공휴일 휴�
 // 진료시간 표(서버 렌더 — JS 없이 HTML 에 문구)
 // ─────────────────────────────────────────────────────────────────────────────
 
-test('JS 끈 화면·HTML 원문에 표 문구 "월·수·금 09:30~18:30" · "화·목 09:30~20:30" · "토 09:30~14:00" · 휴진 "매주 일요일 · 공휴일"', async ({ baseURL, browser }) => {
+test('JS 끈 화면·HTML 원문에 표 문구 "월~금 09:00~19:00" · "토 09:00~14:00" · 휴진 "매주 일요일 · 공휴일"', async ({ baseURL, browser }) => {
   // HTML 원문(스크립트 실행 없음)
   const v = await view(baseURL!, link, kst('2026-11-17'));
   expect(v.table, '진료시간 표').not.toBeNull();
-  expect(v.table).toContain('월·수·금 09:30~18:30 (점심 12:30~14:00)');
-  expect(v.table).toContain('화·목 09:30~20:30 (점심 12:30~14:00)');
-  expect(v.table).toContain('토 09:30~14:00');
+  expect(v.table).toContain('월~금 09:00~19:00 (점심 13:00~14:00)');
+  expect(v.table).toContain('토 09:00~14:00');
+  expect(v.table, '야간진료 문구 없음').not.toMatch(/야간|20:30/);
   expect(v.table).toContain('휴진 매주 일요일 · 공휴일');
   expect(v.tableHtml).toContain('<table');
 
@@ -191,12 +192,12 @@ test('JS 끈 화면·HTML 원문에 표 문구 "월·수·금 09:30~18:30" · "�
     const table = page.locator('.wp-block-aju-hours-table');
     await expect(table).toBeVisible();
     const text = (await table.innerText()).replace(/\s+/g, ' ');
-    expect(text).toContain('화·목 09:30~20:30');
-    expect(text).toContain('토 09:30~14:00');
+    expect(text).toContain('월~금 09:00~19:00');
+    expect(text).toContain('토 09:00~14:00');
     expect(text).toContain('매주 일요일 · 공휴일');
     // 머리 슬림 바에도 같은 블록이 있다 → 본문(main) 안의 바를 본다(머리 바 문구도 같은 계산).
-    await expect(page.locator('main .wp-block-aju-today-bar')).toHaveText(/오늘 진료 09:30~20:30 \(점심 12:30~14:00\)/);
-    await expect(page.locator('header .wp-block-aju-today-bar')).toHaveText(/오늘 진료 09:30~20:30 \(점심 12:30~14:00\)/);
+    await expect(page.locator('main .wp-block-aju-today-bar')).toHaveText(/오늘 진료 09:00~19:00 \(점심 13:00~14:00\)/);
+    await expect(page.locator('header .wp-block-aju-today-bar')).toHaveText(/오늘 진료 09:00~19:00 \(점심 13:00~14:00\)/);
   } finally {
     await ctx.close();
   }
@@ -229,7 +230,7 @@ test('staff1 관리 화면에서 12-31 임시 휴진+사유 저장 → 그날 �
   expect(day.bar).toBe(`오늘 휴진 · ${reason}`);
 
   const before = await view(baseURL!, link, kst('2026-12-19'));
-  expect(before.bar, '다른 날은 그대로').toBe('오늘 진료 09:30~14:00');
+  expect(before.bar, '다른 날은 그대로').toBe('오늘 진료 09:00~14:00');
   expect(before.table).toContain(`12월 31일(목) 휴진 · ${reason}`);
 
   const after = await view(baseURL!, link, kst('2027-01-02'));
@@ -257,7 +258,7 @@ test('staff1 임시 진료시간(12-24 09:00~13:00) 추가 → 바 반영, 삭�
     await page.context().close();
   }
 
-  expect((await view(baseURL!, link, kst('2026-12-24'))).bar).toBe('오늘 진료 09:30~20:30 (점심 12:30~14:00)');
+  expect((await view(baseURL!, link, kst('2026-12-24'))).bar).toBe('오늘 진료 09:00~19:00 (점심 13:00~14:00)');
   // 12-31 휴진은 그대로 남는다(삭제는 그 날짜만).
   expect(Object.keys(((await hoursOption(admin)).value as { exceptions: object }).exceptions)).toEqual(['2026-12-31']);
 });

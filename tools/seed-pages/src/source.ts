@@ -3,7 +3,7 @@
  *
  * frontmatter(맨 위 --- … ---, YAML 의 작은 부분만 — 아래) 키(계획 Task 13 Interfaces):
  *   path · title · kind(clinic|guide|info|entity) · question · answer · data_asof(Y-m-d) · sources[{title,url,accessed}](about/·guide/ 는 생략 가능) · faq[{q,a}] ·
- *   seo_title · seo_description · local_only?(true = 127.0.0.1 에만) · photo?{src,alt}(원장·테마 상대 경로)
+ *   seo_title · seo_description · local_only?(true = 127.0.0.1 에만) · photo?{src,alt}(원장·테마 상대 경로) · topic?(clinic 만 — disease = 질환 설명 쪽 소제목)
  *   · hours_table?(true = info 의 표 자리에 진료시간 설정 표 블록 aju/hours-table — 홈 진료시간 표와 같은 값 한 곳, "## 표" 는 쓰지 않는다. 2026-11-25)
  *   검토자·검토일(reviewed_by·reviewed_at)은 받지 않는다 — 원장 승인 때 자동 기록(Task 6). 모르는 키는 오류.
  * 본문 = `## 구역`(kind 별 — KIND_SECTIONS). 결과 블록 순서는 원고 순서가 아니라 kind 의 패턴 순서(render.ts).
@@ -62,6 +62,8 @@ export interface PageSource {
   /** true = info 표 자리에 비급여 진료비 설정 표 블록(aju/fees-table). */
   fees_table: boolean;
   photo?: { src: string; alt: string };
+  /** clinic(T2) 원고의 주제 — 'disease'(질환 설명 쪽)면 소제목을 "어떤 질환인가요·진료 과정·이런 증상이 있다면"으로 낸다. 없으면 치료 쪽 기본 소제목. */
+  topic?: 'disease';
   /** `## 이름` → 블록들(원고에 쓴 순서). */
   sections: Record<string, Block[]>;
 }
@@ -86,7 +88,7 @@ const REQUIRED_SECTIONS: Record<Kind, string[]> = {
 
 /** 출처를 생략할 수 있는 병원 자기 정보 경로 — 병원소개(about)·진료안내(guide) 허브와 그 아래(Nav HUBS 이름). */
 const SOURCE_OPTIONAL = /^(about|guide)(\/|$)/;
-const KEYS = ['path', 'title', 'kind', 'question', 'answer', 'data_asof', 'sources', 'faq', 'seo_title', 'seo_description', 'local_only', 'photo', 'hours_table', 'fees_table'];
+const KEYS = ['path', 'title', 'kind', 'question', 'answer', 'data_asof', 'sources', 'faq', 'seo_title', 'seo_description', 'local_only', 'photo', 'hours_table', 'fees_table', 'topic'];
 const THEME_ROOT = fileURLToPath(new URL('../../../wp-content/themes/aju/', import.meta.url));
 
 /**
@@ -368,6 +370,7 @@ export function parseSource(text: string, fileName: string): { src: PageSource; 
   if (fm.local_only !== undefined && typeof fm.local_only !== 'boolean') fail('local_only 는 true 또는 false');
   if (fm.hours_table !== undefined && typeof fm.hours_table !== 'boolean') fail('hours_table 은 true 또는 false');
   if (fm.fees_table !== undefined && typeof fm.fees_table !== 'boolean') fail('fees_table 은 true 또는 false');
+  if (fm.topic !== undefined && (kind !== 'clinic' || (fm.topic !== 'disease' && fm.topic !== 'treatment'))) fail('topic 은 clinic(T2) 원고에만, disease 또는 treatment');
   const feesTable = fm.fees_table === true;
   if (feesTable && (kind !== 'info' || fm.hours_table === true)) fail('fees_table 은 info(T4) 원고에만, hours_table 과 함께 쓰지 않는다');
   const hoursTable = fm.hours_table === true || feesTable;
@@ -459,6 +462,7 @@ export function parseSource(text: string, fileName: string): { src: PageSource; 
       hours_table: hoursTable && !feesTable,
       fees_table: feesTable,
       ...(photo ? { photo } : {}),
+      ...(fm.topic === 'disease' ? { topic: 'disease' as const } : {}),
       sections,
     },
     warnings,

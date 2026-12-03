@@ -23,6 +23,7 @@ function front(o) {
   const lines = ['---', `path: ${o.path}`, `title: ${yamlStr(o.title)}`, `kind: ${o.kind}`];
   if (o.photo) lines.push(`photo: {src: ${o.photo.src}, alt: ${o.photo.alt}}`);
   if (o.question) lines.push(`question: ${yamlStr(o.question)}`, `answer: ${yamlStr(o.answer)}`);
+  if (o.topic) lines.push(`topic: ${o.topic}`);
   lines.push(`data_asof: ${ASOF}`);
   if (o.hoursTable) lines.push('hours_table: true');
   if (o.feesTable) lines.push('fees_table: true');
@@ -58,6 +59,7 @@ for (const c of CLINIC) {
     text:
       front({
         path: c.path, title: c.title, kind: 'clinic', question: c.question, answer: c.answer, faq: c.faq,
+        topic: c.path.startsWith('spine/') || c.path.startsWith('joint/') ? 'disease' : undefined,
         sources: c.sources,
         seoTitle: cut(`${c.title} — ${c.question} | ${TAIL}`, 60),
         seoDescription: cut(`${c.answer} ${TAIL}의 ${c.title} 안내입니다. 전화 ${PHONE}.`, 160),

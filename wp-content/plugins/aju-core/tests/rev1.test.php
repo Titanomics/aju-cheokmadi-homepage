@@ -1,0 +1,238 @@
+<?php
+/**
+ * 수정 1차(병원 의견·대표 지시 2026-11-19) — `pnpm test:php`
+ *
+ * ① 메뉴 정리: 1차 허브 7개(발달·언어 삭제), 이 병원은 허브 6개. 계획 Global Constraints(8개)와 다르다 — 병원 의견으로 바뀜.
+ * ② 홈 진료 타일: 키·사춘기·성조숙증 맨 앞(강조), 말 늦음·발열·독감 타일 없음, 한 줄 설명에 검사 이름 나열 없음.
+ * ③ 월요일 휴진: 진료시간 요약(Render::summary — Store 설정에서 계산)에 "매주 월요일 휴진". 맨 위 띠·홈 체크 목록이 같은 함수를 쓴다.
+ * ④ 줄바꿈: 메뉴 이름은 '·' 뒤·'(' 앞에서만 끊기고(<wbr>) 짧은 마디 안("오시는 길", "(따라잡기 접종)")에서는 끊기지 않는다. 홈 FAQ 에 손으로 넣은 <br> 없음.
+ * ⑤ 상담 = 네이버/카카오: 설정 칸 3개(관리자만·https·칸별 허용 호스트). 값이 없으면 그 단추 없이 전화만, 있으면 그 주소로 가는 링크(rel noopener).
+ *
+ * 도우미 aju_t7_as_admin()·aju_t7_page() 는 nav.test.php 것(러너가 파일을 이름순으로 모두 읽는다).
+ */
+
+use Aju\Core\Consult\Links;
+use Aju\Core\Hours\Render;
+use Aju\Core\Hours\Store;
+use Aju\Core\Nav;
+
+/** 상담 바로가기 옵션을 $value 로 두고 $fn 실행 — 끝나면 원래 값으로(없었으면 지움). */
+function aju_rev1_with_links( ?array $value, callable $fn ): mixed {
+	$had    = false !== get_option( Links::OPTION, false );
+	$before = get_option( Links::OPTION, null );
+	if ( null === $value ) {
+		delete_option( Links::OPTION );
+	} else {
+		update_option( Links::OPTION, $value, false );
+	}
+	try {
+		return $fn();
+	} finally {
+		if ( $had ) {
+			update_option( Links::OPTION, $before, false );
+		} else {
+			delete_option( Links::OPTION );
+		}
+	}
+}
+
+/** HTML 안 <a> 목록 [href, rel, target, text]. */
+function aju_rev1_anchors( string $html ): array {
+	preg_match_all( '~<a\b([^>]*)>(.*?)</a>~s', $html, $m, PREG_SET_ORDER );
+	return array_map(
+		static function ( array $a ): array {
+			$attr = static fn( string $name ): ?string => preg_match( '~\b' . $name . '="([^"]*)"~', $a[1], $x ) ? html_entity_decode( $x[1] ) : null;
+			return array( $attr( 'href' ), $attr( 'rel' ), $attr( 'target' ), trim( wp_strip_all_tags( $a[2] ) ) );
+		},
+		$m
+	);
+}
+
+const AJU_REV1_LINKS = array(
+	'naver_booking' => 'https://booking.naver.com/booking/13/bizes/100',
+	'naver_talk'    => 'https://talk.naver.com/ct/w4test',
+	'kakao_channel' => 'https://pf.kakao.com/_testchannel',
+);
+
+
+
+
+
+test( '② 클리닉 카드 한 줄 — 지운 진료(발달·당뇨병·호흡기 신속검사)를 말하지 않는다', function () {
+	assert_same( false, array_key_exists( 'development', Aju_Theme_Blocks::CLINIC_LINES ), '발달·언어 카드 없음' );
+	foreach ( Aju_Theme_Blocks::CLINIC_LINES as $hub => $line ) {
+		assert_same( 0, preg_match( '~당뇨|HbA1c|호흡기 검체|언어치료~u', $line ), "$hub: $line" );
+	}
+} );
+
+
+
+
+
+
+
+test( '④ 메뉴 이름 줄바꿈 — "·" 뒤·"(" 앞에서만 끊긴다(<wbr>), 짧은 마디는 안 끊김(aju-nw), 글자는 그대로', function () {
+	assert_same(
+		'<span class="aju-ml"><span class="aju-nw">진료시간·</span><wbr><span class="aju-nw">오시는 길·</span><wbr><span class="aju-nw">주차</span></span>',
+		Aju_Theme_Blocks::menuLabel( '진료시간·오시는 길·주차' )
+	);
+	assert_same(
+		'<span class="aju-ml"><span class="aju-nw">놓친 예방접종</span><wbr><span class="aju-nw">(따라잡기 접종)</span></span>',
+		Aju_Theme_Blocks::menuLabel( '놓친 예방접종(따라잡기 접종)' )
+	);
+	assert_same( '<span class="aju-ml"><span class="aju-nw">고혈압</span></span>', Aju_Theme_Blocks::menuLabel( '고혈압' ) );
+	assert_same( '<span class="aju-ml"><span class="aju-nw">A&amp;B&lt;i&gt;</span></span>', Aju_Theme_Blocks::menuLabel( 'A&B<i>' ), '이스케이프' );
+	// 긴 마디(10자 넘음)는 묶지 않는다 — 좁은 열에서 넘치지 않게 띄어쓰기에서 끊길 수 있다.
+	assert_same( '<span class="aju-ml">예방접종 전후 주의사항·<wbr><span class="aju-nw">예진표</span></span>', Aju_Theme_Blocks::menuLabel( '예방접종 전후 주의사항·예진표' ) );
+	// 괄호 안의 '·' 에서는 끊지 않는다.
+	assert_same( '<span class="aju-ml"><span class="aju-nw">결핵 검사</span><wbr><span class="aju-nw">(PPD·잠복결핵)</span></span>', Aju_Theme_Blocks::menuLabel( '결핵 검사(PPD·잠복결핵)' ) );
+	foreach ( array( '진료시간·오시는 길·주차', '놓친 예방접종(따라잡기 접종)', '성장판(골연령) 검사·AI 판독', 'A&B' ) as $title ) {
+		assert_same( $title, html_entity_decode( wp_strip_all_tags( Aju_Theme_Blocks::menuLabel( $title ) ) ), "글자 그대로: $title" );
+	}
+} );
+
+test( '④ 머리 메가 메뉴·드로어·바닥글 — 메뉴 이름은 menuLabel 로, <br> 없음', function () {
+	$header = Aju_Theme_Blocks::siteHeader( array(), null );
+	assert_same( false, str_contains( $header, '<br' ), '머리 <br> 없음' );
+	if ( Nav::isPublic( 'guide/hours' ) ) {
+		$label = Aju_Theme_Blocks::menuLabel( Nav::title( 'guide/hours' ) );
+		assert_same( 2, substr_count( $header, $label ), '메가 메뉴·드로어 둘 다 menuLabel' );
+		assert_same( true, str_contains( Aju_Theme_Blocks::footerNav( array(), null ), $label ), '바닥글도' );
+	}
+} );
+
+test( '④ 홈 FAQ — 손으로 넣은 <br> 없이 문단(<p>), 검사 FAQ 링크는 검사 안내("… 안내 안내" 아님)', function () {
+	$html = Aju_Theme_Blocks::homeFaq( array(), null );
+	if ( '' === $html ) {
+		throw new Aju_Assertion_Failed( 'Rank Math 가 꺼져 홈 FAQ 가 비었다' );
+	}
+	assert_same( 0, preg_match( '~<br\s*/?>~i', $html ), '<br> 없음' );
+	assert_same( false, str_contains( $html, '안내 안내' ), '"안내 안내" 없음' );
+	assert_same( false, str_contains( $html, 'respiratory-rapid-test' ), '지운 호흡기 신속검사 링크 없음' );
+	if ( Nav::isPublic( 'guide/tests' ) ) {
+		assert_same( true, str_contains( $html, esc_url( Nav::publicUrl( 'guide/tests' ) ) ), '독감·코로나 FAQ → 검사 안내' );
+	}
+} );
+
+test( '⑤ 상담 바로가기 주소 검사 — https · 칸마다 허용 호스트 하나(booking.naver.com · talk.naver.com · pf.kakao.com)', function () {
+	foreach ( AJU_REV1_LINKS as $key => $url ) {
+		assert_same( $url, Links::sanitize( $key, $url ), $key );
+		assert_same( $url, Links::sanitize( $key, "  $url " ), "$key 앞뒤 공백" );
+	}
+	assert_same( '', Links::sanitize( 'kakao_channel', '' ), '빈 값 = 지움' );
+	assert_same( 'https://pf.kakao.com/_x', Links::sanitize( 'kakao_channel', 'https://PF.Kakao.com/_x' ), '호스트 대소문자' );
+	$bad = array(
+		array( 'naver_booking', 'http://booking.naver.com/booking/13/bizes/1' ),
+		array( 'naver_booking', 'https://booking.naver.com.evil.test/x' ),
+		array( 'naver_booking', 'https://evil.test/booking.naver.com' ),
+		array( 'naver_booking', 'https://user:pw@booking.naver.com/x' ),
+		array( 'naver_booking', 'https://booking.naver.com:8443/x' ),
+		array( 'naver_booking', 'https://m.booking.naver.com/x' ),
+		array( 'naver_booking', 'https://pf.kakao.com/_x' ),
+		array( 'kakao_channel', 'https://talk.naver.com/ct/x' ),
+		array( 'naver_talk', 'javascript:alert(1)' ),
+		array( 'kakao_channel', '//pf.kakao.com/_x' ),
+		array( 'kakao_channel', "https://pf.kakao.com/_x\n" ),
+		array( 'kakao_channel', 'https://pf.kakao.com/_x"onmouseover=1' ),
+		array( 'kakao_channel', 'https://pf.kakao.com/_x <script>' ),
+		array( 'unknown', 'https://pf.kakao.com/_x' ),
+	);
+	foreach ( $bad as list( $key, $url ) ) {
+		assert_same( null, Links::sanitize( $key, $url ), "거부: $key $url" );
+	}
+} );
+
+test( '⑤ 저장 — 관리자만, 하나라도 허용 밖이면 전부 거부하고 옛 값 그대로', function () {
+	aju_rev1_with_links(
+		null,
+		static function (): void {
+			$ok = aju_t7_as_admin( static fn() => Links::save( AJU_REV1_LINKS ) );
+			assert_same( true, $ok, '관리자 저장' );
+			assert_same( AJU_REV1_LINKS, Links::values(), '저장값' );
+
+			$bad = aju_t7_as_admin( static fn() => Links::save( array( 'naver_booking' => 'https://evil.test/a' ) + AJU_REV1_LINKS ) );
+			assert_same( false, $bad, '허용 밖 호스트 → 거부' );
+			assert_same( AJU_REV1_LINKS, Links::values(), '거부 뒤 옛 값 그대로' );
+
+			$before = get_current_user_id();
+			wp_set_current_user( 0 );
+			try {
+				assert_same( false, Links::save( array( 'naver_booking' => '' ) + AJU_REV1_LINKS ), '비로그인 저장 거부' );
+			} finally {
+				wp_set_current_user( $before );
+			}
+			assert_same( AJU_REV1_LINKS, Links::values(), '비로그인 뒤 그대로' );
+
+			$cleared = aju_t7_as_admin( static fn() => Links::save( array( 'naver_booking' => '', 'naver_talk' => '', 'kakao_channel' => '' ) ) );
+			assert_same( true, $cleared, '모두 비우기' );
+			assert_same( array(), Links::items(), '비우면 단추 0' );
+		}
+	);
+} );
+
+
+
+test( '⑤ 단추 — 값이 있으면 그 주소로 가는 링크(rel noopener, 새 창), 하단 바는 첫 바로가기 하나', function () {
+	aju_rev1_with_links(
+		AJU_REV1_LINKS,
+		static function (): void {
+			$a   = aju_rev1_anchors( Aju_Theme_Blocks::cta( array( 'variant' => 'band' ), null ) );
+			$ext = array_values( array_filter( $a, static fn( array $x ): bool => ! str_starts_with( (string) $x[0], 'tel:' ) ) );
+			assert_same( array_values( AJU_REV1_LINKS ), array_column( $ext, 0 ), '바로가기 3개 = 설정 주소' );
+			assert_same( array( 'noopener', 'noopener', 'noopener' ), array_column( $ext, 1 ), 'rel noopener' );
+			assert_same( array( '_blank', '_blank', '_blank' ), array_column( $ext, 2 ), '새 창' );
+			assert_same( array( '네이버 예약', '네이버 톡톡', '카카오톡 채널' ), array_column( $ext, 3 ), '이름' );
+
+			$bottom = aju_rev1_anchors( Aju_Theme_Blocks::bottomBar( array(), null ) );
+			assert_same( 4, count( $bottom ), '하단 바 4칸' );
+			assert_same( AJU_REV1_LINKS['naver_booking'], $bottom[1][0], '하단 바 두 번째 = 첫 바로가기' );
+			assert_same( 'noopener', $bottom[1][1], '하단 바 rel' );
+
+			$quick = aju_rev1_anchors( Aju_Theme_Blocks::quickBar( array(), null ) );
+			assert_same( array_values( AJU_REV1_LINKS ), array_slice( array_column( $quick, 0 ), 1, 3 ), '퀵바 = 전화 다음 바로가기 3개' );
+
+			$guide = aju_rev1_anchors( Aju_Theme_Blocks::consultGuide( array(), null ) );
+			assert_same( array_merge( array_values( AJU_REV1_LINKS ), array( 'tel:0316154555' ) ), array_column( $guide, 0 ), '상담·예약 안내 = 바로가기 3 + 전화' );
+		}
+	);
+	aju_rev1_with_links(
+		array( 'kakao_channel' => AJU_REV1_LINKS['kakao_channel'] ),
+		static function (): void {
+			$bottom = aju_rev1_anchors( Aju_Theme_Blocks::bottomBar( array(), null ) );
+			assert_same( array( AJU_REV1_LINKS['kakao_channel'], '카카오톡' ), array( $bottom[1][0], $bottom[1][3] ), '카카오만 있으면 하단 바 = 카카오' );
+		}
+	);
+} );
+
+
+
+test( '⑤ 옵션에 직접 들어간 허용 밖 값·모르는 키는 화면에 안 나온다(읽을 때도 검사)', function () {
+	aju_rev1_with_links(
+		array(
+			'kakao_channel' => 'https://evil.test/x',
+			'naver_talk'    => 'javascript:alert(1)',
+			'other'         => 'https://pf.kakao.com/_x',
+		),
+		static function (): void {
+			assert_same( array(), Links::items() );
+			$html = Aju_Theme_Blocks::cta( array( 'variant' => 'band' ), null ) . Aju_Theme_Blocks::bottomBar( array(), null ) . Aju_Theme_Blocks::consultGuide( array(), null );
+			assert_same( false, str_contains( $html, 'evil.test' ), 'evil 없음' );
+			assert_same( false, str_contains( $html, 'javascript:' ), 'javascript 없음' );
+		}
+	);
+} );
+
+test( '⑤ 상담·예약 안내(/consult/) — 바로가기 + 전화 + "증상·개인정보는 채팅에 자세히 쓰지 마세요", 비밀 상담 게시판 연결 없음', function () {
+	aju_rev1_with_links(
+		null,
+		static function (): void {
+			$html = Aju_Theme_Blocks::consultGuide( array(), null );
+			assert_same( array( 'tel:0316154555' ), array_column( aju_rev1_anchors( $html ), 0 ), '값이 없으면 전화만' );
+			assert_same( true, str_contains( $html, '증상' ) && str_contains( $html, '개인정보' ) && str_contains( $html, '쓰지 마세요' ), '안내 문구' );
+			assert_same( false, str_contains( $html, 'kboard' ), '게시판 없음' );
+		}
+	);
+	assert_same( '상담·예약 안내', Nav::FIXED['consult'][0], '메뉴 이름' );
+} );
+
+

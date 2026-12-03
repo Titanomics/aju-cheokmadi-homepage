@@ -1,0 +1,19 @@
+{
+  "blogId": "ajoutntn",
+  "rss": "https://rss.blog.naver.com/ajoutntn.xml",
+  "minChars": 300,
+  "runLimit": 10,
+  "runPauseMs": 1000,
+  "backfillLimit": 50,
+  "backfillPauseMs": 3000,
+  "retryAfterHours": 24,
+  "allowCategories": [
+    "비수술통증치료",
+    "척추관절 통증치료",
+    "건강이야기"
+  ],
+  "excludeLogNos": [
+    "224086658228",
+    "224022686054"
+  ]
+}

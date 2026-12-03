@@ -1,0 +1,288 @@
+{
+ "pages": [
+  {
+   "path": "about",
+   "title": "병원소개",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 1,
+   "phase": 1
+  },
+  {
+   "path": "guide",
+   "title": "진료안내",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 2,
+   "phase": 1
+  },
+  {
+   "path": "spine",
+   "title": "척추클리닉",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 3,
+   "phase": 1
+  },
+  {
+   "path": "joint",
+   "title": "관절클리닉",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 4,
+   "phase": 1
+  },
+  {
+   "path": "injection",
+   "title": "비수술치료",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 5,
+   "phase": 1
+  },
+  {
+   "path": "health",
+   "title": "건강정보",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 6,
+   "phase": 1
+  },
+  {
+   "path": "about/doctors",
+   "title": "의료진 소개",
+   "parent": "about",
+   "kind": "entity",
+   "menu_order": 10,
+   "phase": 1
+  },
+  {
+   "path": "about/doctors/park-kwangho",
+   "title": "박광호 대표원장",
+   "parent": "about/doctors",
+   "kind": "entity",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/profile"
+   ]
+  },
+  {
+   "path": "about/equipment",
+   "title": "장비 소개",
+   "parent": "about",
+   "kind": "info",
+   "menu_order": 20,
+   "phase": 1,
+   "legacy": [
+    "/70vjeqoe"
+   ]
+  },
+  {
+   "path": "about/tour",
+   "title": "병원 둘러보기",
+   "parent": "about",
+   "kind": "info",
+   "menu_order": 30,
+   "phase": 1
+  },
+  {
+   "path": "guide/hours",
+   "title": "진료시간·오시는 길·주차",
+   "parent": "guide",
+   "kind": "info",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/15d4k7lc",
+    "/location"
+   ]
+  },
+  {
+   "path": "guide/fees",
+   "title": "비급여 진료비",
+   "parent": "guide",
+   "kind": "info",
+   "menu_order": 20,
+   "phase": 1,
+   "legacy": [
+    "/9vwds7us",
+    "/price"
+   ]
+  },
+  {
+   "path": "guide/first-visit",
+   "title": "처음 오시는 분",
+   "parent": "guide",
+   "kind": "guide",
+   "menu_order": 30,
+   "phase": 1
+  },
+  {
+   "path": "spine/cervical-disc",
+   "title": "목디스크",
+   "parent": "spine",
+   "kind": "clinic",
+   "menu_order": 10,
+   "phase": 1
+  },
+  {
+   "path": "spine/lumbar-disc",
+   "title": "허리디스크",
+   "parent": "spine",
+   "kind": "clinic",
+   "menu_order": 20,
+   "phase": 1
+  },
+  {
+   "path": "spine/spinal-stenosis",
+   "title": "척추관협착증",
+   "parent": "spine",
+   "kind": "clinic",
+   "menu_order": 30,
+   "phase": 1
+  },
+  {
+   "path": "spine/forward-head",
+   "title": "일자목·거북목",
+   "parent": "spine",
+   "kind": "clinic",
+   "menu_order": 40,
+   "phase": 1
+  },
+  {
+   "path": "joint/frozen-shoulder",
+   "title": "오십견",
+   "parent": "joint",
+   "kind": "clinic",
+   "menu_order": 10,
+   "phase": 1
+  },
+  {
+   "path": "joint/rotator-cuff",
+   "title": "회전근개파열",
+   "parent": "joint",
+   "kind": "clinic",
+   "menu_order": 20,
+   "phase": 1
+  },
+  {
+   "path": "joint/calcific-tendinitis",
+   "title": "석회성건염",
+   "parent": "joint",
+   "kind": "clinic",
+   "menu_order": 30,
+   "phase": 1
+  },
+  {
+   "path": "joint/knee-arthritis",
+   "title": "무릎관절염",
+   "parent": "joint",
+   "kind": "clinic",
+   "menu_order": 40,
+   "phase": 1
+  },
+  {
+   "path": "joint/elbow",
+   "title": "테니스엘보·골프엘보",
+   "parent": "joint",
+   "kind": "clinic",
+   "menu_order": 50,
+   "phase": 1
+  },
+  {
+   "path": "injection/c-arm-nerve-block",
+   "title": "C-arm 유도 신경차단술",
+   "parent": "injection",
+   "kind": "clinic",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/egffq3z1"
+   ]
+  },
+  {
+   "path": "injection/ultrasound-guided",
+   "title": "초음파 유도 주사·시술",
+   "parent": "injection",
+   "kind": "clinic",
+   "menu_order": 20,
+   "phase": 1
+  },
+  {
+   "path": "injection/prolotherapy",
+   "title": "프롤로테라피·DNA 주사",
+   "parent": "injection",
+   "kind": "clinic",
+   "menu_order": 30,
+   "phase": 1
+  },
+  {
+   "path": "injection/eswt",
+   "title": "체외충격파 치료",
+   "parent": "injection",
+   "kind": "clinic",
+   "menu_order": 40,
+   "phase": 1
+  },
+  {
+   "path": "injection/manual-therapy",
+   "title": "도수치료",
+   "parent": "injection",
+   "kind": "clinic",
+   "menu_order": 50,
+   "phase": 1,
+   "legacy": [
+    "/2fw4zvhl"
+   ]
+  },
+  {
+   "path": "health/faq",
+   "title": "자주 묻는 질문",
+   "parent": "health",
+   "kind": "info",
+   "menu_order": 80,
+   "phase": 2
+  },
+  {
+   "path": "health/glossary",
+   "title": "통증 용어 사전",
+   "parent": "health",
+   "kind": "info",
+   "menu_order": 90,
+   "phase": 2
+  },
+  {
+   "path": "bijeon-back-pain",
+   "title": "비전동 허리 통증 진료",
+   "parent": null,
+   "kind": "guide",
+   "menu_order": 901,
+   "phase": 2
+  },
+  {
+   "path": "sosabeol-shoulder-pain",
+   "title": "소사벌 어깨 통증 진료",
+   "parent": null,
+   "kind": "guide",
+   "menu_order": 902,
+   "phase": 2
+  },
+  {
+   "path": "pyeongtaek-saturday-parking",
+   "title": "평택 토요일 진료·주차",
+   "parent": null,
+   "kind": "guide",
+   "menu_order": 903,
+   "phase": 2
+  },
+  {
+   "path": "privacy",
+   "title": "개인정보처리방침",
+   "parent": null,
+   "kind": "info",
+   "menu_order": 911,
+   "phase": 1
+  }
+ ]
+}

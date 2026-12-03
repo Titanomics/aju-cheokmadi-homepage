@@ -337,7 +337,7 @@ test(
 			$badges = 1 + substr_count( $t2, 'wp:aju/review-badge' ); // aju_t10_publish 가 맨 앞에 하나 + T2 답 상자 안.
 			$page   = aju_t10_publish(
 				'<!-- wp:aju/today-bar /--><!-- wp:aju/hours-table /-->' . $t2,
-				array( 'aju_sources' => array( array( 'title' => "원장 확인 출처 '성조숙증' 안내", 'url' => 'https://www.kdca.go.kr/', 'accessed' => '2026-11-01' ) ) ),
+				array( 'aju_sources' => array( array( 'title' => "원장 확인 출처 '회전근개' 안내", 'url' => 'https://www.kdca.go.kr/', 'accessed' => '2026-11-01' ) ) ),
 				array( 'featured_media' => $att )
 			);
 			assert_same( get_user_by( 'login', 'director1' )->ID, aju_t11_raw_review( $page )[0], '원장 승인 — 기록' );
@@ -2416,7 +2416,7 @@ test(
 				'textarea placeholder'   => array( '<textarea placeholder="증상"></textarea>', '<textarea placeholder="문의"></textarea>' ),
 				'option label'           => array( '<select><option label="10mg">가</option></select>', '<select><option label="20mg">가</option></select>' ),
 				'option selected'        => array( '<select><option>가</option><option selected>나</option></select>', '<select><option>가</option><option>나</option></select>' ),
-				'optgroup label'         => array( '<select><optgroup label="소아"><option>가</option></optgroup></select>', '<select><optgroup label="성인"><option>가</option></optgroup></select>' ),
+				'optgroup label'         => array( '<select><optgroup label="초진"><option>가</option></optgroup></select>', '<select><optgroup label="성인"><option>가</option></optgroup></select>' ),
 				'track default'          => array( '<video src="/t16/v.mp4"><track src="/t16/k.vtt" default></video>', '<video src="/t16/v.mp4"><track src="/t16/k.vtt"></video>' ),
 				'track kind'             => array( '<video src="/t16/v.mp4"><track src="/t16/k.vtt" kind="subtitles"></video>', '<video src="/t16/v.mp4"><track src="/t16/k.vtt" kind="metadata"></video>' ),
 				'track label'            => array( '<video src="/t16/v.mp4"><track src="/t16/k.vtt" label="한국어"></video>', '<video src="/t16/v.mp4"><track src="/t16/k.vtt" label="영어"></video>' ),
@@ -2607,8 +2607,8 @@ test(
 			array(
 				'colspan 옮겨감(O-2)' => array(
 					'field'  => 'content',
-					'a'      => '<table><tbody><tr><td colspan="2">T16 소아 10mg</td><td>T16 성인</td></tr><tr><td>1</td><td>2</td><td>3</td></tr></tbody></table>',
-					'b'      => '<table><tbody><tr><td>T16 소아 10mg</td><td colspan="2">T16 성인</td></tr><tr><td>1</td><td>2</td><td>3</td></tr></tbody></table>',
+					'a'      => '<table><tbody><tr><td colspan="2">T16 초진 10mg</td><td>T16 성인</td></tr><tr><td>1</td><td>2</td><td>3</td></tr></tbody></table>',
+					'b'      => '<table><tbody><tr><td>T16 초진 10mg</td><td colspan="2">T16 성인</td></tr><tr><td>1</td><td>2</td><td>3</td></tr></tbody></table>',
 					'seen_b' => '<td colspan="2">T16 성인</td>',
 				),
 				'fieldset 경계(O-1)'  => array(

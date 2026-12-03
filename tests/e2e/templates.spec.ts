@@ -16,7 +16,7 @@ import { renderPage } from '../../tools/seed-pages/src/render';
 
 const RUN = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const NAVER = 'https://blog.naver.com/ajoutntn/';
-// 의료광고 금지 표현 — 한 곳(ad-rules.ts). "아동발달전문지도사" 자격명만 예외(대표 확인 2026-11-25), 단위 시험 tests/unit/ad-rules.test.ts.
+// 의료광고 금지 표현 — 한 곳(ad-rules.ts). 약력의 과정 이름 "근골격초음파전문가 과정"만 예외, 단위 시험 tests/unit/ad-rules.test.ts.
 
 test.describe.configure({ timeout: 300_000 });
 
@@ -88,7 +88,7 @@ async function articleText(page: Page): Promise<string> {
 
 // ── T3 ────────────────────────────────────────────────────────────
 
-test('T3(시드 예방접종 전후 주의사항) — JS 끈 HTML: H1 질문 → 첫 문단 직답 → 목차 → 근거 표 → 하위 질문 → 이럴 땐 바로 병원 → 관련(템플릿) / 목차 링크 수 = h2 수, 각 앵커 존재 / 금지 문구 0', async ({ browser, baseURL }) => {
+test('T3(시드 처음 오시는 분) — JS 끈 HTML: H1 질문 → 첫 문단 직답 → 목차 → 근거 표 → 하위 질문 → 이럴 땐 바로 병원 → 관련(템플릿) / 목차 링크 수 = h2 수, 각 앵커 존재 / 금지 문구 0', async ({ browser, baseURL }) => {
   const t3 = await seed('guide/first-visit');
   const page = await open(browser, baseURL!, 1440);
   try {
@@ -175,7 +175,7 @@ test('T4(시드 비급여 진료비) — H1 → 기준일 → 표 / 390: 페이�
 
 // ── T5 ────────────────────────────────────────────────────────────
 
-test('T5 병원(시드 병원소개 허브) — H1 → 사실 표(상호·대표원장·진료과목·전화·주소·주차) → 게시된 하위 카드(허브 템플릿)', async ({ browser, baseURL }) => {
+test('T5 병원(시드 병원소개 허브) — H1 → 사실 표(상호·대표원장·진료과목·전화·팩스·주소·주차) → 게시된 하위 카드(허브 템플릿)', async ({ browser, baseURL }) => {
   const about = await seed('about');
   const page = await open(browser, baseURL!, 1440);
   try {
@@ -183,7 +183,9 @@ test('T5 병원(시드 병원소개 허브) — H1 → 사실 표(상호·대표
     await expect(page.locator('h1')).toHaveCount(1);
     expectOrder(await positions(page, ['h1', '.aju-sec-facts table', 'nav.aju-child-list']), 'T5 병원 순서');
     const labels = await page.locator('.aju-sec-facts tbody tr > :first-child').allTextContents();
-    expect(labels.map((l) => l.trim()), '사실 표 항목').toEqual(['상호', '대표원장', '진료과목', '전화', '주소', '층별 안내', '주차']);
+    expect(labels.map((l) => l.trim()), '사실 표 항목').toEqual(['상호', '대표원장', '진료과목', '전화', '팩스', '주소', '주차']);
+    const subjects = await page.locator('.aju-sec-facts tbody tr', { hasText: '진료과목' }).locator(':last-child').first().textContent();
+    expect(subjects?.trim(), '진료과목 = 신고 진료과목 목록 그대로').toBe('응급의학과, 가정의학과, 마취통증의학과, 신경외과, 재활의학과, 정형외과');
     const facts = await page.locator('.aju-sec-facts tbody tr > :last-child').allTextContents();
     expect(facts.join('|'), '사실 표 = 병원 정보').toContain('031-615-4555');
     const cards = await page.locator('nav.aju-child-list a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
@@ -640,7 +642,7 @@ test('수정 1 F3 — T5 병원·원장 본문(행 머리글 표)을 편집기�
           dispatch('core/block-editor').removeBlock(groups[0].clientId);
           return { headings, canLock, after: Boolean(be.getBlock(groups[0].clientId)), mode: be.getBlockEditingMode(groups[0].clientId) };
         });
-        expect(history.headings, `${path} 네 칸 머리`).toEqual(['학회', '자문', '경력']);
+        expect(history.headings, `${path} 네 칸 머리`).toEqual(['수련·경력', '학회', '이수']);
         expect([history.canLock, history.after], `${path} 직원 · 잠금 해제 불가·묶음 삭제 막힘`).toEqual([false, true]);
         expect(await validity(page), `${path} 삭제 시도 뒤 편집기 검증`).toEqual({ invalid: [], warnings: 0, missing: 0 });
       }

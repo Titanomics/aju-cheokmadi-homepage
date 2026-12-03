@@ -236,10 +236,10 @@ test( 'Sync — 게시: 허용 분류 1편만 본문 요청 → 글 등록 1(dat
 		array(
 			array( 'logNo' => '3', 'title' => '분류 없음' ),
 			array( 'logNo' => '2', 'title' => '다른 분류', 'category' => '일기' ),
-			array( 'logNo' => '1', 'title' => '칼럼 제목', 'category' => ' 성장  클리닉 ' ),
+			array( 'logNo' => '1', 'title' => '칼럼 제목', 'category' => ' 통증  클리닉 ' ),
 		)
 	);
-	$x    = aju_cs_deps( array( AJU_CS_RSS => $rss, Source::postUrl( 'ajoutntn', '1' ) => $long ), array( 'allowCategories' => array( '성장 클리닉' ) ) );
+	$x    = aju_cs_deps( array( AJU_CS_RSS => $rss, Source::postUrl( 'ajoutntn', '1' ) => $long ), array( 'allowCategories' => array( '통증 클리닉' ) ) );
 	$r    = Sync::run( array( 'publish' => true ), $x['deps'] );
 	assert_same( array( 3, 1, 2, 0 ), array( $r['seen'], $r['created'], $r['skipped'], $r['failed'] ) );
 	assert_same( array( AJU_CS_RSS, Source::postUrl( 'ajoutntn', '1' ) ), $x['seen']->getArrayCopy() );

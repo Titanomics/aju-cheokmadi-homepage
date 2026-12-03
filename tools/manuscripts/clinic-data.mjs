@@ -497,6 +497,7 @@ export const GUIDES = [
     path: 'guide/first-visit', title: '처음 오시는 분', sources: [SRC.home, { title: '아주척마디의원 기존 홈페이지 — 오시는 길', url: `${BASE}/15d4k7lc` }],
     question: '처음 진료받을 때 어떤 순서로 진행하고 무엇을 준비하나요?',
     answer: '문진·진찰로 원인을 찾고, 초음파 등 검사 결과를 함께 본 뒤 치료를 정합니다.',
+    seoDescription: '처음 진료는 문진·진찰로 원인을 찾고, 필요하면 X-ray·초음파 검사 결과를 함께 본 뒤 치료를 정하는 순서로 진행합니다. 준비물(신분증·영상 CD·소견서), 예약 방법, 접수 마감 시간, 주차를 안내합니다.',
     basisCaption: '첫 진료의 순서',
     basisHead: ['순서', '하는 일'],
     basis: [

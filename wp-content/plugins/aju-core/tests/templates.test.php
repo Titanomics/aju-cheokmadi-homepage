@@ -13,21 +13,21 @@ use Aju\Core\Nav;
 use Aju\Core\PageMeta;
 use Aju\Core\Schema\Graph;
 
-/** T3 시험 본문 — h2 = 근거(1) + 하위 질문 $questions 개 + "이럴 땐 바로 병원"(1). 글은 병원 자료 원문(예방접종 전후 주의사항·발열 Q&A). */
+/** T3 시험 본문 — h2 = 근거(1) + 하위 질문 $questions 개 + "이럴 땐 바로 병원"(1). 글은 병원 자료 원문(주사치료 전후 주의사항·주사 뒤 Q&A). */
 function aju_task8_t3( array $questions ): string {
 	return aju_t3_markup(
 		array(
-			'title'     => '예방접종 후에는 무엇을 주의해야 하나요?',
-			'answer'    => '접종 후 20~30분간 병원에 머물며 아이의 상태를 관찰합니다.',
+			'title'     => '주사치료 후에는 무엇을 주의해야 하나요?',
+			'answer'    => '주사 후 20~30분간 병원에 머물며 몸 상태를 살펴봅니다.',
 			'basis'     => array(
 				'caption' => '병원 자료 원문 기준',
 				'head'    => array( '기준', '수치', '근거' ),
-				'rows'    => array( array( '접종 후 관찰', '20~30분', '병원 자료(예방접종 전후 주의사항)' ) ),
+				'rows'    => array( array( '주사 후 관찰', '20~30분', '병원 자료(주사치료 전후 주의사항)' ) ),
 			),
 			'questions' => $questions,
 			'urgent'    => array(
 				'intro' => '',
-				'items' => array( '접종 후 열이 나거나 경련이 있으면 바로 의사에게 보여야 합니다.' ),
+				'items' => array( '주사 후 열이 나거나 숨이 차면 바로 의사에게 보여야 합니다.' ),
 			),
 		)
 	);
@@ -140,7 +140,7 @@ function aju_task8_rank_math_post( WP_Post $post ): array {
 function aju_task8_bodies(): array {
 	return array(
 		'T2'      => aju_t2_markup( aju_dev_seed_t2() ),
-		'T3'      => aju_task8_t3( array( array( '접종 당일에는 무엇을 피해야 하나요?', array( '접종 당일에는 외출, 목욕, 무리한 운동을 피하는 것이 좋습니다.' ) ) ) ),
+		'T3'      => aju_task8_t3( array( array( '주사 당일에는 무엇을 피해야 하나요?', array( '주사 당일에는 사우나, 목욕, 무리한 운동을 피하는 것이 좋습니다.' ) ) ) ),
 		'T4'      => aju_t4_markup(
 			array(
 				'table' => array(
@@ -186,8 +186,8 @@ test(
 		$four = do_blocks(
 			aju_task8_t3(
 				array(
-					array( '접종 당일에는 무엇을 피해야 하나요?', array( '접종 당일에는 외출, 목욕, 무리한 운동을 피하는 것이 좋습니다.' ) ),
-					array( '예방접종 후에 열이 나는데 괜찮은가요?', array( '예방접종 후 24~48시간 이내에 미열이나 보챔, 접종 부위 통증 등이 나타나는 것은 흔한 반응입니다.' ) ),
+					array( '주사 당일에는 무엇을 피해야 하나요?', array( '주사 당일에는 사우나, 목욕, 무리한 운동을 피하는 것이 좋습니다.' ) ),
+					array( '주사치료 후에 뻐근한데 괜찮은가요?', array( '주사치료 후 24~48시간 이내에 주사 부위가 뻐근하거나 멍이 드는 것은 흔한 반응입니다.' ) ),
 				)
 			)
 		);
@@ -199,7 +199,7 @@ test(
 		foreach ( $h2s as list( $id, $text ) ) {
 			assert_same( true, '' !== $id, "h2 '$text' 에 id" );
 		}
-		$answer = strpos( $four, '접종 후 20~30분간 병원에 머물며' );
+		$answer = strpos( $four, '주사 후 20~30분간 병원에 머물며' );
 		$nav    = strpos( $four, 'aju-toc' );
 		$first  = strpos( $four, '<h2' );
 		assert_same( true, false !== $answer && $answer < $nav && $nav < $first, "순서 직답 → 목차 → 첫 h2 ($answer < $nav < $first)" );
@@ -213,10 +213,10 @@ test(
 test(
 	'T3 앵커 — 제목 글자에서 만든다(순서·위치와 무관): 앞에 새 하위 질문을 넣어 고쳐도 기존 h2 의 id 그대로 / 같은 제목은 -2 / 직접 단 id 는 그대로 / T2 본문에는 목차를 넣지 않는다',
 	function () {
-		$q1     = array( '접종 당일에는 무엇을 피해야 하나요?', array( '접종 당일에는 외출, 목욕, 무리한 운동을 피하는 것이 좋습니다.' ) );
-		$q2     = array( '예방접종 후에 열이 나는데 괜찮은가요?', array( '대부분 자연스럽게 호전됩니다.' ) );
+		$q1     = array( '주사 당일에는 무엇을 피해야 하나요?', array( '주사 당일에는 사우나, 목욕, 무리한 운동을 피하는 것이 좋습니다.' ) );
+		$q2     = array( '주사치료 후에 뻐근한데 괜찮은가요?', array( '대부분 자연스럽게 호전됩니다.' ) );
 		$before = aju_task8_h2s( do_blocks( aju_task8_t3( array( $q1, $q2 ) ) ) );
-		$after  = aju_task8_h2s( do_blocks( aju_task8_t3( array( array( '접종 부위가 부으면 어떻게 하나요?', array( '접종부위에 심하지 않은 부종은 있을 수 있습니다.' ) ), $q1, $q2 ) ) ) );
+		$after  = aju_task8_h2s( do_blocks( aju_task8_t3( array( array( '주사 부위가 부으면 어떻게 하나요?', array( '주사부위에 심하지 않은 부종은 있을 수 있습니다.' ) ), $q1, $q2 ) ) ) );
 		$ids    = static fn( array $h2s ): array => array_column( $h2s, 0, 1 );
 		foreach ( $ids( $before ) as $text => $id ) {
 			assert_same( $id, $ids( $after )[ $text ] ?? null, "고친 뒤 '$text' 앵커 그대로" );
@@ -226,10 +226,10 @@ test(
 		$got = array_column( array_filter( $dup, static fn( array $h ): bool => '같은 질문' === $h[1] ), 0 );
 		assert_same( array( '같은-질문', '같은-질문-2' ), array_values( $got ), '같은 제목 → 번호' );
 
-		$own = str_replace( '<h2 class="wp-block-heading">접종 당일에는', '<h2 class="wp-block-heading" id="today">접종 당일에는', aju_task8_t3( array( $q1, $q2 ) ) );
+		$own = str_replace( '<h2 class="wp-block-heading">주사 당일에는', '<h2 class="wp-block-heading" id="today">주사 당일에는', aju_task8_t3( array( $q1, $q2 ) ) );
 		assert_same( true, str_contains( $own, 'id="today"' ), '직접 단 id 심기' );
 		$toc = aju_task8_toc( do_blocks( $own ) );
-		assert_same( true, in_array( array( 'today', '접종 당일에는 무엇을 피해야 하나요?' ), (array) $toc, true ), '직접 단 id 그대로 목차에 ' . wp_json_encode( $toc, JSON_UNESCAPED_UNICODE ) );
+		assert_same( true, in_array( array( 'today', '주사 당일에는 무엇을 피해야 하나요?' ), (array) $toc, true ), '직접 단 id 그대로 목차에 ' . wp_json_encode( $toc, JSON_UNESCAPED_UNICODE ) );
 
 		assert_same( null, aju_task8_toc( do_blocks( aju_t2_markup( aju_dev_seed_t2() ) ) ), 'T2 본문(h2 6개)에는 목차 없음' );
 	}

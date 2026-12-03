@@ -189,7 +189,7 @@ test( '빈 허브 — 표식 없는 손 비공개·초안 허브는 하위가 �
 	}
 } );
 
-test( '시드 허브 7개(병원 의견 2026-11-19) — 게시된 하위가 있어 모두 게시(규칙이 시드를 숨기지 않음)', function () {
+test( '시드 허브 6개(병원 의견 2026-11-19) — 게시된 하위가 있어 모두 게시(규칙이 시드를 숨기지 않음)', function () {
 	foreach ( array_keys( Nav::HUBS ) as $slug ) {
 		$hub = get_page_by_path( $slug, OBJECT, 'page' );
 		if ( ! $hub instanceof WP_Post ) {

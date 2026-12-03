@@ -17,8 +17,8 @@ import { runFixtures } from '../../tools/fixtures';
 
 const RUN = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'anthropic-ai', 'Google-Extended', 'PerplexityBot', 'Applebot-Extended', 'CCBot', 'Yeti'];
-// 의료광고 금지 표현 — 한 곳(ad-rules.ts). "아동발달전문지도사" 자격명만 예외(대표 확인 2026-11-25), 단위 시험 tests/unit/ad-rules.test.ts.
-// 병원 의견(2026-11-19 수정 1차): 발달·언어 허브 삭제(8 → 7), 허브 6개.
+// 의료광고 금지 표현 — 한 곳(ad-rules.ts). 약력의 과정 이름 "근골격초음파전문가 과정"만 예외, 단위 시험 tests/unit/ad-rules.test.ts.
+// 이 병원은 허브 6개(설계서 §4).
 const HUBS = ['about', 'guide', 'spine', 'joint', 'injection', 'health'];
 
 test.describe.configure({ timeout: 300_000 });

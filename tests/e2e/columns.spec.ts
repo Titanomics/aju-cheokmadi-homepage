@@ -97,7 +97,8 @@ test('실제 블로그 글 사본 → 등록 → /columns/ 목록·상세 200, J
 
   const detail = await publicView(baseURL!, link);
   expect(detail.status, '상세').toBe(200);
-  const first = parsed.blocks[1] as { text: string };
+  // 이 병원 블로그 글은 제목 인용 → 사진 → 문단 순서라, 순서 번호가 아니라 첫 문단 블록을 찾는다.
+  const first = parsed.blocks.find((b) => b.type === 'p') as { text: string };
   expect(first.text.trim().length, '사본의 첫 문단').toBeGreaterThan(10);
   const firstLine = first.text.split('\n')[0];
   expect(detail.html, 'JS 없는 HTML 에 본문 첫 문단').toContain(firstLine.slice(0, 60));

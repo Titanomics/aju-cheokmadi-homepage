@@ -76,7 +76,7 @@ describe('content/sitemap.json', () => {
   };
   const HUBS = ['about', 'guide', 'spine', 'joint', 'injection', 'health'];
 
-  it('다른 병원(소아과) 허브·페이지가 없다', () => {
+  it('다른 병원(본보기) 허브·페이지가 없다', () => {
     const bad = sitemap.pages.filter((p) => /^(growth|checkup|allergy|adult|development)(\/|$)/.test(p.path));
     expect(bad).toEqual([]);
   });

@@ -47,7 +47,7 @@ async function ensurePage(admin: Actor, path: string, status = 'publish', extra:
   return { id: r.body.id as number, link: r.body.link as string };
 }
 
-/** 이 시험들이 기대는 공개 페이지: 허브 7개 전부 + 하단 바 목적지 + T2 시험 페이지와 형제. */
+/** 이 시험들이 기대는 공개 페이지: 허브 6개 전부 + 하단 바 목적지 + T2 시험 페이지와 형제. */
 async function ensureBasics(admin: Actor) {
   for (const hub of SITEMAP.pages.filter((p) => p.kind === 'hub')) await ensurePage(admin, hub.path);
   await ensurePage(admin, 'consult', 'publish', { title: '상담·예약 안내' });

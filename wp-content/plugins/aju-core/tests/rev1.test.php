@@ -2,10 +2,10 @@
 /**
  * 수정 1차(병원 의견·대표 지시 2026-11-19) — `pnpm test:php`
  *
- * ① 메뉴 정리: 1차 허브 7개(발달·언어 삭제), 이 병원은 허브 6개. 계획 Global Constraints(8개)와 다르다 — 병원 의견으로 바뀜.
- * ② 홈 진료 타일: 키·사춘기·성조숙증 맨 앞(강조), 말 늦음·발열·독감 타일 없음, 한 줄 설명에 검사 이름 나열 없음.
+ * ① 메뉴 정리: 1차 허브 6개. 계획 Global Constraints(8개)와 다르다 — 병원 의견으로 바뀜.
+ * ② 홈 진료 타일: 첫 타일 강조, 지운 타일 없음, 한 줄 설명에 검사 이름 나열 없음.
  * ③ 월요일 휴진: 진료시간 요약(Render::summary — Store 설정에서 계산)에 "매주 월요일 휴진". 맨 위 띠·홈 체크 목록이 같은 함수를 쓴다.
- * ④ 줄바꿈: 메뉴 이름은 '·' 뒤·'(' 앞에서만 끊기고(<wbr>) 짧은 마디 안("오시는 길", "(따라잡기 접종)")에서는 끊기지 않는다. 홈 FAQ 에 손으로 넣은 <br> 없음.
+ * ④ 줄바꿈: 메뉴 이름은 '·' 뒤·'(' 앞에서만 끊기고(<wbr>) 짧은 마디 안("오시는 길", "(따라잡기 주사)")에서는 끊기지 않는다. 홈 FAQ 에 손으로 넣은 <br> 없음.
  * ⑤ 상담 = 네이버/카카오: 설정 칸 3개(관리자만·https·칸별 허용 호스트). 값이 없으면 그 단추 없이 전화만, 있으면 그 주소로 가는 링크(rel noopener).
  *
  * 도우미 aju_t7_as_admin()·aju_t7_page() 는 nav.test.php 것(러너가 파일을 이름순으로 모두 읽는다).
@@ -58,8 +58,8 @@ const AJU_REV1_LINKS = array(
 
 
 
-test( '② 클리닉 카드 한 줄 — 지운 진료(발달·당뇨병·호흡기 신속검사)를 말하지 않는다', function () {
-	assert_same( false, array_key_exists( 'development', Aju_Theme_Blocks::CLINIC_LINES ), '발달·언어 카드 없음' );
+test( '② 클리닉 카드 한 줄 — 옛 본보기의 허브 키가 남아 있지 않다', function () {
+	assert_same( false, array_key_exists( 'development', Aju_Theme_Blocks::CLINIC_LINES ), '옛 허브 카드 없음' );
 	foreach ( Aju_Theme_Blocks::CLINIC_LINES as $hub => $line ) {
 		assert_same( 0, preg_match( '~당뇨|HbA1c|호흡기 검체|언어치료~u', $line ), "$hub: $line" );
 	}
@@ -77,16 +77,16 @@ test( '④ 메뉴 이름 줄바꿈 — "·" 뒤·"(" 앞에서만 끊긴다(<wbr
 		Aju_Theme_Blocks::menuLabel( '진료시간·오시는 길·주차' )
 	);
 	assert_same(
-		'<span class="aju-ml"><span class="aju-nw">놓친 예방접종</span><wbr><span class="aju-nw">(따라잡기 접종)</span></span>',
-		Aju_Theme_Blocks::menuLabel( '놓친 예방접종(따라잡기 접종)' )
+		'<span class="aju-ml"><span class="aju-nw">놓친 주사치료</span><wbr><span class="aju-nw">(따라잡기 주사)</span></span>',
+		Aju_Theme_Blocks::menuLabel( '놓친 주사치료(따라잡기 주사)' )
 	);
 	assert_same( '<span class="aju-ml"><span class="aju-nw">고혈압</span></span>', Aju_Theme_Blocks::menuLabel( '고혈압' ) );
 	assert_same( '<span class="aju-ml"><span class="aju-nw">A&amp;B&lt;i&gt;</span></span>', Aju_Theme_Blocks::menuLabel( 'A&B<i>' ), '이스케이프' );
 	// 긴 마디(10자 넘음)는 묶지 않는다 — 좁은 열에서 넘치지 않게 띄어쓰기에서 끊길 수 있다.
-	assert_same( '<span class="aju-ml">예방접종 전후 주의사항·<wbr><span class="aju-nw">예진표</span></span>', Aju_Theme_Blocks::menuLabel( '예방접종 전후 주의사항·예진표' ) );
+	assert_same( '<span class="aju-ml">주사치료 전후 주의사항·<wbr><span class="aju-nw">예진표</span></span>', Aju_Theme_Blocks::menuLabel( '주사치료 전후 주의사항·예진표' ) );
 	// 괄호 안의 '·' 에서는 끊지 않는다.
 	assert_same( '<span class="aju-ml"><span class="aju-nw">결핵 검사</span><wbr><span class="aju-nw">(PPD·잠복결핵)</span></span>', Aju_Theme_Blocks::menuLabel( '결핵 검사(PPD·잠복결핵)' ) );
-	foreach ( array( '진료시간·오시는 길·주차', '놓친 예방접종(따라잡기 접종)', '성장판(골연령) 검사·AI 판독', 'A&B' ) as $title ) {
+	foreach ( array( '진료시간·오시는 길·주차', '놓친 주사치료(따라잡기 주사)', '추간판(골연령) 검사·AI 판독', 'A&B' ) as $title ) {
 		assert_same( $title, html_entity_decode( wp_strip_all_tags( Aju_Theme_Blocks::menuLabel( $title ) ) ), "글자 그대로: $title" );
 	}
 } );
@@ -110,7 +110,7 @@ test( '④ 홈 FAQ — 손으로 넣은 <br> 없이 문단(<p>), 검사 FAQ 링�
 	assert_same( false, str_contains( $html, '안내 안내' ), '"안내 안내" 없음' );
 	assert_same( false, str_contains( $html, 'respiratory-rapid-test' ), '지운 호흡기 신속검사 링크 없음' );
 	if ( Nav::isPublic( 'guide/tests' ) ) {
-		assert_same( true, str_contains( $html, esc_url( Nav::publicUrl( 'guide/tests' ) ) ), '독감·코로나 FAQ → 검사 안내' );
+		assert_same( true, str_contains( $html, esc_url( Nav::publicUrl( 'guide/tests' ) ) ), 'FAQ → 안내 쪽 링크' );
 	}
 } );
 

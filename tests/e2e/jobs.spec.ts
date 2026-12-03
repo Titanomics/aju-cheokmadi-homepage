@@ -91,10 +91,10 @@ test('예약 1개 — 칼럼 twicedaily 10:10/22:10 KST · 관리 화면 표에 
   await ctx.close();
 });
 
-test('칼럼 미리보기(운영 설정 ajoutntn · 게시 꺼짐) — [지금 실행] → 올릴 후보 27건 · RSS 1회 · 글 페이지 요청 0 · 글 0', async ({ browser }) => {
+test('칼럼 미리보기(운영 설정 ajoutntn · 게시 꺼짐) — [지금 실행] → 올릴 후보 34건 · RSS 1회 · 글 페이지 요청 0 · 글 0', async ({ browser }) => {
   const notice = await runNow(browser, 'columns');
   expect(notice).toContain('성공');
-  expect(notice).toContain('미리보기(게시 안 함): 올릴 후보 27건');
+  expect(notice).toContain('미리보기(게시 안 함): 올릴 후보 34건');
   expect(notice).toContain('칼럼 자동 게시 꺼짐');
   const j = await jobs();
   expect(j.naver).toEqual({ rss: 1, post: 0 });

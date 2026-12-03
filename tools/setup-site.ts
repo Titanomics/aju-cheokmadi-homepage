@@ -1,5 +1,5 @@
 /**
- * `pnpm setup-site <baseUrl>` — 허브 7개(content/sitemap.json 의 kind "hub" — 병원 의견 2026-11-19 로 발달·언어 삭제)와 /consult/·/privacy/(초안) 페이지,
+ * `pnpm setup-site <baseUrl>` — 허브 6개(content/sitemap.json 의 kind "hub" — 이 병원 6개 — 설계서 §4)와 /consult/·/privacy/(초안) 페이지,
  *   외국어 쪽 30개(content/i18n — 영어·베트남어·중국어 × 10쪽, 게시 — 대표 결정 2026-11-26)를 **없을 때만** 만든다(Task 9).
  *
  * - 대상: 인자 하나, http(s):// 절대 주소만(스킴 없는 값·~/.ssh/config 식 별칭·user@host:경로·사용자 정보·쿼리 거부 — Task 1 남은 한계).
@@ -158,7 +158,7 @@ async function findPage(api: Http, path: string): Promise<{ id: number; status: 
 }
 
 /**
- * 허브·상담 페이지를 없을 때만 만든다. hubs 'default' = content/sitemap.json 의 허브 7개(병원 의견 2026-11-19). extraHubs 는 시험용(최상위 허브 경로).
+ * 허브·상담 페이지를 없을 때만 만든다. hubs 'default' = content/sitemap.json 의 허브 6개(병원 의견 2026-11-19). extraHubs 는 시험용(최상위 허브 경로).
  */
 export async function setupSite(opts: {
   baseUrl: string;
@@ -220,7 +220,7 @@ export async function setupSite(opts: {
   }
 
   // 외국어 쪽(대표 결정 2026-11-26 — 영어·베트남어·중국어 × 10쪽 = 30): content/i18n 원고로 **게시**한다(외국어 쪽은 원장 검토 배지 없음 — 한국어 쪽의 번역).
-  // 진료시간·금액 같은 값은 원고에 없고 블록이 한국어 원천에서 그린다 → 한국어 쪽(비급여·제증명·예방접종·영유아검진)이 게시되기 전에는 그 표가 비어 보인다.
+  // 진료시간·금액 같은 값은 원고에 없고 블록이 한국어 원천에서 그린다 → 한국어 쪽(비급여·제증명)이 게시되기 전에는 그 표가 비어 보인다.
   // 언어 홈(/en/ 등)이 먼저, 그 아래 쪽은 언어 홈을 부모로. 이미 있으면 그대로 둔다(두 번 실행해도 중복 0).
   const theme = `${base}/wp-content/themes/aju`;
   const roots = new Map<string, number>();

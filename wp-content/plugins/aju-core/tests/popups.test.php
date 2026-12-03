@@ -146,7 +146,7 @@ test(
 	'금지 표현(AD_BANNED 와 같은 식): 제목·글 어디든 걸리면 banned + 걸린 말',
 	function () {
 		assert_same( array( 'codes' => array( 'banned' ), 'hit' => '이벤트' ), Popups::problems( '연말 이벤트 안내', aju_pop_ok() ) );
-		assert_same( array( 'codes' => array( 'banned' ), 'hit' => '할인' ), Popups::problems( '독감 접종 안내', aju_pop_ok( array( 'text' => '12월 독감 접종 할인' ) ) ) );
+		assert_same( array( 'codes' => array( 'banned' ), 'hit' => '할인' ), Popups::problems( '연휴 진료 안내', aju_pop_ok( array( 'text' => '12월 도수치료 할인' ) ) ) );
 		foreach ( array( '최고', '1위', '100%', '완치', '후기', '척추관절 전문', '이벤트', '보증' ) as $word ) {
 			assert_same( true, null !== Popups::bannedHit( "안내 $word" ), $word );
 		}

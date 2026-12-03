@@ -2,7 +2,7 @@
  * `pnpm fixtures [baseUrl]` — **로컬 전용**(계획 Task 9: http://127.0.0.1 이 아니면 거부) e2e·verify 공개 콘텐츠 맞추기.
  *
  * 로컬 시험 계정 admin/password(dev/blueprint.json)로 로그인해 REST 로 **없을 때만** 만든다(여러 번 돌려도 같은 결과):
- *   - 허브 7개(content/sitemap.json kind hub — 병원 의견 2026-11-19 로 발달·언어 삭제 — 없으면 setup-site 와 같은 방식: 템플릿 page-hub·게시 요청 → 하위 전까지 비공개)
+ *   - 허브 6개(content/sitemap.json kind hub — 이 병원 6개 — 설계서 §4 — 없으면 setup-site 와 같은 방식: 템플릿 page-hub·게시 요청 → 하위 전까지 비공개)
  *   - 허브마다 공개 하위 1개 이상(없으면 `{허브}/fixture` 를 그 허브 하위 kind 이름으로 게시 → 허브 자동 공개)
  *   - /guide/hours/(진료시간 바·표 블록) 게시 · 의료진 페이지(aju_physician) 1개 · 공지 11건 · 칼럼 1건(게시)
  *   - /privacy/ 개인정보처리방침 게시(저장소 원문 content/legal/privacy.md — 바닥글 법적 링크·화면 시험. 운영은 setup-site 가 초안으로만 만든다)

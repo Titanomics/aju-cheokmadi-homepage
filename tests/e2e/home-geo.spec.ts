@@ -17,7 +17,7 @@ const SITEMAP = JSON.parse(readFileSync(new URL('../../content/sitemap.json', im
 };
 
 /** FAQ 답 링크 목적지(코디네이터 Ruling B — 원문 주제와 맞는 공개 페이지). */
-// 수정 1차(2026-11-19): 호흡기 신속검사 페이지 삭제(병원 의견) → 독감·코로나 FAQ 는 검사 안내로.
+// 홈 FAQ 답의 링크 목적지.
 const FAQ_TARGETS = ['guide/hours', 'guide/first-visit', 'joint/catch-up-vaccination', 'joint/infant-checkup', 'guide/tests'];
 
 test.describe.configure({ timeout: 300_000 });
@@ -191,7 +191,7 @@ test('B 홈 본문 — §4 쓰지 않는 문구·C## 근거 확인 문구 0건, 
     expect(faqText.length, 'FAQ 구역 있음').toBeGreaterThan(0);
     // copy-sources.md §4(쓰지 않는 문구) + content-inventory §5 C##(근거 확인 전) — 원문 표기 그대로의 핵심 낱말.
     for (const banned of [
-      '365일', '5인 의사', '오전 8:00', '83배', '100% 선착순', '만6세부터', '1년에 한 번은 성장판', '식약청 인증', 'CRESCOM',
+      '365일', '5인 의사', '오전 8:00', '83배', '100% 선착순', '만6세부터', '1년에 한 번은 추간판', '식약청 인증', 'CRESCOM',
       '108종', '19종', '대학병원 수준', '암 발병 위험', '가장 적극적인 면역치료', '3명중 1명', '3명 중 1명', '6명 중 1명', '37권', '72대',
     ]) {
       expect(main, `홈 본문 "${banned}"`).not.toContain(banned);

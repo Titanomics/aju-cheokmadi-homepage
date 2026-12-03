@@ -18,6 +18,8 @@ const PHONE = '031-615-4555';
 const yamlStr = (s) => (/[:#\[\]{}&*!|>'"%@`,]|^\s|\s$|^-/.test(s) ? JSON.stringify(s) : s);
 const fileName = (path) => `${path.split('/').join('__')}.md`;
 const cut = (s, n) => ([...s].length <= n ? s : `${[...s].slice(0, n - 1).join('')}…`);
+/** 설명문 후보 가운데 n자 안에서 가장 긴 것(없으면 마지막 후보를 자른다) — 말줄임표로 끊긴 설명문을 피한다. */
+const fit = (n, ...cands) => cands.filter((c) => [...c].length <= n).sort((x, y) => [...y].length - [...x].length)[0] ?? cut(cands[cands.length - 1], n);
 
 function front(o) {
   const lines = ['---', `path: ${o.path}`, `title: ${yamlStr(o.title)}`, `kind: ${o.kind}`];
@@ -61,8 +63,14 @@ for (const c of CLINIC) {
         path: c.path, title: c.title, kind: 'clinic', question: c.question, answer: c.answer, faq: c.faq,
         topic: c.path.startsWith('spine/') || c.path.startsWith('joint/') ? 'disease' : undefined,
         sources: c.sources,
-        seoTitle: cut(`${c.title} — ${c.question} | ${TAIL}`, 60),
-        seoDescription: cut(`${c.answer} ${TAIL}의 ${c.title} 안내입니다. 전화 ${PHONE}.`, 160),
+        seoTitle: fit(60, `${c.title} — ${c.question} | ${TAIL}`, `${c.title} — ${c.question} | ${NAME}`, `${c.title} | ${TAIL}`),
+        seoDescription: fit(
+          160,
+          `${c.answer} ${TAIL}의 ${c.title} 안내입니다. 진료 과정, 부작용과 주의사항, 자주 묻는 질문을 정리했습니다. 전화 ${PHONE}.`,
+          `${c.answer} ${TAIL}의 ${c.title} 안내입니다. 진료 과정과 부작용·주의사항을 정리했습니다. 전화 ${PHONE}.`,
+          `${c.answer} ${TAIL}의 ${c.title} 안내입니다. 과정과 주의사항을 정리했습니다. 전화 ${PHONE}.`,
+          `${c.answer} ${TAIL}의 ${c.title} 안내입니다. 전화 ${PHONE}.`,
+        ),
         notes: [
           `초안 — 원장 승인 전에는 공개되지 않는다. 검토 담당: ${c.reviewer}(편집기 "의학 정보" 패널의 검토자는 승인한 원장으로 자동 기록).`,
           '사실의 원천: 기존 홈페이지 해당 쪽(2026-12-03 실측)과 병원 기획안의 병원 제공 시술·장비 목록(2026-11-18). 홍보 문장은 옮기지 않았다.',
@@ -83,8 +91,8 @@ for (const g of GUIDES) {
       front({
         path: g.path, title: g.title, kind: 'guide', question: g.question, answer: g.answer, faq: [],
         sources: g.sources,
-        seoTitle: cut(`${g.title} — ${g.question} | ${TAIL}`, 60),
-        seoDescription: cut(`${g.answer} ${TAIL}의 안내입니다. 전화 ${PHONE}.`, 160),
+        seoTitle: fit(60, `${g.title} — ${g.question} | ${TAIL}`, `${g.title} — ${g.question}`, `${g.title} | ${TAIL}`),
+        seoDescription: fit(160, ...(g.seoDescription ? [`${g.seoDescription} ${TAIL}. 전화 ${PHONE}.`] : []), `${g.answer} ${TAIL}의 안내입니다. 전화 ${PHONE}.`),
         notes: ['초안 — 원장 승인 전에는 공개되지 않는다.', '사실의 원천: 병원 기획안의 치료 과정·진료안내(준비물), 기존 홈페이지 오시는 길, 병원 블로그 안내서(접수 마감). "이럴 땐 바로 병원"은 척추 원고의 응급 신호 문장과 같은 일반 안내 — 원장 확인.'],
       }) + body,
   });

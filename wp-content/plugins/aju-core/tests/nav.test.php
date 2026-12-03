@@ -94,7 +94,7 @@ function aju_t7_rand(): string {
 	return strtolower( wp_generate_password( 6, false ) );
 }
 
-test( '1차 = 허브 7개 고정 목록(병원 의견 2026-11-19 — 발달·언어 삭제, 성장 앞으로) — 최상위 비허브 게시 페이지는 1차에 없다', function () {
+test( '1차 = 허브 6개 고정 목록(이 병원 6개 — 설계서 §4) — 최상위 비허브 게시 페이지는 1차에 없다', function () {
 	$rand = aju_t7_rand();
 	$top  = aju_t7_page( "t7-top-$rand", "T7 최상위 $rand" );
 	try {
@@ -400,7 +400,7 @@ test( '고정 항목 상담 — /consult/ 페이지가 비공개면 소속 허�
 test( '브레드크럼 — 홈 > 허브 > 현재(현재는 링크 표시만), 비공개 조상은 생략(화면·JSON-LD 같은 원천 — 수정 1 R04)', function () {
 	$rand = aju_t7_rand();
 	aju_t7_with_hub(
-		'injection', // 수정 1차: 발달·언어 허브 삭제 → 비수술치료 허브를 빌린다
+		'injection', // 비수술치료 허브를 빌린다
 		static function ( int $hub ) use ( $rand ): void {
 			$mid  = aju_t7_page( "t7-mid-$rand", "T7 중간 $rand", $hub, 'draft' );
 			$leaf = aju_t7_page( "t7-leaf-$rand", "T7 끝 $rand", $mid, 'publish' );

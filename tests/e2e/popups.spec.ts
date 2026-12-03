@@ -319,7 +319,7 @@ test('휴대폰 390×844 — 하단 바 위 카드 하나씩, 화면 30% 이하,
   await clearPopups();
   const png = readFileSync(await scheduleImage(browser, testInfo.outputPath('schedule-example.png'))).toString('base64');
   await makePopup({ title: TITLE, text: ALT, link: '/notices/', end: kst(7), order: 1, image: true, image_png: png });
-  await makePopup({ title: '독감 예방접종 안내(예시)', text: '독감 예방접종은 진료시간에 접수합니다. 자세한 내용은 공지사항을 봐 주세요.', link: '/notices/', end: kst(7), order: 2 });
+  await makePopup({ title: '연휴 진료일정 안내(예시)', text: '연휴 진료일정은 공지사항에 올립니다. 자세한 내용은 공지사항을 봐 주세요.', link: '/notices/', end: kst(7), order: 2 });
   const v = await visitor(browser, baseURL!, { width: 390, height: 844 });
   try {
     await v.page.goto('/', { waitUntil: 'networkidle' });
@@ -347,7 +347,7 @@ test('휴대폰 390×844 — 하단 바 위 카드 하나씩, 화면 30% 이하,
     await expect(first, '팝업은 그대로').toBeVisible();
 
     await first.getByRole('button', { name: '닫기' }).click();
-    const second = v.page.getByRole('dialog', { name: '독감 예방접종 안내(예시)' });
+    const second = v.page.getByRole('dialog', { name: '연휴 진료일정 안내(예시)' });
     await expect(second).toBeVisible();
     await expect(second, '다음 창으로 초점').toBeFocused();
     await expect(second.getByRole('link', { name: '자세히 보기' })).toHaveAttribute('href', `${new URL(baseURL!).origin}/notices/`);

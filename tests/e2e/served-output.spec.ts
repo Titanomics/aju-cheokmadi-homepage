@@ -244,9 +244,9 @@ test('수정 12 Ruling 2 — 다른 문맥: 원장 승인 페이지의 REST cont
   expect((await rawReview(id))[1], '기록 그대로').toBe('2026-11-17');
 });
 
-test('수정 12 과잉 차단 없음 — 로컬 시드 T2 시험 페이지 본문 + 출처를 원장이 성장 허브 아래 게시: 익명·로그인(직원·원장·관리자) 공개 응답 모두 배지·reviewedBy·lastReviewed, 기록 그대로', async ({ baseURL }) => {
+test('수정 12 과잉 차단 없음 — 로컬 시드 T2 시험 페이지 본문 + 출처를 원장이 비수술치료 허브 아래 게시: 익명·로그인(직원·원장·관리자) 공개 응답 모두 배지·reviewedBy·lastReviewed, 기록 그대로', async ({ baseURL }) => {
   test.setTimeout(300_000);
-  const r = await restGet(admin, '/wp/v2/pages?slug=wisdom-tooth&context=edit&status=publish');
+  const r = await restGet(admin, '/wp/v2/pages?slug=manual-therapy&context=edit&status=publish');
   expect(r.body.length, 'T2 시험 페이지(dev 시드)').toBe(1);
   const created = await restPost(director, '/wp/v2/pages', {
     title: `T12 T2 ${RUN}`,
@@ -254,7 +254,7 @@ test('수정 12 과잉 차단 없음 — 로컬 시드 T2 시험 페이지 본�
     parent: r.body[0].parent,
     menu_order: 992,
     content: r.body[0].content.raw,
-    meta: { aju_data_asof: '2026-11-01', aju_sources: [{ title: `질병관리청 '성조숙증' ${RUN}`, url: 'https://www.kdca.go.kr/', accessed: '2026-11-01' }] },
+    meta: { aju_data_asof: '2026-11-01', aju_sources: [{ title: `질병관리청 '회전근개' ${RUN}`, url: 'https://www.kdca.go.kr/', accessed: '2026-11-01' }] },
   });
   expect(created.status, '원장 · T2 초안').toBe(201);
   const link = await publish(created.body.id);

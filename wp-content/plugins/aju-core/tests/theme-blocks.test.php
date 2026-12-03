@@ -65,7 +65,7 @@ function aju_t7f3_template_block( int $id, string $name ): string {
 
 
 test(
-	'수정 3 결정 2·3 — T2 본문(aju_t2_markup — FAQ 까지, 로컬 시드 T2 원문)을 원장이 성장 허브 아래 게시 → 검토 배지·reviewedBy·lastReviewed(해석 불완전 없음), 그 화면에 템플릿 관련(같은 허브 게시 하위)·예약·전화·출처 / 출처는 검토 대상 메타 — 관리자가 바꾸면 템플릿 출처는 새 값, 검토 표시 없음',
+	'수정 3 결정 2·3 — T2 본문(aju_t2_markup — FAQ 까지, 로컬 시드 T2 원문)을 원장이 비수술치료 허브 아래 게시 → 검토 배지·reviewedBy·lastReviewed(해석 불완전 없음), 그 화면에 템플릿 관련(같은 허브 게시 하위)·예약·전화·출처 / 출처는 검토 대상 메타 — 관리자가 바꾸면 템플릿 출처는 새 값, 검토 표시 없음',
 	function () {
 		assert_same( true, function_exists( 'aju_t2_markup' ) && function_exists( 'aju_dev_seed_t2' ), 'T2 마크업(테마)·로컬 시드 원문(dev mu-plugin)' );
 		$content = aju_t2_markup( aju_dev_seed_t2() );
@@ -125,7 +125,7 @@ test(
 	function () {
 		$r = aju_t7_rand();
 		aju_t7_with_hub(
-			'injection', // 수정 1차(2026-11-19): 발달·언어 허브 삭제 → 비수술치료 허브를 빌린다
+			'injection', // 비수술치료 허브를 빌린다
 			static function ( int $hub ) use ( $r ): void {
 				$made = array();
 				try {

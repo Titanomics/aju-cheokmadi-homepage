@@ -287,11 +287,11 @@ test(
 				$id,
 				'aju_terms',
 				array(
-					array( 'term' => '성조숙증', 'description' => '또래보다 사춘기가 일찍 시작되는 것.' ),
+					array( 'term' => '회전근개', 'description' => '어깨 관절을 지지하는 네 근육의 힘줄.' ),
 					array( 'term' => '', 'description' => '용어 없음' ),
 				)
 			);
-			assert_same( array( array( 'term' => '성조숙증', 'description' => '또래보다 사춘기가 일찍 시작되는 것.' ) ), get_post_meta( $id, 'aju_terms', true ) );
+			assert_same( array( array( 'term' => '회전근개', 'description' => '어깨 관절을 지지하는 네 근육의 힘줄.' ) ), get_post_meta( $id, 'aju_terms', true ) );
 		} finally {
 			aju_t6_cleanup( $id );
 		}
@@ -592,7 +592,7 @@ function aju_t6_approved( DateTimeImmutable $now ): int {
 			'aju_data_asof'       => '2026-11-01',
 			'aju_sources'         => array( array( 'title' => '질병관리청', 'url' => 'https://www.kdca.go.kr/', 'accessed' => '2026-11-01' ) ),
 			'aju_physician'       => array( 'name' => '원장 확인 의료진' ),
-			'aju_terms'           => array( array( 'term' => '성조숙증', 'description' => '이차 성징이 또래보다 이르게 나타나는 것' ) ),
+			'aju_terms'           => array( array( 'term' => '회전근개', 'description' => '어깨 관절을 지지하는 네 근육과 힘줄' ) ),
 			'rank_math_title'       => '원장 확인 SEO 제목',
 			'rank_math_description' => '원장 확인 SEO 설명',
 		),
@@ -783,7 +783,7 @@ function aju_t6_scheduled_revision( DateTimeImmutable $approved_on, array $skip 
 		'aju_data_asof'       => '2026-11-01',
 		'aju_sources'         => array( array( 'title' => '질병관리청', 'url' => 'https://www.kdca.go.kr/', 'accessed' => '2026-11-01' ) ),
 		'aju_physician'       => array( 'name' => '원장 확인 의료진' ),
-		'aju_terms'           => array( array( 'term' => '성조숙증', 'description' => '이차 성징이 또래보다 이르게 나타나는 것' ) ),
+		'aju_terms'           => array( array( 'term' => '회전근개', 'description' => '어깨 관절을 지지하는 네 근육과 힘줄' ) ),
 		'rank_math_title'       => '원장 확인 SEO 제목',
 		'rank_math_description' => '원장 확인 SEO 설명',
 	);
@@ -1155,7 +1155,7 @@ function aju_t6_medical_meta( array $skip = array() ): array {
 			'aju_data_asof'       => '2026-11-01',
 			'aju_sources'         => array( array( 'title' => '질병관리청', 'url' => 'https://www.kdca.go.kr/', 'accessed' => '2026-11-01' ) ),
 			'aju_physician'       => array( 'name' => '원장 확인 의료진' ),
-			'aju_terms'           => array( array( 'term' => '성조숙증', 'description' => '이차 성징이 또래보다 이르게 나타나는 것' ) ),
+			'aju_terms'           => array( array( 'term' => '회전근개', 'description' => '어깨 관절을 지지하는 네 근육과 힘줄' ) ),
 			'rank_math_title'       => '원장 확인 SEO 제목',
 			'rank_math_description' => '원장 확인 SEO 설명',
 		),
@@ -2525,12 +2525,12 @@ test(
 	function () {
 		$director = get_user_by( 'login', 'director1' );
 		$medical  = aju_t6_page(
-			array( 'post_title' => '성조숙증' ),
+			array( 'post_title' => '회전근개' ),
 			array(
 				'aju_data_asof'   => '2026-11-01',
 				'aju_reviewed_by' => $director->ID,
 				'aju_reviewed_at' => '2026-11-17',
-				'aju_sources'     => array( array( 'title' => '대한소아내분비학회', 'url' => 'https://www.kspe.or.kr/', 'accessed' => '2026-11-01' ) ),
+				'aju_sources'     => array( array( 'title' => '질병관리청 국가건강정보포털', 'url' => 'https://health.kdca.go.kr/', 'accessed' => '2026-11-01' ) ),
 			)
 		);
 		$plain    = aju_t6_page( array(), array( 'aju_reviewed_by' => $director->ID, 'aju_reviewed_at' => '2026-11-17' ) );
@@ -2543,10 +2543,10 @@ test(
 					'@type'        => 'MedicalWebPage',
 					'@id'          => $link . '#webpage',
 					'url'          => $link,
-					'name'         => '성조숙증',
+					'name'         => '회전근개',
 					'lastReviewed' => '2026-11-17',
 					'reviewedBy'   => array( '@type' => 'Person', 'name' => $director->display_name ),
-					'citation'     => array( array( '@type' => 'CreativeWork', 'name' => '대한소아내분비학회', 'url' => 'https://www.kspe.or.kr/' ) ),
+					'citation'     => array( array( '@type' => 'CreativeWork', 'name' => '질병관리청 국가건강정보포털', 'url' => 'https://health.kdca.go.kr/' ) ),
 				),
 				Graph::page( get_post( $medical ) )
 			);
@@ -2603,7 +2603,7 @@ test(
 test(
 	'Graph::glossary() — 용어가 있으면 DefinedTermSet(hasDefinedTerm), 없으면 null',
 	function () {
-		$id    = aju_t6_page( array( 'post_title' => '용어 사전' ), array( 'aju_terms' => array( array( 'term' => '성장판', 'description' => '뼈 끝의 연골 부위.' ) ) ) );
+		$id    = aju_t6_page( array( 'post_title' => '용어 사전' ), array( 'aju_terms' => array( array( 'term' => '추간판', 'description' => '척추뼈 사이의 연골 조직.' ) ) ) );
 		$empty = aju_t6_page();
 		try {
 			$link = get_permalink( $id );
@@ -2616,7 +2616,7 @@ test(
 					'hasDefinedTerm' => array(
 						array(
 							'@type'            => 'DefinedTerm',
-							'name'             => '성장판',
+							'name'             => '추간판',
 							'description'      => '뼈 끝의 연골 부위.',
 							'inDefinedTermSet' => array( '@id' => $link . '#glossary' ),
 						),

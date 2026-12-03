@@ -114,7 +114,7 @@ export function buildSite(o: SiteOptions = {}): Map<string, Resp> {
   const site = new Map<string, Resp>();
   const html = (body: string): Resp => ({ status: 200, type: 'text/html; charset=UTF-8', body });
   const specs: PageSpec[] = [
-    { path: '/', body: '<p>홈 본문 <a href="/spine/height/">키 성장 안내</a></p>' },
+    { path: '/', body: '<p>홈 본문 <a href="/spine/height/">목디스크 안내</a></p>' },
     { path: '/spine/' },
     { path: '/spine/height/', faqScreen: FAQ, faqSchema: FAQ },
     { path: '/notices/' },

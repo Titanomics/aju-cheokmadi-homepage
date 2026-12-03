@@ -1,7 +1,7 @@
 <?php
 /**
  * Task 10 — 옛 주소 301(Redirects). `pnpm test:php`
- * 계획 Step 2: sub04_00 → /spine/ · 공지 상세 idx=5566 → 매핑값(없으면 /notices/) · /m/sub/sub03_01.html → 영유아검진 대상 ·
+ * 계획 Step 2: sub04_00 → /spine/ · 공지 상세 idx=5566 → 매핑값(없으면 /notices/) · /m/… ·
  *   /spine/ → null · 대상 페이지를 비공개로 바꾸면 허브로, 허브도 비공개면 / 로.
  * 시드(dev/mu-plugins/aju-dev-seed.php) 페이지 상태를 바꾼 시험은 끝에 되돌린다.
  */

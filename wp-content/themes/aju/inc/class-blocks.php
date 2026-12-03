@@ -437,7 +437,7 @@ final class Aju_Theme_Blocks {
 	/**
 	 * 메뉴 이름 HTML(수정 1차 — 대표 "줄넘김 이상하게 하지 말라고"): 끊을 자리를 '·' 뒤와 '(' 앞(괄호 밖)으로 정하고(<wbr>), 그 사이 마디가
 	 * 짧으면(NOWRAP_MAX 이하) 한 줄로 묶는다(span.aju-nw — white-space nowrap). 글자는 그대로(태그만 더함). 예:
-	 * "진료시간·오시는 길·주차" → 진료시간· | 오시는 길· | 주차 ("오시는 / 길"로 끊기지 않음), "놓친 예방접종(따라잡기 접종)" → 놓친 예방접종 | (따라잡기 접종).
+	 * "진료시간·오시는 길·주차" → 진료시간· | 오시는 길· | 주차 ("오시는 / 길"로 끊기지 않음), "놓친 주사치료(따라잡기 주사)" → 놓친 주사치료 | (따라잡기 주사).
 	 */
 	/** 메뉴 이름 마디: '·' 뒤·'(' 앞(괄호 밖)에서 나눈 조각 목록(글자 그대로). @return list<string> */
 	private static function menuChunks( string $title ): array {
@@ -1297,7 +1297,7 @@ final class Aju_Theme_Blocks {
 		return self::wrap( 'ul', 'aju-concerns', $cells );
 	}
 
-	/** 클리닉 카드 — 허브(영유아검진~건강정보) 이름 + 원문 한 줄 + 게시된 하위 3개. 허브 열이 메뉴에 없으면 카드도 없다. */
+	/** 클리닉 카드 — 허브(척추클리닉~건강정보) 이름 + 원문 한 줄 + 게시된 하위 3개. 허브 열이 메뉴에 없으면 카드도 없다. */
 	public static function clinicCards( array $attrs, $block ): string {
 		$cards = '';
 		foreach ( self::tree() as $hub ) {

@@ -39,7 +39,7 @@ const GAP_SPAN = 8;
 const TAIL_SPAN = 12;
 const SENTENCE_ENDS = ['.', '!', '?', '\n'];
 /** 마디를 끊는 말(부정 꼬리를 찾는 범위를 여기서 자른다). PHP 쪽 CLAUSE_BREAKS 와 같은 값·같은 순서. */
-const CLAUSE_BREAKS = ['지만', '으나', '는데', ','];
+const CLAUSE_BREAKS = ['지만', '으나', '는데', '이며', '하며'];
 const STOPS = ['.', '!', '?', '\n', ',', '·', '|', '(', ')', '/'];
 
 const chars = (s: string): string[] => Array.from(s);

@@ -84,7 +84,7 @@ for (const c of CLINIC) {
 for (const g of GUIDES) {
   let body = `## 근거\n\n${g.basisCaption}\n\n${table(g.basisHead, g.basis)}\n\n`;
   if (g.questions.length) body += `## 하위 질문\n\n${g.questions.map(([q, a]) => `### ${q}\n\n${a.join('\n\n')}`).join('\n\n')}\n\n`;
-  body += `## 이럴 땐 바로 병원\n\n${ul(g.urgent)}\n`;
+  body += `## 이럴 땐 바로 병원\n\n${g.urgentIntro ? `${g.urgentIntro}\n\n` : ''}${ul(g.urgent)}\n`;
   pages.push({
     file: fileName(g.path),
     text:
@@ -144,7 +144,7 @@ for (const d of DOCTORS) {
         photo: { src: `assets/img/doctors/${d.photo}`, alt: `${d.name} ${d.role}` },
         sources: [{ title: `${NAME} 기존 홈페이지 — 병원소개(이력 출처)`, url: `${BASE}/profile` }],
         seoTitle: cut(`${d.name} ${d.role} — ${d.specialty} 이력 | ${TAIL}`, 60),
-        seoDescription: cut(`${NAME} ${d.name} ${d.role}을 소개합니다. ${d.specialty}, ${d.edu}. 수련·경력·학회·이수 과정은 기존 홈페이지 병원소개에 적힌 그대로 옮겼습니다. ${ADDRESS}. 전화 ${PHONE}.`, 160),
+        seoDescription: cut(`${NAME} ${d.name} ${d.role}을 소개합니다. ${d.specialty}, ${d.edu}. 수련·경력, 학회 활동, 이수 과정을 안내합니다. ${ADDRESS}. 전화 ${PHONE}.`, 160),
         notes: ['이력(경력·학회·이수)은 기존 홈페이지 병원소개(/profile, 2026-12-03 실측)에 적힌 표기 그대로다(대표 결정 2026-12-03 — 학회 표기는 사실 그대로). 사이트에 두 번 적힌 "대한근골격초음파학회"는 정회원 한 줄로 합쳤다.', '응급실 근무 기간(기획안 "7년"·블로그 "10년 이상")은 자료가 어긋나 숫자를 쓰지 않았다(조사 §5).'],
       }) +
       `## 이력\n\n${ul([`직함: ${d.role}`, `전문의: ${d.specialty}`, `학력: ${d.edu}`])}\n\n${d.groups.map(([g, items]) => `### ${g}\n\n${ul(items)}`).join('\n\n')}\n`,

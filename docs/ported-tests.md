@@ -18,5 +18,5 @@
 - 구조화 데이터: `Dentist` → `MedicalClinic`, `medicalSpecialty`·`postalCode` 없음(빈 값은 내지 않음), `faxNumber` 있음, `sameAs` 5 → 3.
 - 병원 정의 문장: "…에 있는 치과입니다" → "…비전동에 있는 척추·관절 통증을 진료하는 의원입니다"(끝말 = `config/clinic.php` `clinicKind`, 동 = `neighborhood`).
 - 비급여: 41줄 → 42줄, 범위 금액(`amountMax`)·부가세 `-`(표기 없음) 시험 추가.
-- 의료광고 시험 문장(`tests/fixtures/ad-rules/cases.json`): 치과 문장 → 통증 의원 문장 99개(걸림 57·통과 42).
+- 의료광고 시험 문장(`tests/fixtures/ad-rules/cases.json`): 치과 문장 → 통증 의원 문장 107개(걸림 61·통과 46).
 - "○○ 전문" 정규식의 고유 이름 예외: 본보기의 민간 자격명 → 약력의 과정 이름 "근골격초음파전문가 과정" 하나.

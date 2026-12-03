@@ -91,13 +91,13 @@ docs/{runbook-cafe24,manuscript-review-notes,ported-tests}.md
 - [ ] **Step 2:** `clinic.php`(Global Constraints 값, `medicalSpecialty` 빈 값, `businessNumber`·`postalCode` 빈 값), `hours.php`, `fees.php`(기존 사이트 39항목 + 심평원 공개 값 대조 반영 = 42항목·기준일 2026-09-03·분류 5개, "무료"는 금액 0), `column-sync.json`(`ajoutntn`, 허용 분류 3개).
 - [ ] **Step 3:** Commit `feat(config): 아주척마디의원 기본 정보·진료시간·비급여 39항목`
 
-### Task 4: 사이트맵·허브·메뉴·주소·301
+### Task 4: 사이트맵·허브·메뉴·주소·301 (1차 32주소 — 홈 1·고정 페이지 28·상담 1·게시판 2)
 
 **Files:** `content/sitemap.json`, `aju-core/config/redirects.csv`, `src/Nav.php`·`Routes.php`·`Redirects.php`(허브 목록·게시판 소속), `tests/unit/redirects-csv.test.ts`, `aju-core/tests/{nav,routes,redirects}.test.php`
 
 - [ ] **Step 1:** `sitemap.json` — 설계서 §4 의 phase 1 고정 페이지 28개(허브 6·사실 쪽 7·진료 14·가이드 1 — 여기에 `/consult/`·`/notices/`·`/columns/`·홈을 더하면 32주소) + phase 2 5개, `kind`(hub·clinic·entity·info·guide), `legacy`.
 - [ ] **Step 2:** `redirects.csv` — `/profile`→`/about/doctors/park-kwangho/`, `/egffq3z1`→`/injection/c-arm-nerve-block/`, `/2fw4zvhl`→`/injection/manual-therapy/`, `/70vjeqoe`→`/about/equipment/`, `/9vwds7us`→`/guide/fees/`, `/15d4k7lc`→`/guide/hours/`, `/blog`·`/blog/블로그`·견본 글 9개→`/columns/`, `/price`→`/guide/fees/`, `/location`→`/guide/hours/`, `/news`→`/notices/`. 시험: 각 행 301 + 도착 쪽 제목, `/spine/`·`/joint/`·`/injection/` 은 200.
-- [ ] **Step 3:** Commit `feat(nav): 사이트맵 31주소·허브 6개·옛 주소 301`
+- [ ] **Step 3:** Commit `feat(nav): 사이트맵 32주소·허브 6개·옛 주소 301`
 
 ### Task 5: 구조화 데이터 — MedicalClinic·Person
 
@@ -111,7 +111,7 @@ docs/{runbook-cafe24,manuscript-review-notes,ported-tests}.md
 
 **Files:** `themes/aju/theme.json`·`assets/css/site.css`(색 토큰), `assets/img/**`(approved 만), `assets/img/brand/logo.svg`·`og.png`, `patterns/home-*.php`·`entity-*.php`, `inc/class-blocks.php`(홈 고민 6칸·클리닉 카드·둘러보기·장비 카드), `parts/*.html`
 
-- [ ] **Step 1:** 색 남색 `#142C52`·청록 `#288591`. 로고 SVG(심벌 도형 + 글자). 복사해 온 이미지 0, approved 21파일 중 쓰는 것만 복사 → `tests/unit/leak.test.ts` 의 해시 대조 PASS.
+- [ ] **Step 1:** 색 남색 `#142C52`·청록 `#288591`. 로고 SVG(심벌 도형 + 글자). 복사해 온 이미지 0, approved 22파일(사진·로고 21 + 공유 그림 1) 중 쓰는 것만 복사 → `tests/unit/leak.test.ts` 의 해시 대조 PASS.
 - [ ] **Step 2:** 홈(T1): 히어로 문구·고민 6칸·철학 3가지·의료진 1명·클리닉 카드 3·둘러보기·오시는 길. 문구는 §6A 검사 통과(`tests/unit/templates-copy.test.ts`).
 - [ ] **Step 3:** Commit `feat(theme): 아주척마디의원 색·로고·홈·사진`
 
@@ -152,7 +152,7 @@ docs/{runbook-cafe24,manuscript-review-notes,ported-tests}.md
 
 ## 자체 점검 (작성자)
 
-- 설계서 §4 의 주소 32개(홈 포함 — 교차 검증 뒤 T3 가이드 `guide/first-visit` 1쪽을 더함)가 Task 4·6·7·8 에 모두 있다(홈 1 — Task 6 · 허브 6 · 사실 쪽 6 + 처리방침 1 — Task 7·8 · 진료 14 · 상담 1 · 게시판 2).
+- 설계서 §4 의 주소 32개(홈 포함 — 교차 검증 뒤 T3 가이드 `guide/first-visit` 1쪽을 더함)가 Task 4·6·7·8 에 모두 있다(홈 1 — Task 6 · 허브 6 · 사실 쪽 6 + 처리방침 1 — Task 7·8 · 진료 14 · 처음 오시는 분 1 · 상담 1 · 게시판 2 = 32).
 - 설계서 §6A 의 이 병원 고유 규칙(진료과 표방·전문의 1개·재생)이 Task 2 시험 문장에 있다.
 - 병원 질문은 Q3(심평원에 없는 비급여 25항목) 하나만 남았다 — 기본값이 Task 3 에 있다.
 - 운영 쓰기·결제가 필요한 단계는 없다.

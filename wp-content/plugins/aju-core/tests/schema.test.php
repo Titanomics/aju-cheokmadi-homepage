@@ -2617,7 +2617,7 @@ test(
 						array(
 							'@type'            => 'DefinedTerm',
 							'name'             => '추간판',
-							'description'      => '뼈 끝의 연골 부위.',
+							'description'      => '척추뼈 사이의 연골 조직.',
 							'inDefinedTermSet' => array( '@id' => $link . '#glossary' ),
 						),
 					),

@@ -18,7 +18,7 @@ const SITEMAP = JSON.parse(readFileSync(new URL('../../content/sitemap.json', im
 
 /** FAQ 답 링크 목적지(코디네이터 Ruling B — 원문 주제와 맞는 공개 페이지). */
 // 홈 FAQ 답의 링크 목적지.
-const FAQ_TARGETS = ['guide/hours', 'guide/first-visit', 'joint/catch-up-vaccination', 'joint/infant-checkup', 'guide/tests'];
+const FAQ_TARGETS = ['guide/hours', 'guide', 'consult']; // 테마 HOME_FAQ 의 링크 목적지(#앵커 뺀 것)
 
 test.describe.configure({ timeout: 300_000 });
 

@@ -16,7 +16,7 @@ final class AdRules {
 	private const TAIL_SPAN = 12;
 	private const SENTENCE_ENDS = array( '.', '!', '?', "\n" );
 	/** 마디를 끊는 말(부정 꼬리를 찾는 범위를 여기서 자른다). TypeScript 쪽 CLAUSE_BREAKS 와 같은 값·같은 순서. */
-	private const CLAUSE_BREAKS = array( '지만', '으나', '는데', ',' );
+	private const CLAUSE_BREAKS = array( '지만', '으나', '는데', '이며', '하며' );
 	private const STOPS    = array( '.', '!', '?', "\n", ',', '·', '|', '(', ')', '/' );
 
 	/** @var array{negationTails: list<string>, banned: list<array<string, mixed>>}|null */

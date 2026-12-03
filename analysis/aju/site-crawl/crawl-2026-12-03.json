@@ -1,0 +1,169 @@
+{
+ "fetched": "2026-12-03",
+ "base": "https://www.xn--oy2bo50abofzya69ew4d.com",
+ "pages": [
+  {
+   "path": "/",
+   "status": 200,
+   "title": "아주척마디의원 | 평택허리통증.com",
+   "description": "평택 소사벌에 위치한 척추관절 전문병원입니다 / 목, 허리통증 대상포진 비수술치료 전문",
+   "h1": 0,
+   "textChars": 2225,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/profile",
+   "status": 200,
+   "title": "아주척마디의원 | 병원소개",
+   "description": "",
+   "h1": 0,
+   "textChars": 790,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/spine",
+   "status": 200,
+   "title": "아주척마디의원 | 척추클리닉",
+   "description": "",
+   "h1": 0,
+   "textChars": 292,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/joint",
+   "status": 200,
+   "title": "아주척마디의원 | 관절클리닉",
+   "description": "",
+   "h1": 0,
+   "textChars": 292,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/injection",
+   "status": 200,
+   "title": "아주척마디의원 | 비수술치료",
+   "description": "",
+   "h1": 0,
+   "textChars": 162,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/egffq3z1",
+   "status": 200,
+   "title": "평택소사벌 비전동 척추관절 정형외과",
+   "description": "평택소사벌 비전동에 위치한 척추관절 전문병원, 목 / 허리 / 어깨 비수술치료 신경주사 도수치료 체외충격파 정형외과 / 신경외과 / 통증의학과",
+   "h1": 0,
+   "textChars": 169,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/2fw4zvhl",
+   "status": 200,
+   "title": "평택소사벌 비전동 척추관절 정형외과",
+   "description": "평택소사벌 비전동에 위치한 척추관절 전문병원, 목 / 허리 / 어깨 비수술치료 신경주사 도수치료 체외충격파 정형외과 / 신경외과 / 통증의학과",
+   "h1": 0,
+   "textChars": 166,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/70vjeqoe",
+   "status": 200,
+   "title": "아주척마디의원 | 둘러보기",
+   "description": "",
+   "h1": 0,
+   "textChars": 161,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/9vwds7us",
+   "status": 200,
+   "title": "평택소사벌 비전동 척추관절 정형외과",
+   "description": "평택소사벌 비전동에 위치한 척추관절 전문병원, 목 / 허리 / 어깨 비수술치료 신경주사 도수치료 체외충격파 정형외과 / 신경외과 / 통증의학과",
+   "h1": 0,
+   "textChars": 165,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/15d4k7lc",
+   "status": 200,
+   "title": "아주척마디의원 | 오시는길",
+   "description": "",
+   "h1": 0,
+   "textChars": 407,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  },
+  {
+   "path": "/blog",
+   "status": 200,
+   "title": "평택소사벌 비전동 척추관절 정형외과",
+   "description": "평택소사벌 비전동에 위치한 척추관절 전문병원, 목 / 허리 / 어깨 비수술치료 신경주사 도수치료 체외충격파 정형외과 / 신경외과 / 통증의학과",
+   "h1": 0,
+   "textChars": 1152,
+   "ldTypes": [
+    "ImageObject",
+    "Organization",
+    "WebPage",
+    "WebSite"
+   ]
+  }
+ ],
+ "notFoundStatus": 400,
+ "bots200": [
+  "GPTBot",
+  "ClaudeBot",
+  "PerplexityBot",
+  "Yeti",
+  "Googlebot"
+ ],
+ "llmsTxtBytes": 0
+}

@@ -1,3 +1,11 @@
 materials/raw/
+materials/extracted/
+analysis/aju/site-crawl/html/
 node_modules/
-.env
+dist/
+.env*
+!.env.example
+dev/vendor/
+test-results/
+playwright-report/
+reports/

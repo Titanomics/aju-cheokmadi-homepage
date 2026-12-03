@@ -16,7 +16,7 @@
 - 이 저장소: `Titanomics/aju-cheokmadi-homepage`(비공개). Task 단위로 커밋하고 `main` 에 push. 원본 zip·푼 원본·`.env`·`reports/`·`dist/` 는 git 밖.
 - 운영 배포·카페24·공개 미리보기 게시·결제·API 키 사용은 하지 않는다.
 - 이름: 테마 폴더 `aju`, 플러그인 폴더 `aju-core`, PHP 네임스페이스 `Aju\Core`, 옵션·메타·훅 접두사 `aju_`, 블록 네임스페이스 `aju/`, 역할 `aju_staff`·`aju_director`·`aju_columnbot`, 배포 zip `dist/aju-theme.zip`·`dist/aju-core.zip`, 로컬 주소 `http://127.0.0.1:9413`(삼성아이웰 9411·서울케이플란트 9412 와 겹치지 않게).
-- 병원 기본 정보(출처 조사 §1): 이름 `아주척마디의원` · 대표자 `박광호` · 주소 `경기도 평택시 평남로 941, 우성메디피아 5층 (501·502호)` · 전화 `031-615-4555` · 팩스 `070-7585-4555` · 좌표 `37.004631, 127.10408028` · 네이버 예약 `https://m.booking.naver.com/booking/13/bizes/1365083` · 플레이스 `https://m.place.naver.com/hospital/1534037273` · 블로그 `https://blog.naver.com/ajoutntn` · 인스타그램 `https://www.instagram.com/ajouchuck_clinic` · 대표 주소 `https://www.xn--oy2bo50abofzya69ew4d.com`. 사업자등록번호·우편번호·카카오톡 채널·유튜브는 **빈 값**(빈 값이면 화면·구조화 데이터에 내지 않는다).
+- 병원 기본 정보(출처 조사 §1): 이름 `아주척마디의원` · 대표자 `박광호` · 주소 `경기도 평택시 평남로 941, 우성메디피아 5층 (501·502호)` · 전화 `031-615-4555` · 팩스 `070-7585-4555` · 좌표 `37.004631, 127.10408028` · 네이버 예약 `https://m.booking.naver.com/booking/13/bizes/1365083` · 플레이스 `https://m.place.naver.com/hospital/1534037273` · 블로그 `https://blog.naver.com/ajoutntn` · 인스타그램 `https://www.instagram.com/ajouchuck_clinic` · 대표 주소 `https://www.xn--oy2bo50abofzya69ew4d.com`. 사업자등록번호 `794-94-01758`(네이버 예약 공개 값) · 신고 진료과목 `응급의학과, 가정의학과, 마취통증의학과, 신경외과, 재활의학과, 정형외과`("진료과목" 줄에만). 우편번호·카카오톡 채널·유튜브는 **빈 값**(빈 값이면 화면·구조화 데이터에 내지 않는다).
 - 진료시간(조사 §1, `Asia/Seoul`): 월~금 09:00~13:00·14:00~19:00 / 토 09:00~14:00(점심 없이) / 일요일·공휴일·대체공휴일 휴진.
 - 1차 허브 6개: `/about/` `/guide/` `/spine/` `/joint/` `/injection/` `/health/`. 게시판형 `/notices/`·`/columns/`. 상담 안내 `/consult/`. 의료진 `/about/doctors/park-kwangho/`. 전체 목록은 설계서 §4.
 - **다른 병원 이름 금지 문자열(공개 화면·소스 파일·배포 zip 모두 0건)**: 서울케이플란트 `tools/ad-rules/leak.ts` 의 목록 + `서울케이플란트` `케이플란트` `kplant` `Kplant` `KPLANT` `seoulkplant` `seoulkdent` `강인식` `손지현` `김혜린` `김한영` `계양` `작전동` `작전역` `032-542` `임플란트` `치아교정` `치과` `Dentist`. 예외: `docs/`·`analysis/` 의 출처 표기와 금지 목록을 담은 파일 자신(`tools/ad-rules/leak.ts`·`tests/fixtures/leak/`).
@@ -154,5 +154,5 @@ docs/{runbook-cafe24,manuscript-review-notes,ported-tests}.md
 
 - 설계서 §4 의 주소 31개(홈 포함)가 Task 4·6·7·8 에 모두 있다(홈 1 — Task 6 · 허브 6 · 사실 쪽 6 + 처리방침 1 — Task 7·8 · 진료 14 · 상담 1 · 게시판 2).
 - 설계서 §6A 의 이 병원 고유 규칙(진료과 표방·전문의 1개·재생)이 Task 2 시험 문장에 있다.
-- 병원 질문 Q1~Q4 의 답이 오기 전 기본값이 Task 3 에 있다(빈 값은 화면에 안 냄).
+- 병원 질문은 Q3(비급여표 최신 여부) 하나만 남았다 — 기본값(2024-04-30 표)이 Task 3 에 있다.
 - 운영 쓰기·결제가 필요한 단계는 없다.

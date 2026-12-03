@@ -88,7 +88,7 @@ docs/{runbook-cafe24,manuscript-review-notes,ported-tests}.md
 **Files:** `aju-core/config/clinic.php`·`hours.php`·`fees.php`·`column-sync.json`, 진료시간 시험(`tests/hours-*.test.php` — 치과 값 시험 `hours-dental.test.php` 를 `hours-aju.test.php` 로), `tests/e2e/hours.spec.ts`
 
 - [ ] **Step 1: 실패하는 시험:** 2026-12-07(월) → `[09:00–13:00, 14:00–19:00]` / 12-12(토) → `[09:00–14:00]` 한 세션 / 12-13(일) → 휴진 `정기 휴진(일요일)` / 12-25(금) → `공휴일 휴진` / `today(UTC 2026-12-07 15:30)` → 12-08 / 표 HTML 에 `월~금`·`19:00`·`점심시간 13:00~14:00`·`일요일·공휴일 휴진` / 상단 바 `오늘 진료 09:00~19:00`(야간 문구 없음).
-- [ ] **Step 2:** `clinic.php`(Global Constraints 값, `medicalSpecialty` 빈 값, `businessNumber`·`postalCode` 빈 값), `hours.php`, `fees.php`(39항목·기준일 2024-04-30·분류 4개, "무료"는 금액 0), `column-sync.json`(`ajoutntn`, 허용 분류 3개).
+- [ ] **Step 2:** `clinic.php`(Global Constraints 값, `medicalSpecialty` 빈 값, `businessNumber`·`postalCode` 빈 값), `hours.php`, `fees.php`(기존 사이트 39항목 + 심평원 공개 값 대조 반영 = 42항목·기준일 2026-09-03·분류 5개, "무료"는 금액 0), `column-sync.json`(`ajoutntn`, 허용 분류 3개).
 - [ ] **Step 3:** Commit `feat(config): 아주척마디의원 기본 정보·진료시간·비급여 39항목`
 
 ### Task 4: 사이트맵·허브·메뉴·주소·301
@@ -154,5 +154,5 @@ docs/{runbook-cafe24,manuscript-review-notes,ported-tests}.md
 
 - 설계서 §4 의 주소 31개(홈 포함)가 Task 4·6·7·8 에 모두 있다(홈 1 — Task 6 · 허브 6 · 사실 쪽 6 + 처리방침 1 — Task 7·8 · 진료 14 · 상담 1 · 게시판 2).
 - 설계서 §6A 의 이 병원 고유 규칙(진료과 표방·전문의 1개·재생)이 Task 2 시험 문장에 있다.
-- 병원 질문은 Q3(비급여표 최신 여부) 하나만 남았다 — 기본값(2024-04-30 표)이 Task 3 에 있다.
+- 병원 질문은 Q3(심평원에 없는 비급여 22항목) 하나만 남았다 — 기본값이 Task 3 에 있다.
 - 운영 쓰기·결제가 필요한 단계는 없다.

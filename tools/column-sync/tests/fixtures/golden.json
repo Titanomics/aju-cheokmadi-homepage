@@ -1,0 +1,1035 @@
+{
+  "note": "pnpm column-sync:golden 이 만든다 — 손으로 고치지 않는다. TS(tools/column-sync)와 PHP(aju-core Columns\\Source)가 같은 결과인지 대조용.",
+  "syntheticHtml": "<html><body><div class=\"se-viewer\"><div class=\"se-main-container\" id=\"x\"><div class=\"se-component se-documentTitle\"><div class=\"se-module\"><p class=\"se-text-paragraph\"><span>제목 되풀이</span></p></div></div><div class=\"se-component se-text\"><div class=\"se-module\"><p class=\"se-text-paragraph\"><span>합성 글 제목</span></p></div></div><div class=\"se-component se-sectionTitle\"><div><p><span>1. 첫 줄</span></p></div></div><div class=\"se-component se-sectionTitle\"><div><p><span>둘째 줄</span></p></div></div><div class=\"se-component se-text\"><div><p><span>A&amp;B &lt;태그&gt; &#x41;&#66; &quot;따옴표&quot; &apos;홑&apos; &nbsp;공백　전각 줄​바꿈﻿</span></p><p><span>   둘째   줄  </span><br>셋째 줄</p><p></p><p>&#8203;</p><p>새 문단 &unknown; &#0; &#x110000;</p></div></div><div class=\"se-component se-quotation se-l-quotation_line\"><div><p>선 모양 인용은 문단</p></div></div><div class=\"se-component se-quotation se-l-default\"><div><p>진짜 인용 1</p><p>진짜 인용 2</p></div></div><div class=\"se-component se-oglink\"><div><p>링크 카드는 빼기</p><img src=\"https://postfiles.pstatic.net/og/card.jpg?type=w1\"></div></div><div class=\"se-component se-image\"><div class=\"se-module\"><img src=\"https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w80_blur\" data-lazy-src=\"https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w80_blur\" alt=\"흐린 &amp; 사진\"><button type=\"button\"><span class=\"se-blind\">사진 확대</span></button><span class=\"se-blind\">숨은 안내</span><div class=\"se-caption\"><p>사진 설명</p></div></div></div><div class=\"se-component se-image\"><video class=\"_gifmp4\" data-gif-url=\"https://mblogthumb-phinf.pstatic.net/G/anim.gif?type=w800\" src=\"x.mp4\"></video><video src=\"https://mblogthumb-phinf.pstatic.net/V/movie.mp4\"></video></div><div class=\"se-component se-image\"><img src=\"https://mblogthumb-phinf.pstatic.net/D/dup.jpg?x=a+b&amp;type=w80_blur&amp;&amp;type=w966\" alt=\"type 두 번·빈 조각\"></div><div class=\"se-component se-imageStrip\"><img data-lazy-src=\"\" src=\"https://blogfiles.pstatic.net/S/strip.png?type=w2\" alt='홑따옴표 alt'><img src=\"http://postfiles.pstatic.net/plain-http.jpg\"><img src=\"https://evil.example/x.jpg\"><img src=\"/relative.jpg\"></div><div class=\"se-component se-placesMap\"><div><p>지도는 빼기</p></div></div><div class=\"se-component se-text\"><script>var x = \"<p>스크립트</p>\";</script><style>p{}</style><div><p>마지막 <b>굵게</b> 문단</p></div></div></div></div></body></html>",
+  "rss": {
+    "ajoutntn-rss.xml": [
+      {
+        "title": "아주척마디의원 26년 9월 진료일정 안내",
+        "link": "https://blog.naver.com/ajoutntn/224395671027",
+        "pubDate": "2026-08-30T23:49:11.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "아주척마디의원 26년 5월 진료일정 안내",
+        "link": "https://blog.naver.com/ajoutntn/224270294605",
+        "pubDate": "2026-04-30T03:32:06.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "대상포진 신경차단술 치료, 초기 골든타임의 중요성",
+        "link": "https://blog.naver.com/ajoutntn/224268888280",
+        "pubDate": "2026-04-29T01:07:27.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택허리통증 신경주사 종류와 치료 효과",
+        "link": "https://blog.naver.com/ajoutntn/224267777527",
+        "pubDate": "2026-04-28T02:52:05.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "아주척마디의원 26년 4월 진료일정 안내",
+        "link": "https://blog.naver.com/ajoutntn/224237451532",
+        "pubDate": "2026-04-01T12:07:09.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "교통사고 후유증 통증의학과에서는 무엇을 어떻게 바라볼까요?",
+        "link": "https://blog.naver.com/ajoutntn/224219426787",
+        "pubDate": "2026-03-17T02:42:02.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "평택 초음파주사, 주사치료를 계획할 때 먼저 확인하는 것 (디스크, 협착증)",
+        "link": "https://blog.naver.com/ajoutntn/224212170662",
+        "pubDate": "2026-03-10T23:38:46.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "소사벌 척추협착증 허리를 젖힐 때 통증이 심해요? 비수술 치료의 핵심",
+        "link": "https://blog.naver.com/ajoutntn/224206675661",
+        "pubDate": "2026-03-06T05:03:15.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "C-ARM 주사 효과 실비 허리 통증 심할 때 언급되는 이유는?",
+        "link": "https://blog.naver.com/ajoutntn/224203550070",
+        "pubDate": "2026-03-03T23:57:52.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "아주척마디의원 26년 3월 진료일정 안내 (삼일절휴진)",
+        "link": "https://blog.naver.com/ajoutntn/224198642390",
+        "pubDate": "2026-02-27T14:44:47.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "족저근막염 운동 재활, 아침에 첫발을 내딛기 힘들어요",
+        "link": "https://blog.naver.com/ajoutntn/224196375169",
+        "pubDate": "2026-02-26T00:41:04.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택 거북목 승모근 통증과 만성 두통이 이어진다면",
+        "link": "https://blog.naver.com/ajoutntn/224192321777",
+        "pubDate": "2026-02-23T00:19:22.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "대상포진 신경통 진료과, 마취통증의학과가 좋은 이유",
+        "link": "https://blog.naver.com/ajoutntn/224173624627",
+        "pubDate": "2026-02-06T00:35:50.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택척추병원 협착증 통증이 심한 경우라면",
+        "link": "https://blog.naver.com/ajoutntn/224170473252",
+        "pubDate": "2026-02-03T10:42:39.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "아주척마디의원 26년 2월 진료일정 안내",
+        "link": "https://blog.naver.com/ajoutntn/224166498844",
+        "pubDate": "2026-01-31T06:21:54.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "비전동 도수치료 재활 기간 수술 후에도 받아도 좋을까",
+        "link": "https://blog.naver.com/ajoutntn/224160497044",
+        "pubDate": "2026-01-26T09:57:44.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "오십견 치료 방법, 주사 제때 맞지 않으면?",
+        "link": "https://blog.naver.com/ajoutntn/224156053659",
+        "pubDate": "2026-01-22T08:06:41.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "아주척마디의원 26년 1월 진료일정 안내",
+        "link": "https://blog.naver.com/ajoutntn/224146754312",
+        "pubDate": "2026-01-14T12:03:37.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "평택 무릎통증 연골주사, 퇴행성 관절염이면 모두 필요할까요?",
+        "link": "https://blog.naver.com/ajoutntn/224140142814",
+        "pubDate": "2026-01-09T03:00:00.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택 비전동 대상포진 예방접종 백신 주사, '이것' 알고 진행해야",
+        "link": "https://blog.naver.com/ajoutntn/224140130918",
+        "pubDate": "2026-01-09T00:50:00.000Z",
+        "category": "아주척마디의원"
+      },
+      {
+        "title": "평택 체외충격파 치료 , 효과보다 먼저 확인 해봐야 할 점은",
+        "link": "https://blog.naver.com/ajoutntn/224130830338",
+        "pubDate": "2026-01-01T13:30:00.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택 대상포진 후 신경통, 통증 반복된다면 <필독>",
+        "link": "https://blog.naver.com/ajoutntn/224129246658",
+        "pubDate": "2025-12-31T06:30:00.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택마취통증의학과, 허리디스크로 통증 반복중이라면",
+        "link": "https://blog.naver.com/ajoutntn/224121118095",
+        "pubDate": "2025-12-26T00:10:00.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택소사벌 정형외과, 일상 속 무릎 통증 느껴진다면",
+        "link": "https://blog.naver.com/ajoutntn/224121094901",
+        "pubDate": "2025-12-24T04:10:00.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택통증의학과, 통증으로 수면장애까지 유발되었다면 <필독>",
+        "link": "https://blog.naver.com/ajoutntn/224113047808",
+        "pubDate": "2025-12-18T00:00:00.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "비전동정형외과, 어깨 목 굳어가는 느낌, 통증 느껴진다면",
+        "link": "https://blog.naver.com/ajoutntn/224113058273",
+        "pubDate": "2025-12-17T06:47:29.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "처음 오시는 환자분들을 위해 준비한 아주척마디의원 안내서(진료과목·장비·주차 등)",
+        "link": "https://blog.naver.com/ajoutntn/224106007081",
+        "pubDate": "2025-12-11T05:27:20.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "평택 아주척마디의원 박광호 대표원장이 드리는 작은 편지",
+        "link": "https://blog.naver.com/ajoutntn/224105991066",
+        "pubDate": "2025-12-11T05:20:00.000Z",
+        "category": "의료진소개"
+      },
+      {
+        "title": "발목염좌 물리치료 발목을 반복해서 삐끗한다면",
+        "link": "https://blog.naver.com/ajoutntn/224102670359",
+        "pubDate": "2025-12-08T11:07:44.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "대상포진 신경통 기간 단축하기 위한 치료 방법",
+        "link": "https://blog.naver.com/ajoutntn/224094630708",
+        "pubDate": "2025-12-01T11:07:20.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "아주척마디의원 25년 12월 진료일정 안내",
+        "link": "https://blog.naver.com/ajoutntn/224090360493",
+        "pubDate": "2025-11-27T11:01:05.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "평택 무릎 주사 PRP, 40대가 넘어가서 아프다면",
+        "link": "https://blog.naver.com/ajoutntn/224086658228",
+        "pubDate": "2025-11-24T10:10:29.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "발목 접지름 회복기간 괜찮다고 방치하면 안되는 이유",
+        "link": "https://blog.naver.com/ajoutntn/224083792898",
+        "pubDate": "2025-11-21T11:15:19.000Z",
+        "category": "건강이야기"
+      },
+      {
+        "title": "어깨 관절염 도수치료 팔이 안올라갈 때 대처법",
+        "link": "https://blog.naver.com/ajoutntn/224080018670",
+        "pubDate": "2025-11-18T06:30:47.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "팔꿈치 아플때 스트레칭으론 해결되지 않는다면 테니스 엘보 치료법",
+        "link": "https://blog.naver.com/ajoutntn/224076183149",
+        "pubDate": "2025-11-14T09:56:24.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "날개죽지 결림 근육통 및 담 예방법",
+        "link": "https://blog.naver.com/ajoutntn/224063614366",
+        "pubDate": "2025-11-03T13:52:11.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "아주척마디의원 25년 11월 진료일정 안내",
+        "link": "https://blog.naver.com/ajoutntn/224059936784",
+        "pubDate": "2025-10-31T03:30:06.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "소사벌 어깨통증 나타나는 다양한 원인 알아보기",
+        "link": "https://blog.naver.com/ajoutntn/224049142097",
+        "pubDate": "2025-10-21T12:49:55.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택 소사벌 비전동 수험생수액, 지친 체력과 집중력 회복이 필요하다면",
+        "link": "https://blog.naver.com/ajoutntn/224044933692",
+        "pubDate": "2025-10-17T13:40:10.000Z",
+        "category": "수액치료"
+      },
+      {
+        "title": "견갑골 스트레칭 승모근과 통증을 없애주는 팁",
+        "link": "https://blog.naver.com/ajoutntn/224041468495",
+        "pubDate": "2025-10-14T16:11:00.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "아주척마디의원 25년 10월 진료일정 안내 (야간진료)",
+        "link": "https://blog.naver.com/ajoutntn/224038645185",
+        "pubDate": "2025-10-12T08:27:56.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "견갑골 통증 팔저림 원인 및 치료 방법",
+        "link": "https://blog.naver.com/ajoutntn/224026945361",
+        "pubDate": "2025-09-30T03:48:33.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "경추후관절증후군 허리 통증의 원인, 평택에서 치료가능 합니다",
+        "link": "https://blog.naver.com/ajoutntn/224022686054",
+        "pubDate": "2025-09-26T06:53:23.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "수영 후 허리통증, 디스크라면 무리가 간다?",
+        "link": "https://blog.naver.com/ajoutntn/224017145357",
+        "pubDate": "2025-09-22T02:00:44.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "어깨통증 주사 종류와 효과 및 보험 적용 알아보기",
+        "link": "https://blog.naver.com/ajoutntn/224010533493",
+        "pubDate": "2025-09-16T10:02:09.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "늑골염좌 기침 할 때 욱신거린다면 의심해야 합니다",
+        "link": "https://blog.naver.com/ajoutntn/224006267437",
+        "pubDate": "2025-09-13T01:52:38.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택 비전동정형외과 만성 통증 약물로 어렵다면 신경차단술",
+        "link": "https://blog.naver.com/ajoutntn/223999686125",
+        "pubDate": "2025-09-08T03:37:24.000Z",
+        "category": "비수술통증치료"
+      },
+      {
+        "title": "평택 척추측만증 옆굽음증 잘못된 체형이 눈에 보인다면",
+        "link": "https://blog.naver.com/ajoutntn/223995424480",
+        "pubDate": "2025-09-04T09:51:53.000Z",
+        "category": "척추관절 통증치료"
+      },
+      {
+        "title": "아주척마디의원 25년 9월 진료일정 안내 (야간진료)",
+        "link": "https://blog.naver.com/ajoutntn/223991154644",
+        "pubDate": "2025-09-01T07:02:14.000Z",
+        "category": "공지사항"
+      },
+      {
+        "title": "소사벌 물리치료 걷다가 발목을 자주 삐끗해요! 발목불안정성",
+        "link": "https://blog.naver.com/ajoutntn/223986542536",
+        "pubDate": "2025-08-28T05:14:07.000Z",
+        "category": "비수술통증치료"
+      }
+    ]
+  },
+  "logNos": {
+    "https://blog.naver.com/ajoutntn/224395671027": "224395671027",
+    "https://blog.naver.com/ajoutntn/224270294605": "224270294605",
+    "https://blog.naver.com/ajoutntn/224268888280": "224268888280",
+    "https://blog.naver.com/ajoutntn/224267777527": "224267777527",
+    "https://blog.naver.com/ajoutntn/224237451532": "224237451532",
+    "https://blog.naver.com/ajoutntn/224219426787": "224219426787",
+    "https://blog.naver.com/ajoutntn/224212170662": "224212170662",
+    "https://blog.naver.com/ajoutntn/224206675661": "224206675661",
+    "https://blog.naver.com/ajoutntn/224203550070": "224203550070",
+    "https://blog.naver.com/ajoutntn/224198642390": "224198642390",
+    "https://blog.naver.com/ajoutntn/224196375169": "224196375169",
+    "https://blog.naver.com/ajoutntn/224192321777": "224192321777",
+    "https://blog.naver.com/ajoutntn/224173624627": "224173624627",
+    "https://blog.naver.com/ajoutntn/224170473252": "224170473252",
+    "https://blog.naver.com/ajoutntn/224166498844": "224166498844",
+    "https://blog.naver.com/ajoutntn/224160497044": "224160497044",
+    "https://blog.naver.com/ajoutntn/224156053659": "224156053659",
+    "https://blog.naver.com/ajoutntn/224146754312": "224146754312",
+    "https://blog.naver.com/ajoutntn/224140142814": "224140142814",
+    "https://blog.naver.com/ajoutntn/224140130918": "224140130918",
+    "https://blog.naver.com/ajoutntn/224130830338": "224130830338",
+    "https://blog.naver.com/ajoutntn/224129246658": "224129246658",
+    "https://blog.naver.com/ajoutntn/224121118095": "224121118095",
+    "https://blog.naver.com/ajoutntn/224121094901": "224121094901",
+    "https://blog.naver.com/ajoutntn/224113047808": "224113047808",
+    "https://blog.naver.com/ajoutntn/224113058273": "224113058273",
+    "https://blog.naver.com/ajoutntn/224106007081": "224106007081",
+    "https://blog.naver.com/ajoutntn/224105991066": "224105991066",
+    "https://blog.naver.com/ajoutntn/224102670359": "224102670359",
+    "https://blog.naver.com/ajoutntn/224094630708": "224094630708",
+    "https://blog.naver.com/ajoutntn/224090360493": "224090360493",
+    "https://blog.naver.com/ajoutntn/224086658228": "224086658228",
+    "https://blog.naver.com/ajoutntn/224083792898": "224083792898",
+    "https://blog.naver.com/ajoutntn/224080018670": "224080018670",
+    "https://blog.naver.com/ajoutntn/224076183149": "224076183149",
+    "https://blog.naver.com/ajoutntn/224063614366": "224063614366",
+    "https://blog.naver.com/ajoutntn/224059936784": "224059936784",
+    "https://blog.naver.com/ajoutntn/224049142097": "224049142097",
+    "https://blog.naver.com/ajoutntn/224044933692": "224044933692",
+    "https://blog.naver.com/ajoutntn/224041468495": "224041468495",
+    "https://blog.naver.com/ajoutntn/224038645185": "224038645185",
+    "https://blog.naver.com/ajoutntn/224026945361": "224026945361",
+    "https://blog.naver.com/ajoutntn/224022686054": "224022686054",
+    "https://blog.naver.com/ajoutntn/224017145357": "224017145357",
+    "https://blog.naver.com/ajoutntn/224010533493": "224010533493",
+    "https://blog.naver.com/ajoutntn/224006267437": "224006267437",
+    "https://blog.naver.com/ajoutntn/223999686125": "223999686125",
+    "https://blog.naver.com/ajoutntn/223995424480": "223995424480",
+    "https://blog.naver.com/ajoutntn/223991154644": "223991154644",
+    "https://blog.naver.com/ajoutntn/223986542536": "223986542536",
+    "https://blog.naver.com/ajoutntn/224395671027?fromRss=true": "224395671027",
+    "https://m.blog.naver.com/PostView.naver?blogId=x&logNo=123": "123",
+    "https://blog.naver.com/x/abc": null,
+    "not a url": null
+  },
+  "posts": [
+    {
+      "name": "post-224102670359.html",
+      "title": "발목염좌 물리치료 발목을 반복해서 삐끗한다면",
+      "parsed": {
+        "blocks": [
+          {
+            "type": "quote",
+            "text": "발목염좌 물리치료 발목을\n반복해서 삐끗한다면"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfODUg/MDAxNzY0MTE5NTQzNjAy.Ix5PaCdnArR2JVDSwXelM4mIkUuC6ajfhE0lcaWl-aMg.NeurP4shdLpkFMzsaSVyRRkOhkh3teyWdjqrrAvtt5Ig.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+1.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "운동 중이거나 평소 걷다가 갑자기 발목을\n삐끗하는 경험은 누구에게나 있을 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "하지만 같은 부위가 자주 접질리거나,\n조금만 움직여도 불안한 느낌이 든다면\n단순한 염좌가 아닌,\n인대의 안정성이 이미 많이 약해진 상태일 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "이럴 때는 일시적인 휴식만으로는 회복이 더디고,\n체계적인 관리가 필요한 시점일 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "발목염좌의 원인"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjU5/MDAxNzY0MTE5NTYyMzkz.sVPeOr6NoYu0B3DYJEWHQ7JDk3W18HeNXO4bHrx6xfgg.GctsPvsLd6K0vWRo0uIgDjv8mGHnKHfHEcYV9gbXIHkg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+3.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "발목염좌는 발목 관절을 잡아주는\n인대가 순간적으로 과도하게 늘어나거나\n부분적으로 손상되면서 발생합니다."
+          },
+          {
+            "type": "p",
+            "text": "가장 흔한 원인은 발이 안쪽으로 접히는 내번 염좌로\n바깥쪽 인대가 손상되는 경우가 많습니다."
+          },
+          {
+            "type": "p",
+            "text": "이후 적절한 치료와 재활이 이루어지지 않으면\n인대가 충분히 회복되지 못한 채 늘어난 상태로 남아\n작은 자극에도 쉽게 다시 염좌가 발생할 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "이를 만성 발목 불안정성이라고 하며,\n운동선수뿐 아니라 일반인에게도\n빈번하게 나타날 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "발목염좌 물리치료의 주기"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTM1/MDAxNzY0MTE5NTY4MDQ2.txUzTny5NwGSoqFJMIz-a7slLX0wyRBAAu4QFuPGEogg.Q8b26Vsq6iYVqwZu6bMN5cGbgDYrJ434J6Y0lVNemtIg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+5.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "물리치료는 손상된 인대가 자연 회복되는 과정을 도와\n염증 완화와 조직 재생을 촉진하는 데 목적이 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "주기는 개인의 손상 정도와 회복 속도에 따라\n달라질 수 있지만 급성기 → 회복기 → 재활기의\n순서로 진행됩니다."
+          },
+          {
+            "type": "p",
+            "text": "✅ 급성기 (1주 이내)\n부기와 통증을 줄이기 위한\n냉찜질, 압박, 거상 등 초기 관리가 중심입니다."
+          },
+          {
+            "type": "p",
+            "text": "✅ 회복기 (2~3주차)\n혈류 순환을 돕는 온열치료, 초음파 치료 등을 병행하며\n관절의 움직임을 점진적으로 회복시킵니다."
+          },
+          {
+            "type": "p",
+            "text": "✅ 재활기 (4주차 이후)\n근육 강화와 고유감각 회복을\n위한 운동치료가 중요해집니다."
+          },
+          {
+            "type": "p",
+            "text": "꾸준히 진행하면 발목의 지지력을 높이고,\n재발 위험을 줄이는 데 도움이 될 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "물리치료 방법"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjM5/MDAxNzY0MTE5NTgyODI5.FcNHVEQRTGYxX9JfgCgJglfB85-t2FzTqaIGW0fg6Z8g.H0PT-X77pUcM6fTHfaWSn6vLmvDGUYDw12kEgA-zo1cg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "발목염좌 물리치료는 조직 회복 및\n기능 회복을 목적으로 진행하고 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "① 전기 자극치료(TENS)\n손상 부위의 근육 긴장을 완화하고 혈류를 촉진합니다."
+          },
+          {
+            "type": "p",
+            "text": "② 온열·냉치료\n염증 단계에 따라 열 또는 냉 자극을\n통해 부기 조절에 도움을 줍니다."
+          },
+          {
+            "type": "p",
+            "text": "③ 초음파치료\n깊은 조직에 미세 진동을 전달하여\n회복 환경을 돕는 방법입니다."
+          },
+          {
+            "type": "p",
+            "text": "④ 운동치료\n발목 근육의 기능을 회복하고\n재손상 방지를 위한 핵심 단계입니다."
+          },
+          {
+            "type": "p",
+            "text": "물리치료는 단순히 통증 완화만을 위한 과정이 아니라\n손상된 인대가 제 기능을 회복하도록 유도하는\n중요한 과정입니다."
+          },
+          {
+            "type": "p",
+            "text": "보호대 착용은 필수일까?"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjQ3/MDAxNzY0MTE5NTczMzkz.77xLjGYd6JJt5ImI7kA8YiS9g97HZRtgmhdMU2VTATAg.EJq0RnzGiwN_2zazvJ7b78yrDgUGciL4OvROvGLfuwYg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+2.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "많은 분들이 발목 보호대를 착용하면\n회복이 더 빠를 거라 생각하지만,\n보호대는 필요한 시기에만 사용하는 것이 좋습니다."
+          },
+          {
+            "type": "p",
+            "text": "급성기에는 불필요한 움직임을\n막아 인대를 보호하는 역할을 해줄 수 있으나,\n장기간 착용하면 근육이 약해지고\n관절의 움직임이 둔해질 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "회복기에는 점차 착용 시간을 줄이고,\n근육 강화 운동으로 대체하는 것이 좋습니다."
+          },
+          {
+            "type": "p",
+            "text": "보호대는 도움이 되는 보조 장치 역할이며,\n근육과 인대 기능을 대신할 수는 없습니다."
+          },
+          {
+            "type": "p",
+            "text": "발목염좌를 예방하는 생활 습관"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfNDAg/MDAxNzY0MTE5NTg2NzEw.oa50lUYGe8Ml4hsdWQWHbYFG0X12rmhK2MtM8uIG0Tsg.Xs4-xSQm5809dAkmdaCs-S7MnPmAxanCPma6AEoCWNwg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+6.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "발목은 신체에서 가장 많이 움직이는 관절 중 하나로,\n예방을 위해 평소 꾸준한 관리가 필요합니다."
+          },
+          {
+            "type": "p",
+            "text": "✔️ 스트레칭 습관\n운동 전후 발목 돌리기,\n종아리 스트레칭으로 유연성 유지"
+          },
+          {
+            "type": "p",
+            "text": "✔️ 근육 강화\n고무밴드를 이용한 바깥쪽\n발 밀기 운동으로 비골근 강화"
+          },
+          {
+            "type": "p",
+            "text": "✔️ 균형 훈련\n한 발로 서기, 밸런스 쿠션 위 균형 잡기로\n고유감각 회복"
+          },
+          {
+            "type": "p",
+            "text": "✔️ 신발 선택\n뒤꿈치가 단단하고 발목을 지지하는 형태의 신발 착용"
+          },
+          {
+            "type": "p",
+            "text": "✔️ 피로 누적 방지\n과도한 활동이나 반복된 충격 피하기"
+          },
+          {
+            "type": "p",
+            "text": "이러한 생활 습관은 발목염좌의 재발 위험을\n줄이는 데 도움이 될 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "쉬면 낫는다?는 오해!"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTc4/MDAxNzY0MTE5NTg5ODY5.CsgtKkUhrYJi5OC6F8dekPO0gLa7cocPf77yhuCpN7cg.vEmZtPXdlBYi0JV1XcMEQFL-mXHRizD-70OprPpFIrwg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+7.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "발목염좌는 시간이 지나면 나아지는 부상이 아니라,\n초기부터 올바른 관리가 이루어져야\n후유증을 줄일 수 있는 손상 중 하나입니다."
+          },
+          {
+            "type": "p",
+            "text": "물리치료는 손상 부위를 보호하면서\n회복 환경을 조성하는 과정이며,\n의료진의 판단 아래 꾸준히 시행하는 것이 중요합니다."
+          },
+          {
+            "type": "p",
+            "text": "충분히 회복된 후에도 근육 강화 운동을 지속하면\n발목의 안정성을 유지하고,\n다시 삐끗하는 일을 예방할 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "감사합니다."
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjQ0/MDAxNzY0MTE5NTkyNDg2.hsWN9UfJgXYVBl5Bg2vqKZxninY5sziQWpaozBW1pa4g.FFkXLbBcWBtncoTm4D8r0wIQc5PcaILKln417Q8Mbi8g.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+8.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfNDYg/MDAxNzY0MTE5NTEwODE0.HrHRPsg4iDN6WtbXQ7flL9TxUcF1LmHmScmF9sFKJ8Yg.VMthO74FrIKvKMA99_WdjPAspsJAMCxTl0_YnuvYTncg.PNG/%EB%B9%84%EC%A0%84%EB%8F%99%EC%A0%95%ED%98%95%EC%99%B8%EA%B3%BC1.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTAx/MDAxNzY0MTE5NTMxMjkx.x-5cXIunHNF2iGvcOqyMfeIbunI-pHBQ1oVaQ8NW7_8g.ewas_tdprhtFS9y6ilZTwDPc1iqCz0zQ--velD556YYg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_001.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTEz/MDAxNzY0MTE5NTMxMjQ1.c_r57IzKXxtlq_DumNqPcGy4Oxr3MU44KfNdpHu0uoog.4xBnXsHiNU1KBapqu_AgX7IDzqVgoImfzwGyt2qSFaQg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_002.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTY0/MDAxNzY0MTE5NTMxMjY1.Z2YM5Dgu-VPOSJ9TqeZS6bDNSc9FFaZGaz1k__LKMLcg.Lnn9wphmbsmc8Ui_IrZx-CuZKQfbJpExT-qh8YFBRxQg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_003.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTgz/MDAxNzY0MTE5NTMxMzAx.UBWJUasKhevldsSzzVPXOV4pOn4_uKojgXt6fUfyCfwg.xM9XKN77Pg2zpzErSN_nrIu-sDpOll9qKyOefR_HBMsg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_004.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfNjkg/MDAxNzY0MTE5NTMxNTU0.WjCGv1Swg6f31L0DPuv_B2cKaTZQcdmP2zQpfam-SeIg.vmTy26lY_QS0MxRN-IdD4dR83Likye5WlwSII3Co2Z4g.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_005.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjE4/MDAxNzY0MTE5NTMxNTU0.2Dtr1nSC-3frcuumPMp7-z72ET5XbCkfvbYrFGx8H-Ug.obrwfz2E0JkeyA5lP0rMkQcynmS1kSSqmowg_XdSirQg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_006.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTQ3/MDAxNzY0MTE5NTMxNTcy.21Ya8pmJXc4RulvjOsxuNNE6hKptByHc1o1BZutwKYcg.5WOx0E3EM8BCFia6V18Dx8BLGpSC8p9bV-c-WyZWkxkg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_007.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfNTEg/MDAxNzY0MTE5NTMxMjc3.LsCaUo81pnsYX1Asrg_9GXD4eJbWkEF6k_lO2SQjGYIg.gHT238TZwum42I_Ji6HghfIfyGjezWrwlApSFogAnOcg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_008.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTA1/MDAxNzY0MTE5NTMxMTc4.g_loQC3wu5h16PMdT9ai4zDkpWoesogoC2QEJz0xOT0g.6dJ8HrKrXFmfTCtMg61CH0amwgefC4XXJgjmZTP-YVMg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_009.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://blogfiles.pstatic.net/MjAyNTA0MjNfMTAw/MDAxNzQ1Mzk2MjgyOTQ0.kOsLnPUiFYGRw0uFneHvZZ-WoDgTy1hgT4jkw6oBhXQg.Gie-qVxJgHTfuF1CTnnHfTRW9kZXCn0lbOTprL_X1Tgg.PNG/%EC%9D%98%EB%A3%8C%EA%B4%91%EA%B3%A0%EA%B8%80.png?type=w1",
+            "alt": ""
+          }
+        ],
+        "text": "발목염좌 물리치료 발목을\n\n반복해서 삐끗한다면\n\n운동 중이거나 평소 걷다가 갑자기 발목을\n\n삐끗하는 경험은 누구에게나 있을 수 있습니다.\n\n하지만 같은 부위가 자주 접질리거나,\n\n조금만 움직여도 불안한 느낌이 든다면\n\n단순한 염좌가 아닌,\n\n인대의 안정성이 이미 많이 약해진 상태일 수 있습니다.\n\n이럴 때는 일시적인 휴식만으로는 회복이 더디고,\n\n체계적인 관리가 필요한 시점일 수 있습니다.\n\n발목염좌의 원인\n\n발목염좌는 발목 관절을 잡아주는\n\n인대가 순간적으로 과도하게 늘어나거나\n\n부분적으로 손상되면서 발생합니다.\n\n가장 흔한 원인은 발이 안쪽으로 접히는 내번 염좌로\n\n바깥쪽 인대가 손상되는 경우가 많습니다.\n\n이후 적절한 치료와 재활이 이루어지지 않으면\n\n인대가 충분히 회복되지 못한 채 늘어난 상태로 남아\n\n작은 자극에도 쉽게 다시 염좌가 발생할 수 있습니다.\n\n이를 만성 발목 불안정성이라고 하며,\n\n운동선수뿐 아니라 일반인에게도\n\n빈번하게 나타날 수 있습니다.\n\n발목염좌 물리치료의 주기\n\n물리치료는 손상된 인대가 자연 회복되는 과정을 도와\n\n염증 완화와 조직 재생을 촉진하는 데 목적이 있습니다.\n\n주기는 개인의 손상 정도와 회복 속도에 따라\n\n달라질 수 있지만 급성기 → 회복기 → 재활기의\n\n순서로 진행됩니다.\n\n✅ 급성기 (1주 이내)\n\n부기와 통증을 줄이기 위한\n\n냉찜질, 압박, 거상 등 초기 관리가 중심입니다.\n\n✅ 회복기 (2~3주차)\n\n혈류 순환을 돕는 온열치료, 초음파 치료 등을 병행하며\n\n관절의 움직임을 점진적으로 회복시킵니다.\n\n✅ 재활기 (4주차 이후)\n\n근육 강화와 고유감각 회복을\n\n위한 운동치료가 중요해집니다.\n\n꾸준히 진행하면 발목의 지지력을 높이고,\n\n재발 위험을 줄이는 데 도움이 될 수 있습니다.\n\n물리치료 방법\n\n발목염좌 물리치료는 조직 회복 및\n\n기능 회복을 목적으로 진행하고 있습니다.\n\n① 전기 자극치료(TENS)\n\n손상 부위의 근육 긴장을 완화하고 혈류를 촉진합니다.\n\n② 온열·냉치료\n\n염증 단계에 따라 열 또는 냉 자극을\n\n통해 부기 조절에 도움을 줍니다.\n\n③ 초음파치료\n\n깊은 조직에 미세 진동을 전달하여\n\n회복 환경을 돕는 방법입니다.\n\n④ 운동치료\n\n발목 근육의 기능을 회복하고\n\n재손상 방지를 위한 핵심 단계입니다.\n\n물리치료는 단순히 통증 완화만을 위한 과정이 아니라\n\n손상된 인대가 제 기능을 회복하도록 유도하는\n\n중요한 과정입니다.\n\n보호대 착용은 필수일까?\n\n많은 분들이 발목 보호대를 착용하면\n\n회복이 더 빠를 거라 생각하지만,\n\n보호대는 필요한 시기에만 사용하는 것이 좋습니다.\n\n급성기에는 불필요한 움직임을\n\n막아 인대를 보호하는 역할을 해줄 수 있으나,\n\n장기간 착용하면 근육이 약해지고\n\n관절의 움직임이 둔해질 수 있습니다.\n\n회복기에는 점차 착용 시간을 줄이고,\n\n근육 강화 운동으로 대체하는 것이 좋습니다.\n\n보호대는 도움이 되는 보조 장치 역할이며,\n\n근육과 인대 기능을 대신할 수는 없습니다.\n\n발목염좌를 예방하는 생활 습관\n\n발목은 신체에서 가장 많이 움직이는 관절 중 하나로,\n\n예방을 위해 평소 꾸준한 관리가 필요합니다.\n\n✔️ 스트레칭 습관\n\n운동 전후 발목 돌리기,\n\n종아리 스트레칭으로 유연성 유지\n\n✔️ 근육 강화\n\n고무밴드를 이용한 바깥쪽\n\n발 밀기 운동으로 비골근 강화\n\n✔️ 균형 훈련\n\n한 발로 서기, 밸런스 쿠션 위 균형 잡기로\n\n고유감각 회복\n\n✔️ 신발 선택\n\n뒤꿈치가 단단하고 발목을 지지하는 형태의 신발 착용\n\n✔️ 피로 누적 방지\n\n과도한 활동이나 반복된 충격 피하기\n\n이러한 생활 습관은 발목염좌의 재발 위험을\n\n줄이는 데 도움이 될 수 있습니다.\n\n쉬면 낫는다?는 오해!\n\n발목염좌는 시간이 지나면 나아지는 부상이 아니라,\n\n초기부터 올바른 관리가 이루어져야\n\n후유증을 줄일 수 있는 손상 중 하나입니다.\n\n물리치료는 손상 부위를 보호하면서\n\n회복 환경을 조성하는 과정이며,\n\n의료진의 판단 아래 꾸준히 시행하는 것이 중요합니다.\n\n충분히 회복된 후에도 근육 강화 운동을 지속하면\n\n발목의 안정성을 유지하고,\n\n다시 삐끗하는 일을 예방할 수 있습니다.\n\n감사합니다.\n\n아주척마디의원 평택소사벌\n경기도 평택시 평남로 941 우성메디피아 5층"
+      },
+      "media": {
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfODUg/MDAxNzY0MTE5NTQzNjAy.Ix5PaCdnArR2JVDSwXelM4mIkUuC6ajfhE0lcaWl-aMg.NeurP4shdLpkFMzsaSVyRRkOhkh3teyWdjqrrAvtt5Ig.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+1.png?type=w800": {
+          "id": 1001,
+          "url": "https://example.test/wp-content/uploads/m1001.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjU5/MDAxNzY0MTE5NTYyMzkz.sVPeOr6NoYu0B3DYJEWHQ7JDk3W18HeNXO4bHrx6xfgg.GctsPvsLd6K0vWRo0uIgDjv8mGHnKHfHEcYV9gbXIHkg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+3.png?type=w800": {
+          "id": 1002,
+          "url": "https://example.test/wp-content/uploads/m1002.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTM1/MDAxNzY0MTE5NTY4MDQ2.txUzTny5NwGSoqFJMIz-a7slLX0wyRBAAu4QFuPGEogg.Q8b26Vsq6iYVqwZu6bMN5cGbgDYrJ434J6Y0lVNemtIg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+5.png?type=w800": {
+          "id": 1003,
+          "url": "https://example.test/wp-content/uploads/m1003.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjM5/MDAxNzY0MTE5NTgyODI5.FcNHVEQRTGYxX9JfgCgJglfB85-t2FzTqaIGW0fg6Z8g.H0PT-X77pUcM6fTHfaWSn6vLmvDGUYDw12kEgA-zo1cg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4.png?type=w800": {
+          "id": 1004,
+          "url": "https://example.test/wp-content/uploads/m1004.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjQ3/MDAxNzY0MTE5NTczMzkz.77xLjGYd6JJt5ImI7kA8YiS9g97HZRtgmhdMU2VTATAg.EJq0RnzGiwN_2zazvJ7b78yrDgUGciL4OvROvGLfuwYg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+2.png?type=w800": {
+          "id": 1005,
+          "url": "https://example.test/wp-content/uploads/m1005.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfNDAg/MDAxNzY0MTE5NTg2NzEw.oa50lUYGe8Ml4hsdWQWHbYFG0X12rmhK2MtM8uIG0Tsg.Xs4-xSQm5809dAkmdaCs-S7MnPmAxanCPma6AEoCWNwg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+6.png?type=w800": {
+          "id": 1006,
+          "url": "https://example.test/wp-content/uploads/m1006.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTc4/MDAxNzY0MTE5NTg5ODY5.CsgtKkUhrYJi5OC6F8dekPO0gLa7cocPf77yhuCpN7cg.vEmZtPXdlBYi0JV1XcMEQFL-mXHRizD-70OprPpFIrwg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+7.png?type=w800": {
+          "id": 1007,
+          "url": "https://example.test/wp-content/uploads/m1007.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjQ0/MDAxNzY0MTE5NTkyNDg2.hsWN9UfJgXYVBl5Bg2vqKZxninY5sziQWpaozBW1pa4g.FFkXLbBcWBtncoTm4D8r0wIQc5PcaILKln417Q8Mbi8g.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+8.png?type=w800": {
+          "id": 1008,
+          "url": "https://example.test/wp-content/uploads/m1008.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfNDYg/MDAxNzY0MTE5NTEwODE0.HrHRPsg4iDN6WtbXQ7flL9TxUcF1LmHmScmF9sFKJ8Yg.VMthO74FrIKvKMA99_WdjPAspsJAMCxTl0_YnuvYTncg.PNG/%EB%B9%84%EC%A0%84%EB%8F%99%EC%A0%95%ED%98%95%EC%99%B8%EA%B3%BC1.png?type=w800": {
+          "id": 1009,
+          "url": "https://example.test/wp-content/uploads/m1009.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTAx/MDAxNzY0MTE5NTMxMjkx.x-5cXIunHNF2iGvcOqyMfeIbunI-pHBQ1oVaQ8NW7_8g.ewas_tdprhtFS9y6ilZTwDPc1iqCz0zQ--velD556YYg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_001.png?type=w800": {
+          "id": 1010,
+          "url": "https://example.test/wp-content/uploads/m1010.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTEz/MDAxNzY0MTE5NTMxMjQ1.c_r57IzKXxtlq_DumNqPcGy4Oxr3MU44KfNdpHu0uoog.4xBnXsHiNU1KBapqu_AgX7IDzqVgoImfzwGyt2qSFaQg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_002.png?type=w800": {
+          "id": 1011,
+          "url": "https://example.test/wp-content/uploads/m1011.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTY0/MDAxNzY0MTE5NTMxMjY1.Z2YM5Dgu-VPOSJ9TqeZS6bDNSc9FFaZGaz1k__LKMLcg.Lnn9wphmbsmc8Ui_IrZx-CuZKQfbJpExT-qh8YFBRxQg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_003.png?type=w800": {
+          "id": 1012,
+          "url": "https://example.test/wp-content/uploads/m1012.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTgz/MDAxNzY0MTE5NTMxMzAx.UBWJUasKhevldsSzzVPXOV4pOn4_uKojgXt6fUfyCfwg.xM9XKN77Pg2zpzErSN_nrIu-sDpOll9qKyOefR_HBMsg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_004.png?type=w800": {
+          "id": 1013,
+          "url": "https://example.test/wp-content/uploads/m1013.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfNjkg/MDAxNzY0MTE5NTMxNTU0.WjCGv1Swg6f31L0DPuv_B2cKaTZQcdmP2zQpfam-SeIg.vmTy26lY_QS0MxRN-IdD4dR83Likye5WlwSII3Co2Z4g.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_005.png?type=w800": {
+          "id": 1014,
+          "url": "https://example.test/wp-content/uploads/m1014.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMjE4/MDAxNzY0MTE5NTMxNTU0.2Dtr1nSC-3frcuumPMp7-z72ET5XbCkfvbYrFGx8H-Ug.obrwfz2E0JkeyA5lP0rMkQcynmS1kSSqmowg_XdSirQg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_006.png?type=w800": {
+          "id": 1015,
+          "url": "https://example.test/wp-content/uploads/m1015.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTQ3/MDAxNzY0MTE5NTMxNTcy.21Ya8pmJXc4RulvjOsxuNNE6hKptByHc1o1BZutwKYcg.5WOx0E3EM8BCFia6V18Dx8BLGpSC8p9bV-c-WyZWkxkg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_007.png?type=w800": {
+          "id": 1016,
+          "url": "https://example.test/wp-content/uploads/m1016.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfNTEg/MDAxNzY0MTE5NTMxMjc3.LsCaUo81pnsYX1Asrg_9GXD4eJbWkEF6k_lO2SQjGYIg.gHT238TZwum42I_Ji6HghfIfyGjezWrwlApSFogAnOcg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_008.png?type=w800": {
+          "id": 1017,
+          "url": "https://example.test/wp-content/uploads/m1017.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTExMjZfMTA1/MDAxNzY0MTE5NTMxMTc4.g_loQC3wu5h16PMdT9ai4zDkpWoesogoC2QEJz0xOT0g.6dJ8HrKrXFmfTCtMg61CH0amwgefC4XXJgjmZTP-YVMg.PNG/%EB%B0%9C%EB%AA%A9%EC%97%BC%EC%A2%8C_%EB%AC%BC%EB%A6%AC%EC%B9%98%EB%A3%8C+4_009.png?type=w800": {
+          "id": 1018,
+          "url": "https://example.test/wp-content/uploads/m1018.jpg"
+        },
+        "https://blogfiles.pstatic.net/MjAyNTA0MjNfMTAw/MDAxNzQ1Mzk2MjgyOTQ0.kOsLnPUiFYGRw0uFneHvZZ-WoDgTy1hgT4jkw6oBhXQg.Gie-qVxJgHTfuF1CTnnHfTRW9kZXCn0lbOTprL_X1Tgg.PNG/%EC%9D%98%EB%A3%8C%EA%B4%91%EA%B3%A0%EA%B8%80.png?type=w1": {
+          "id": 1019,
+          "url": "https://example.test/wp-content/uploads/m1019.jpg"
+        }
+      },
+      "rendered": "<!-- wp:image {\"id\":1001,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1001.jpg\" alt=\"\" class=\"wp-image-1001\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>운동 중이거나 평소 걷다가 갑자기 발목을<br>삐끗하는 경험은 누구에게나 있을 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>하지만 같은 부위가 자주 접질리거나,<br>조금만 움직여도 불안한 느낌이 든다면<br>단순한 염좌가 아닌,<br>인대의 안정성이 이미 많이 약해진 상태일 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이럴 때는 일시적인 휴식만으로는 회복이 더디고,<br>체계적인 관리가 필요한 시점일 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목염좌의 원인</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1002,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1002.jpg\" alt=\"\" class=\"wp-image-1002\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>발목염좌는 발목 관절을 잡아주는<br>인대가 순간적으로 과도하게 늘어나거나<br>부분적으로 손상되면서 발생합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>가장 흔한 원인은 발이 안쪽으로 접히는 내번 염좌로<br>바깥쪽 인대가 손상되는 경우가 많습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이후 적절한 치료와 재활이 이루어지지 않으면<br>인대가 충분히 회복되지 못한 채 늘어난 상태로 남아<br>작은 자극에도 쉽게 다시 염좌가 발생할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이를 만성 발목 불안정성이라고 하며,<br>운동선수뿐 아니라 일반인에게도<br>빈번하게 나타날 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목염좌 물리치료의 주기</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1003,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1003.jpg\" alt=\"\" class=\"wp-image-1003\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>물리치료는 손상된 인대가 자연 회복되는 과정을 도와<br>염증 완화와 조직 재생을 촉진하는 데 목적이 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>주기는 개인의 손상 정도와 회복 속도에 따라<br>달라질 수 있지만 급성기 → 회복기 → 재활기의<br>순서로 진행됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✅ 급성기 (1주 이내)<br>부기와 통증을 줄이기 위한<br>냉찜질, 압박, 거상 등 초기 관리가 중심입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✅ 회복기 (2~3주차)<br>혈류 순환을 돕는 온열치료, 초음파 치료 등을 병행하며<br>관절의 움직임을 점진적으로 회복시킵니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✅ 재활기 (4주차 이후)<br>근육 강화와 고유감각 회복을<br>위한 운동치료가 중요해집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>꾸준히 진행하면 발목의 지지력을 높이고,<br>재발 위험을 줄이는 데 도움이 될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>물리치료 방법</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1004,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1004.jpg\" alt=\"\" class=\"wp-image-1004\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>발목염좌 물리치료는 조직 회복 및<br>기능 회복을 목적으로 진행하고 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>① 전기 자극치료(TENS)<br>손상 부위의 근육 긴장을 완화하고 혈류를 촉진합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>② 온열·냉치료<br>염증 단계에 따라 열 또는 냉 자극을<br>통해 부기 조절에 도움을 줍니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>③ 초음파치료<br>깊은 조직에 미세 진동을 전달하여<br>회복 환경을 돕는 방법입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>④ 운동치료<br>발목 근육의 기능을 회복하고<br>재손상 방지를 위한 핵심 단계입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>물리치료는 단순히 통증 완화만을 위한 과정이 아니라<br>손상된 인대가 제 기능을 회복하도록 유도하는<br>중요한 과정입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>보호대 착용은 필수일까?</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1005,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1005.jpg\" alt=\"\" class=\"wp-image-1005\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>많은 분들이 발목 보호대를 착용하면<br>회복이 더 빠를 거라 생각하지만,<br>보호대는 필요한 시기에만 사용하는 것이 좋습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>급성기에는 불필요한 움직임을<br>막아 인대를 보호하는 역할을 해줄 수 있으나,<br>장기간 착용하면 근육이 약해지고<br>관절의 움직임이 둔해질 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>회복기에는 점차 착용 시간을 줄이고,<br>근육 강화 운동으로 대체하는 것이 좋습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>보호대는 도움이 되는 보조 장치 역할이며,<br>근육과 인대 기능을 대신할 수는 없습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목염좌를 예방하는 생활 습관</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1006,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1006.jpg\" alt=\"\" class=\"wp-image-1006\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>발목은 신체에서 가장 많이 움직이는 관절 중 하나로,<br>예방을 위해 평소 꾸준한 관리가 필요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 스트레칭 습관<br>운동 전후 발목 돌리기,<br>종아리 스트레칭으로 유연성 유지</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 근육 강화<br>고무밴드를 이용한 바깥쪽<br>발 밀기 운동으로 비골근 강화</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 균형 훈련<br>한 발로 서기, 밸런스 쿠션 위 균형 잡기로<br>고유감각 회복</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 신발 선택<br>뒤꿈치가 단단하고 발목을 지지하는 형태의 신발 착용</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 피로 누적 방지<br>과도한 활동이나 반복된 충격 피하기</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이러한 생활 습관은 발목염좌의 재발 위험을<br>줄이는 데 도움이 될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>쉬면 낫는다?는 오해!</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1007,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1007.jpg\" alt=\"\" class=\"wp-image-1007\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>발목염좌는 시간이 지나면 나아지는 부상이 아니라,<br>초기부터 올바른 관리가 이루어져야<br>후유증을 줄일 수 있는 손상 중 하나입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>물리치료는 손상 부위를 보호하면서<br>회복 환경을 조성하는 과정이며,<br>의료진의 판단 아래 꾸준히 시행하는 것이 중요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>충분히 회복된 후에도 근육 강화 운동을 지속하면<br>발목의 안정성을 유지하고,<br>다시 삐끗하는 일을 예방할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>감사합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1008,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1008.jpg\" alt=\"\" class=\"wp-image-1008\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1009,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1009.jpg\" alt=\"\" class=\"wp-image-1009\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1010,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1010.jpg\" alt=\"\" class=\"wp-image-1010\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1011,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1011.jpg\" alt=\"\" class=\"wp-image-1011\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1012,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1012.jpg\" alt=\"\" class=\"wp-image-1012\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1013,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1013.jpg\" alt=\"\" class=\"wp-image-1013\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1014,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1014.jpg\" alt=\"\" class=\"wp-image-1014\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1015,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1015.jpg\" alt=\"\" class=\"wp-image-1015\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1016,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1016.jpg\" alt=\"\" class=\"wp-image-1016\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1017,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1017.jpg\" alt=\"\" class=\"wp-image-1017\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1018,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1018.jpg\" alt=\"\" class=\"wp-image-1018\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1019,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1019.jpg\" alt=\"\" class=\"wp-image-1019\"/></figure>\n<!-- /wp:image -->",
+      "renderedNoMedia": "<!-- wp:paragraph -->\n<p>운동 중이거나 평소 걷다가 갑자기 발목을<br>삐끗하는 경험은 누구에게나 있을 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>하지만 같은 부위가 자주 접질리거나,<br>조금만 움직여도 불안한 느낌이 든다면<br>단순한 염좌가 아닌,<br>인대의 안정성이 이미 많이 약해진 상태일 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이럴 때는 일시적인 휴식만으로는 회복이 더디고,<br>체계적인 관리가 필요한 시점일 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목염좌의 원인</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목염좌는 발목 관절을 잡아주는<br>인대가 순간적으로 과도하게 늘어나거나<br>부분적으로 손상되면서 발생합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>가장 흔한 원인은 발이 안쪽으로 접히는 내번 염좌로<br>바깥쪽 인대가 손상되는 경우가 많습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이후 적절한 치료와 재활이 이루어지지 않으면<br>인대가 충분히 회복되지 못한 채 늘어난 상태로 남아<br>작은 자극에도 쉽게 다시 염좌가 발생할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이를 만성 발목 불안정성이라고 하며,<br>운동선수뿐 아니라 일반인에게도<br>빈번하게 나타날 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목염좌 물리치료의 주기</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>물리치료는 손상된 인대가 자연 회복되는 과정을 도와<br>염증 완화와 조직 재생을 촉진하는 데 목적이 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>주기는 개인의 손상 정도와 회복 속도에 따라<br>달라질 수 있지만 급성기 → 회복기 → 재활기의<br>순서로 진행됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✅ 급성기 (1주 이내)<br>부기와 통증을 줄이기 위한<br>냉찜질, 압박, 거상 등 초기 관리가 중심입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✅ 회복기 (2~3주차)<br>혈류 순환을 돕는 온열치료, 초음파 치료 등을 병행하며<br>관절의 움직임을 점진적으로 회복시킵니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✅ 재활기 (4주차 이후)<br>근육 강화와 고유감각 회복을<br>위한 운동치료가 중요해집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>꾸준히 진행하면 발목의 지지력을 높이고,<br>재발 위험을 줄이는 데 도움이 될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>물리치료 방법</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목염좌 물리치료는 조직 회복 및<br>기능 회복을 목적으로 진행하고 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>① 전기 자극치료(TENS)<br>손상 부위의 근육 긴장을 완화하고 혈류를 촉진합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>② 온열·냉치료<br>염증 단계에 따라 열 또는 냉 자극을<br>통해 부기 조절에 도움을 줍니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>③ 초음파치료<br>깊은 조직에 미세 진동을 전달하여<br>회복 환경을 돕는 방법입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>④ 운동치료<br>발목 근육의 기능을 회복하고<br>재손상 방지를 위한 핵심 단계입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>물리치료는 단순히 통증 완화만을 위한 과정이 아니라<br>손상된 인대가 제 기능을 회복하도록 유도하는<br>중요한 과정입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>보호대 착용은 필수일까?</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>많은 분들이 발목 보호대를 착용하면<br>회복이 더 빠를 거라 생각하지만,<br>보호대는 필요한 시기에만 사용하는 것이 좋습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>급성기에는 불필요한 움직임을<br>막아 인대를 보호하는 역할을 해줄 수 있으나,<br>장기간 착용하면 근육이 약해지고<br>관절의 움직임이 둔해질 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>회복기에는 점차 착용 시간을 줄이고,<br>근육 강화 운동으로 대체하는 것이 좋습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>보호대는 도움이 되는 보조 장치 역할이며,<br>근육과 인대 기능을 대신할 수는 없습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목염좌를 예방하는 생활 습관</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목은 신체에서 가장 많이 움직이는 관절 중 하나로,<br>예방을 위해 평소 꾸준한 관리가 필요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 스트레칭 습관<br>운동 전후 발목 돌리기,<br>종아리 스트레칭으로 유연성 유지</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 근육 강화<br>고무밴드를 이용한 바깥쪽<br>발 밀기 운동으로 비골근 강화</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 균형 훈련<br>한 발로 서기, 밸런스 쿠션 위 균형 잡기로<br>고유감각 회복</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 신발 선택<br>뒤꿈치가 단단하고 발목을 지지하는 형태의 신발 착용</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>✔️ 피로 누적 방지<br>과도한 활동이나 반복된 충격 피하기</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이러한 생활 습관은 발목염좌의 재발 위험을<br>줄이는 데 도움이 될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>쉬면 낫는다?는 오해!</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>발목염좌는 시간이 지나면 나아지는 부상이 아니라,<br>초기부터 올바른 관리가 이루어져야<br>후유증을 줄일 수 있는 손상 중 하나입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>물리치료는 손상 부위를 보호하면서<br>회복 환경을 조성하는 과정이며,<br>의료진의 판단 아래 꾸준히 시행하는 것이 중요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>충분히 회복된 후에도 근육 강화 운동을 지속하면<br>발목의 안정성을 유지하고,<br>다시 삐끗하는 일을 예방할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>감사합니다.</p>\n<!-- /wp:paragraph -->"
+    },
+    {
+      "name": "post-224113058273.html",
+      "title": "비전동정형외과, 어깨 목 굳어가는 느낌, 통증 느껴진다면",
+      "parsed": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "비전동정형외과, 어깨 목 굳어가는 느낌, 통증 느껴진다면"
+          },
+          {
+            "type": "p",
+            "text": "반갑습니다."
+          },
+          {
+            "type": "p",
+            "text": "통증을 급하게 판단하지 않고 원인부터 살피는 박광호 대표원장입니다."
+          },
+          {
+            "type": "quote",
+            "text": "어깨랑 목이 점점 굳어가는\n느낌이 들고, 불편해요."
+          },
+          {
+            "type": "p",
+            "text": "비전동 정형외과를 찾기 전, 이런 표현으로 통증을 설명하시는 분들을 자주 만나게 됩니다."
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfNzQg/MDAxNzY1ODQ2MTI0NjI5.92ZuHjyIhA3jSBn3uU4CzKqK-htsU_KondYRBnwBfYAg.ZpSQWZT84tXmeygynSvhGA-Xj5Wzi1x4tMxUB0LEE5cg.JPEG/Image_fx_(4).jpg?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "오늘은 어깨·목이 굳는 느낌으로 시작되는 통증이 어떤 구조적 이유에서 나타날 수 있는지,\n그리고 어떤 기준으로 상태를 살펴보는 것이 도움이 되는지를 비전동정형외과 치료 범위 안에서 설명드리려 합니다."
+          },
+          {
+            "type": "quote",
+            "text": "대표원장이 환자분들께\n전하는 작은 편지"
+          },
+          {
+            "type": "quote",
+            "text": "1. 어깨·목이 ‘굳는 느낌’으로 시작되는 통증의 배경"
+          },
+          {
+            "type": "p",
+            "text": "어깨와 목은 해부학적으로 매우 밀접하게 연결된 부위입니다."
+          },
+          {
+            "type": "p",
+            "text": "cervical spine(경추)는 머리를 지탱하는 구조이고,\nshoulder girdle(견갑대)는 팔과 몸통을 연결하는 역할을 합니다."
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfMjIg/MDAxNzY1ODQ2MzEyNjgw.6dShO9nQJLX98eweju7W5xP8lSkbS5LsGxL9-VumKqkg.d5hPflGXAXiLKPJ7uOp7EsrUjQ8oV5GQiodM7aXZFUQg.PNG/image.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "이 두 구조 사이에는\n근육\n인대\n신경\n관절 움직임\n이 복합적으로 작용합니다."
+          },
+          {
+            "type": "p",
+            "text": "그래서 단순히 “목이 뻐근하다”, “어깨가 굳은 느낌이다”라는 표현 뒤에는\n근육 긴장\n관절 움직임 제한\n신경 자극\n자세 불균형\n같은 여러 원인이 함께 섞여 있는 경우가 많습니다."
+          },
+          {
+            "type": "p",
+            "text": "초기에는 통증보다\n‘묵직함’, ‘답답함’, ‘움직일 때 걸리는 느낌’처럼 애매한 불편감으로 시작되기 때문에\n대수롭지 않게 넘기는 경우도 적지 않습니다."
+          },
+          {
+            "type": "quote",
+            "text": "구조적으로 어디를 확인해야 할까요?"
+          },
+          {
+            "type": "p",
+            "text": "비전동정형외과 진료 범위에서 어깨·목 통증을 볼 때는 통증 부위 한 곳이 원인이 되지 않습니다."
+          },
+          {
+            "type": "p",
+            "text": "예를 들어,\nforamen(신경공)은 신경이 척추 밖으로 나오는 통로입니다."
+          },
+          {
+            "type": "p",
+            "text": "이 공간이 자세 문제나 관절 정렬 변화로 좁아지면\n어깨 쪽으로 당기는 느낌이나 묵직한 통증이 나타날 수 있습니다."
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfNDcg/MDAxNzY1ODQ2MzM0Nzg1.kfzwoMcmn9QRYoYit9A0i_HL_epp5KOWiupzIZNLW5Eg.sacruntHiafKMEt1dqNIzS-dD505AHDGhL4pz5R0CsIg.PNG/Ow2kNWE_evcjZBPkU6HEt.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "또한\nrotator cuff(회전근개)는 어깨 관절을 안정화시키는 근육군인데,\n이 부위에 반복적인 긴장이 쌓이면 목을 움직일 때 어깨까지 함께 불편해지는 양상이 나타나기도 합니다."
+          },
+          {
+            "type": "p",
+            "text": "그래서\n통증 위치\n움직임 제한 범위\n특정 방향에서 심해지는지 여부\n일상 자세와 사용 습관\n이런 요소들을 함께 확인하는 것이 중요합니다."
+          },
+          {
+            "type": "quote",
+            "text": "일상 속 습관이 통증으로 이어지는 과정"
+          },
+          {
+            "type": "p",
+            "text": "어깨와 목이 굳어가는 느낌은\n특정 질환 하나로 갑자기 나타나기보다는\n일상 속 반복적인 사용 습관이 누적되며\n서서히 진행되는 경우가 많습니다."
+          },
+          {
+            "type": "p",
+            "text": "장시간 컴퓨터 작업이나 스마트폰 사용처럼\n고개가 앞으로 빠진 자세가 지속되면\n경추 주변 근육은 계속 긴장 상태를 유지하게 됩니다."
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfMTc5/MDAxNzY1ODQ2MzUzMzYz.MBmR6m5HwZwQhXn6yh-HVPs__KntUV-Bbb0FVzTVF6og.QZSy9ze3OEYPIbdC_E8vQ1r5V27mo4DEVPfEEN53vnog.PNG/image.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "이 과정에서 혈류 순환이 원활하지 않아지고,\n근육의 탄력도 점점 떨어지게 됩니다."
+          },
+          {
+            "type": "p",
+            "text": "처음에는\n“잠을 잘못 잔 것 같다”,\n“며칠 지나면 괜찮아지겠지”라고 느끼지만,\n이런 상황이 반복되면\n통증이 없어도 굳은 느낌이나\n움직임 제한이 먼저 나타나기도 합니다."
+          },
+          {
+            "type": "p",
+            "text": "특히 팔을 들어 올릴 때,\n고개를 특정 방향으로 돌릴 때 불편감이 느껴진다면\n단순 근육통보다는 구조적인 긴장을 함께 살펴볼 필요가 있습니다."
+          },
+          {
+            "type": "quote",
+            "text": "영상 검사는 왜 필요한가요?"
+          },
+          {
+            "type": "p",
+            "text": "통증을 설명할 때\n“X-ray를 꼭 찍어야 하나요?”라는 질문을 자주 받습니다."
+          },
+          {
+            "type": "p",
+            "text": "X-ray는 뼈의 배열과 정렬을 보는 검사입니다."
+          },
+          {
+            "type": "p",
+            "text": "AP / Lateral처럼 보는 각도가 달라지면\n확인할 수 있는 구조도 달라집니다."
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfODIg/MDAxNzY1ODQ2Mzc2OTY1._NVhEqIJ4xbMMzqM1zJTMK1ZZasSKCr-OGWDHWq5i28g.dBNYck-t-FjOOlybu9x5aZFrupXKn1jSThIYNYXqgLUg.PNG/image.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "이 검사의 목적은\n디스크나 관절의 큰 구조적 이상이 있는지\n급성 손상이 의심되는 상황인지\n비수술적 접근이 가능한 단계인지\n이런 기준을 잡기 위함입니다."
+          },
+          {
+            "type": "p",
+            "text": "모든 통증이 정밀검사를 필요로 하는 것은 아니지만,"
+          },
+          {
+            "type": "p",
+            "text": "현재 상태를 객관적으로 이해하는 데에는\n영상 확인이 도움이 되는 경우가 많습니다."
+          },
+          {
+            "type": "p",
+            "text": "때문에 본원에서는\n통증을 하나의 사건으로 여기지 않고,\n‘지금 몸이 어떤 흐름에 놓여 있는지’를 중심으로 살펴봅니다."
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfMjU2/MDAxNzY1ODQ2NDQyMjQ4.rmmc88frVy_5tQgisZnTCyvgaWO9WRfE-cWvY9UgofUg.3tEDsGzxAxypanlOzlpMV_RHopoGGtxZEGWhK07MQqYg.GIF/Dec-10-2025_13-39-31.gif?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "진료 흐름은 다음과 같습니다.\n상담을 통해 불편감의 양상을 듣고\n움직임과 긴장도를 직접 확인하고\n필요한 경우 영상 자료를 함께 보며\n현재 단계에 맞는 접근 방향을 정합니다."
+          },
+          {
+            "type": "p",
+            "text": "무조건적인 시술이나 단기적인 통증 완화보다는\n지금 이 부분에서 어떤 관리를 고려할지,\n그리고 향후 악화 가능성을 어떻게 줄일 수 있을지를 함께 설명드리는 것을 중요하게 생각합니다."
+          },
+          {
+            "type": "quote",
+            "text": "결론"
+          },
+          {
+            "type": "p",
+            "text": "어깨와 목이 굳어가는 느낌은\n단순한 피로가 아니라 구조적 긴장의 신호일 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "비전동정형외과 진료를 고민하고 있다면,\n통증의 강도보다 지속 기간과 반복 여부, 움직임 제한을 기준으로 상태를 살펴보는 것이 도움이 됩니다."
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfMTc2/MDAxNzY1ODQ2NDI3MzY3.Cj7iB1XerCYtFtyGc1c87GnOoI0ikphC-zd7PDSmsf0g.QrefKwVZ8jSCtbHyH9OjGH4VLETmBQIDnji-VytQx-sg.PNG/SE-0c0d2edd-37e3-4287-9e20-1f8f6e301ca8.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "이런 기준을 알고 접근한다면\n불필요한 걱정을 줄이고, 현재 상태에 맞는 관리 방법을 판단하는 데 도움이 될 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "읽어주셔서 감사합니다."
+          },
+          {
+            "type": "quote",
+            "text": "위 게시물은 의료기관에서\n의료법 제56조와 57조의 의료법령을 준수한 정보형 포스팅입니다.\n제 57조 제 3항에 의거하여 의료심의를 받지 아니하였으며\n제 24조 의료광고 심의의 의료법 시행령을 준수하여 정보형으로 작성하였습니다.\n제 56조에 의거하여 2024년 10월 29일 개정된 제 23조 의료법 시행령을 준수하였습니다."
+          }
+        ],
+        "text": "비전동정형외과, 어깨 목 굳어가는 느낌, 통증 느껴진다면\n\n반갑습니다.\n\n통증을 급하게 판단하지 않고 원인부터 살피는 박광호 대표원장입니다.\n\n어깨랑 목이 점점 굳어가는\n\n느낌이 들고, 불편해요.\n\n비전동 정형외과를 찾기 전, 이런 표현으로 통증을 설명하시는 분들을 자주 만나게 됩니다.\n\n오늘은 어깨·목이 굳는 느낌으로 시작되는 통증이 어떤 구조적 이유에서 나타날 수 있는지,\n\n그리고 어떤 기준으로 상태를 살펴보는 것이 도움이 되는지를 비전동정형외과 치료 범위 안에서 설명드리려 합니다.\n\n대표원장이 환자분들께\n\n전하는 작은 편지\n\n1. 어깨·목이 ‘굳는 느낌’으로 시작되는 통증의 배경\n\n어깨와 목은 해부학적으로 매우 밀접하게 연결된 부위입니다.\n\ncervical spine(경추)는 머리를 지탱하는 구조이고,\n\nshoulder girdle(견갑대)는 팔과 몸통을 연결하는 역할을 합니다.\n\n이 두 구조 사이에는\n\n근육\n\n인대\n\n신경\n\n관절 움직임\n\n이 복합적으로 작용합니다.\n\n그래서 단순히 “목이 뻐근하다”, “어깨가 굳은 느낌이다”라는 표현 뒤에는\n\n근육 긴장\n\n관절 움직임 제한\n\n신경 자극\n\n자세 불균형\n\n같은 여러 원인이 함께 섞여 있는 경우가 많습니다.\n\n초기에는 통증보다\n\n‘묵직함’, ‘답답함’, ‘움직일 때 걸리는 느낌’처럼 애매한 불편감으로 시작되기 때문에\n\n대수롭지 않게 넘기는 경우도 적지 않습니다.\n\n구조적으로 어디를 확인해야 할까요?\n\n비전동정형외과 진료 범위에서 어깨·목 통증을 볼 때는 통증 부위 한 곳이 원인이 되지 않습니다.\n\n예를 들어,\n\nforamen(신경공)은 신경이 척추 밖으로 나오는 통로입니다.\n\n이 공간이 자세 문제나 관절 정렬 변화로 좁아지면\n\n어깨 쪽으로 당기는 느낌이나 묵직한 통증이 나타날 수 있습니다.\n\n또한\n\nrotator cuff(회전근개)는 어깨 관절을 안정화시키는 근육군인데,\n\n이 부위에 반복적인 긴장이 쌓이면 목을 움직일 때 어깨까지 함께 불편해지는 양상이 나타나기도 합니다.\n\n그래서\n\n통증 위치\n\n움직임 제한 범위\n\n특정 방향에서 심해지는지 여부\n\n일상 자세와 사용 습관\n\n이런 요소들을 함께 확인하는 것이 중요합니다.\n\n일상 속 습관이 통증으로 이어지는 과정\n\n어깨와 목이 굳어가는 느낌은\n\n특정 질환 하나로 갑자기 나타나기보다는\n\n일상 속 반복적인 사용 습관이 누적되며\n\n서서히 진행되는 경우가 많습니다.\n\n장시간 컴퓨터 작업이나 스마트폰 사용처럼\n\n고개가 앞으로 빠진 자세가 지속되면\n\n경추 주변 근육은 계속 긴장 상태를 유지하게 됩니다.\n\n이 과정에서 혈류 순환이 원활하지 않아지고,\n\n근육의 탄력도 점점 떨어지게 됩니다.\n\n처음에는\n\n“잠을 잘못 잔 것 같다”,\n\n“며칠 지나면 괜찮아지겠지”라고 느끼지만,\n\n이런 상황이 반복되면\n\n통증이 없어도 굳은 느낌이나\n\n움직임 제한이 먼저 나타나기도 합니다.\n\n특히 팔을 들어 올릴 때,\n\n고개를 특정 방향으로 돌릴 때 불편감이 느껴진다면\n\n단순 근육통보다는 구조적인 긴장을 함께 살펴볼 필요가 있습니다.\n\n영상 검사는 왜 필요한가요?\n\n통증을 설명할 때\n\n“X-ray를 꼭 찍어야 하나요?”라는 질문을 자주 받습니다.\n\nX-ray는 뼈의 배열과 정렬을 보는 검사입니다.\n\nAP / Lateral처럼 보는 각도가 달라지면\n\n확인할 수 있는 구조도 달라집니다.\n\n이 검사의 목적은\n\n디스크나 관절의 큰 구조적 이상이 있는지\n\n급성 손상이 의심되는 상황인지\n\n비수술적 접근이 가능한 단계인지\n\n이런 기준을 잡기 위함입니다.\n\n모든 통증이 정밀검사를 필요로 하는 것은 아니지만,\n\n현재 상태를 객관적으로 이해하는 데에는\n\n영상 확인이 도움이 되는 경우가 많습니다.\n\n때문에 본원에서는\n\n통증을 하나의 사건으로 여기지 않고,\n\n‘지금 몸이 어떤 흐름에 놓여 있는지’를 중심으로 살펴봅니다.\n\n진료 흐름은 다음과 같습니다.\n\n상담을 통해 불편감의 양상을 듣고\n\n움직임과 긴장도를 직접 확인하고\n\n필요한 경우 영상 자료를 함께 보며\n\n현재 단계에 맞는 접근 방향을 정합니다.\n\n무조건적인 시술이나 단기적인 통증 완화보다는\n\n지금 이 부분에서 어떤 관리를 고려할지,\n\n그리고 향후 악화 가능성을 어떻게 줄일 수 있을지를 함께 설명드리는 것을 중요하게 생각합니다.\n\n결론\n\n어깨와 목이 굳어가는 느낌은\n\n단순한 피로가 아니라 구조적 긴장의 신호일 수 있습니다.\n\n비전동정형외과 진료를 고민하고 있다면,\n\n통증의 강도보다 지속 기간과 반복 여부, 움직임 제한을 기준으로 상태를 살펴보는 것이 도움이 됩니다.\n\n이런 기준을 알고 접근한다면\n\n불필요한 걱정을 줄이고, 현재 상태에 맞는 관리 방법을 판단하는 데 도움이 될 수 있습니다.\n\n읽어주셔서 감사합니다.\n\n아주척마디의원 평택소사벌\n경기도 평택시 평남로 941 우성메디피아 5층\n\n위 게시물은 의료기관에서\n\n의료법 제56조와 57조의 의료법령을 준수한 정보형 포스팅입니다.\n\n제 57조 제 3항에 의거하여 의료심의를 받지 아니하였으며\n\n제 24조 의료광고 심의의 의료법 시행령을 준수하여 정보형으로 작성하였습니다.\n\n제 56조에 의거하여 2024년 10월 29일 개정된 제 23조 의료법 시행령을 준수하였습니다."
+      },
+      "media": {
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfNzQg/MDAxNzY1ODQ2MTI0NjI5.92ZuHjyIhA3jSBn3uU4CzKqK-htsU_KondYRBnwBfYAg.ZpSQWZT84tXmeygynSvhGA-Xj5Wzi1x4tMxUB0LEE5cg.JPEG/Image_fx_(4).jpg?type=w800": {
+          "id": 1001,
+          "url": "https://example.test/wp-content/uploads/m1001.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfMjIg/MDAxNzY1ODQ2MzEyNjgw.6dShO9nQJLX98eweju7W5xP8lSkbS5LsGxL9-VumKqkg.d5hPflGXAXiLKPJ7uOp7EsrUjQ8oV5GQiodM7aXZFUQg.PNG/image.png?type=w800": {
+          "id": 1002,
+          "url": "https://example.test/wp-content/uploads/m1002.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfNDcg/MDAxNzY1ODQ2MzM0Nzg1.kfzwoMcmn9QRYoYit9A0i_HL_epp5KOWiupzIZNLW5Eg.sacruntHiafKMEt1dqNIzS-dD505AHDGhL4pz5R0CsIg.PNG/Ow2kNWE_evcjZBPkU6HEt.png?type=w800": {
+          "id": 1003,
+          "url": "https://example.test/wp-content/uploads/m1003.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfMTc5/MDAxNzY1ODQ2MzUzMzYz.MBmR6m5HwZwQhXn6yh-HVPs__KntUV-Bbb0FVzTVF6og.QZSy9ze3OEYPIbdC_E8vQ1r5V27mo4DEVPfEEN53vnog.PNG/image.png?type=w800": {
+          "id": 1004,
+          "url": "https://example.test/wp-content/uploads/m1004.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfODIg/MDAxNzY1ODQ2Mzc2OTY1._NVhEqIJ4xbMMzqM1zJTMK1ZZasSKCr-OGWDHWq5i28g.dBNYck-t-FjOOlybu9x5aZFrupXKn1jSThIYNYXqgLUg.PNG/image.png?type=w800": {
+          "id": 1005,
+          "url": "https://example.test/wp-content/uploads/m1005.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfMjU2/MDAxNzY1ODQ2NDQyMjQ4.rmmc88frVy_5tQgisZnTCyvgaWO9WRfE-cWvY9UgofUg.3tEDsGzxAxypanlOzlpMV_RHopoGGtxZEGWhK07MQqYg.GIF/Dec-10-2025_13-39-31.gif?type=w800": {
+          "id": 1006,
+          "url": "https://example.test/wp-content/uploads/m1006.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTZfMTc2/MDAxNzY1ODQ2NDI3MzY3.Cj7iB1XerCYtFtyGc1c87GnOoI0ikphC-zd7PDSmsf0g.QrefKwVZ8jSCtbHyH9OjGH4VLETmBQIDnji-VytQx-sg.PNG/SE-0c0d2edd-37e3-4287-9e20-1f8f6e301ca8.png?type=w800": {
+          "id": 1007,
+          "url": "https://example.test/wp-content/uploads/m1007.jpg"
+        }
+      },
+      "rendered": "<!-- wp:paragraph -->\n<p>반갑습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>통증을 급하게 판단하지 않고 원인부터 살피는 박광호 대표원장입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>어깨랑 목이 점점 굳어가는<br>느낌이 들고, 불편해요.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>비전동 정형외과를 찾기 전, 이런 표현으로 통증을 설명하시는 분들을 자주 만나게 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1001,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1001.jpg\" alt=\"\" class=\"wp-image-1001\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>오늘은 어깨·목이 굳는 느낌으로 시작되는 통증이 어떤 구조적 이유에서 나타날 수 있는지,<br>그리고 어떤 기준으로 상태를 살펴보는 것이 도움이 되는지를 비전동정형외과 치료 범위 안에서 설명드리려 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>대표원장이 환자분들께<br>전하는 작은 편지</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>1. 어깨·목이 ‘굳는 느낌’으로 시작되는 통증의 배경</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>어깨와 목은 해부학적으로 매우 밀접하게 연결된 부위입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>cervical spine(경추)는 머리를 지탱하는 구조이고,<br>shoulder girdle(견갑대)는 팔과 몸통을 연결하는 역할을 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1002,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1002.jpg\" alt=\"\" class=\"wp-image-1002\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>이 두 구조 사이에는<br>근육<br>인대<br>신경<br>관절 움직임<br>이 복합적으로 작용합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>그래서 단순히 “목이 뻐근하다”, “어깨가 굳은 느낌이다”라는 표현 뒤에는<br>근육 긴장<br>관절 움직임 제한<br>신경 자극<br>자세 불균형<br>같은 여러 원인이 함께 섞여 있는 경우가 많습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>초기에는 통증보다<br>‘묵직함’, ‘답답함’, ‘움직일 때 걸리는 느낌’처럼 애매한 불편감으로 시작되기 때문에<br>대수롭지 않게 넘기는 경우도 적지 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>구조적으로 어디를 확인해야 할까요?</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>비전동정형외과 진료 범위에서 어깨·목 통증을 볼 때는 통증 부위 한 곳이 원인이 되지 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>예를 들어,<br>foramen(신경공)은 신경이 척추 밖으로 나오는 통로입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 공간이 자세 문제나 관절 정렬 변화로 좁아지면<br>어깨 쪽으로 당기는 느낌이나 묵직한 통증이 나타날 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1003,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1003.jpg\" alt=\"\" class=\"wp-image-1003\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>또한<br>rotator cuff(회전근개)는 어깨 관절을 안정화시키는 근육군인데,<br>이 부위에 반복적인 긴장이 쌓이면 목을 움직일 때 어깨까지 함께 불편해지는 양상이 나타나기도 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>그래서<br>통증 위치<br>움직임 제한 범위<br>특정 방향에서 심해지는지 여부<br>일상 자세와 사용 습관<br>이런 요소들을 함께 확인하는 것이 중요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>일상 속 습관이 통증으로 이어지는 과정</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>어깨와 목이 굳어가는 느낌은<br>특정 질환 하나로 갑자기 나타나기보다는<br>일상 속 반복적인 사용 습관이 누적되며<br>서서히 진행되는 경우가 많습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>장시간 컴퓨터 작업이나 스마트폰 사용처럼<br>고개가 앞으로 빠진 자세가 지속되면<br>경추 주변 근육은 계속 긴장 상태를 유지하게 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1004,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1004.jpg\" alt=\"\" class=\"wp-image-1004\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>이 과정에서 혈류 순환이 원활하지 않아지고,<br>근육의 탄력도 점점 떨어지게 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>처음에는<br>“잠을 잘못 잔 것 같다”,<br>“며칠 지나면 괜찮아지겠지”라고 느끼지만,<br>이런 상황이 반복되면<br>통증이 없어도 굳은 느낌이나<br>움직임 제한이 먼저 나타나기도 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>특히 팔을 들어 올릴 때,<br>고개를 특정 방향으로 돌릴 때 불편감이 느껴진다면<br>단순 근육통보다는 구조적인 긴장을 함께 살펴볼 필요가 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>영상 검사는 왜 필요한가요?</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>통증을 설명할 때<br>“X-ray를 꼭 찍어야 하나요?”라는 질문을 자주 받습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>X-ray는 뼈의 배열과 정렬을 보는 검사입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>AP / Lateral처럼 보는 각도가 달라지면<br>확인할 수 있는 구조도 달라집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1005,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1005.jpg\" alt=\"\" class=\"wp-image-1005\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>이 검사의 목적은<br>디스크나 관절의 큰 구조적 이상이 있는지<br>급성 손상이 의심되는 상황인지<br>비수술적 접근이 가능한 단계인지<br>이런 기준을 잡기 위함입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>모든 통증이 정밀검사를 필요로 하는 것은 아니지만,</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>현재 상태를 객관적으로 이해하는 데에는<br>영상 확인이 도움이 되는 경우가 많습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>때문에 본원에서는<br>통증을 하나의 사건으로 여기지 않고,<br>‘지금 몸이 어떤 흐름에 놓여 있는지’를 중심으로 살펴봅니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1006,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1006.jpg\" alt=\"\" class=\"wp-image-1006\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>진료 흐름은 다음과 같습니다.<br>상담을 통해 불편감의 양상을 듣고<br>움직임과 긴장도를 직접 확인하고<br>필요한 경우 영상 자료를 함께 보며<br>현재 단계에 맞는 접근 방향을 정합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>무조건적인 시술이나 단기적인 통증 완화보다는<br>지금 이 부분에서 어떤 관리를 고려할지,<br>그리고 향후 악화 가능성을 어떻게 줄일 수 있을지를 함께 설명드리는 것을 중요하게 생각합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>결론</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>어깨와 목이 굳어가는 느낌은<br>단순한 피로가 아니라 구조적 긴장의 신호일 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>비전동정형외과 진료를 고민하고 있다면,<br>통증의 강도보다 지속 기간과 반복 여부, 움직임 제한을 기준으로 상태를 살펴보는 것이 도움이 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1007,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1007.jpg\" alt=\"\" class=\"wp-image-1007\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>이런 기준을 알고 접근한다면<br>불필요한 걱정을 줄이고, 현재 상태에 맞는 관리 방법을 판단하는 데 도움이 될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>읽어주셔서 감사합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>위 게시물은 의료기관에서<br>의료법 제56조와 57조의 의료법령을 준수한 정보형 포스팅입니다.<br>제 57조 제 3항에 의거하여 의료심의를 받지 아니하였으며<br>제 24조 의료광고 심의의 의료법 시행령을 준수하여 정보형으로 작성하였습니다.<br>제 56조에 의거하여 2024년 10월 29일 개정된 제 23조 의료법 시행령을 준수하였습니다.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->",
+      "renderedNoMedia": "<!-- wp:paragraph -->\n<p>반갑습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>통증을 급하게 판단하지 않고 원인부터 살피는 박광호 대표원장입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>어깨랑 목이 점점 굳어가는<br>느낌이 들고, 불편해요.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>비전동 정형외과를 찾기 전, 이런 표현으로 통증을 설명하시는 분들을 자주 만나게 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>오늘은 어깨·목이 굳는 느낌으로 시작되는 통증이 어떤 구조적 이유에서 나타날 수 있는지,<br>그리고 어떤 기준으로 상태를 살펴보는 것이 도움이 되는지를 비전동정형외과 치료 범위 안에서 설명드리려 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>대표원장이 환자분들께<br>전하는 작은 편지</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>1. 어깨·목이 ‘굳는 느낌’으로 시작되는 통증의 배경</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>어깨와 목은 해부학적으로 매우 밀접하게 연결된 부위입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>cervical spine(경추)는 머리를 지탱하는 구조이고,<br>shoulder girdle(견갑대)는 팔과 몸통을 연결하는 역할을 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 두 구조 사이에는<br>근육<br>인대<br>신경<br>관절 움직임<br>이 복합적으로 작용합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>그래서 단순히 “목이 뻐근하다”, “어깨가 굳은 느낌이다”라는 표현 뒤에는<br>근육 긴장<br>관절 움직임 제한<br>신경 자극<br>자세 불균형<br>같은 여러 원인이 함께 섞여 있는 경우가 많습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>초기에는 통증보다<br>‘묵직함’, ‘답답함’, ‘움직일 때 걸리는 느낌’처럼 애매한 불편감으로 시작되기 때문에<br>대수롭지 않게 넘기는 경우도 적지 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>구조적으로 어디를 확인해야 할까요?</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>비전동정형외과 진료 범위에서 어깨·목 통증을 볼 때는 통증 부위 한 곳이 원인이 되지 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>예를 들어,<br>foramen(신경공)은 신경이 척추 밖으로 나오는 통로입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 공간이 자세 문제나 관절 정렬 변화로 좁아지면<br>어깨 쪽으로 당기는 느낌이나 묵직한 통증이 나타날 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>또한<br>rotator cuff(회전근개)는 어깨 관절을 안정화시키는 근육군인데,<br>이 부위에 반복적인 긴장이 쌓이면 목을 움직일 때 어깨까지 함께 불편해지는 양상이 나타나기도 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>그래서<br>통증 위치<br>움직임 제한 범위<br>특정 방향에서 심해지는지 여부<br>일상 자세와 사용 습관<br>이런 요소들을 함께 확인하는 것이 중요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>일상 속 습관이 통증으로 이어지는 과정</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>어깨와 목이 굳어가는 느낌은<br>특정 질환 하나로 갑자기 나타나기보다는<br>일상 속 반복적인 사용 습관이 누적되며<br>서서히 진행되는 경우가 많습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>장시간 컴퓨터 작업이나 스마트폰 사용처럼<br>고개가 앞으로 빠진 자세가 지속되면<br>경추 주변 근육은 계속 긴장 상태를 유지하게 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 과정에서 혈류 순환이 원활하지 않아지고,<br>근육의 탄력도 점점 떨어지게 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>처음에는<br>“잠을 잘못 잔 것 같다”,<br>“며칠 지나면 괜찮아지겠지”라고 느끼지만,<br>이런 상황이 반복되면<br>통증이 없어도 굳은 느낌이나<br>움직임 제한이 먼저 나타나기도 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>특히 팔을 들어 올릴 때,<br>고개를 특정 방향으로 돌릴 때 불편감이 느껴진다면<br>단순 근육통보다는 구조적인 긴장을 함께 살펴볼 필요가 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>영상 검사는 왜 필요한가요?</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>통증을 설명할 때<br>“X-ray를 꼭 찍어야 하나요?”라는 질문을 자주 받습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>X-ray는 뼈의 배열과 정렬을 보는 검사입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>AP / Lateral처럼 보는 각도가 달라지면<br>확인할 수 있는 구조도 달라집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 검사의 목적은<br>디스크나 관절의 큰 구조적 이상이 있는지<br>급성 손상이 의심되는 상황인지<br>비수술적 접근이 가능한 단계인지<br>이런 기준을 잡기 위함입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>모든 통증이 정밀검사를 필요로 하는 것은 아니지만,</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>현재 상태를 객관적으로 이해하는 데에는<br>영상 확인이 도움이 되는 경우가 많습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>때문에 본원에서는<br>통증을 하나의 사건으로 여기지 않고,<br>‘지금 몸이 어떤 흐름에 놓여 있는지’를 중심으로 살펴봅니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>진료 흐름은 다음과 같습니다.<br>상담을 통해 불편감의 양상을 듣고<br>움직임과 긴장도를 직접 확인하고<br>필요한 경우 영상 자료를 함께 보며<br>현재 단계에 맞는 접근 방향을 정합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>무조건적인 시술이나 단기적인 통증 완화보다는<br>지금 이 부분에서 어떤 관리를 고려할지,<br>그리고 향후 악화 가능성을 어떻게 줄일 수 있을지를 함께 설명드리는 것을 중요하게 생각합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>결론</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>어깨와 목이 굳어가는 느낌은<br>단순한 피로가 아니라 구조적 긴장의 신호일 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>비전동정형외과 진료를 고민하고 있다면,<br>통증의 강도보다 지속 기간과 반복 여부, 움직임 제한을 기준으로 상태를 살펴보는 것이 도움이 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이런 기준을 알고 접근한다면<br>불필요한 걱정을 줄이고, 현재 상태에 맞는 관리 방법을 판단하는 데 도움이 될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>읽어주셔서 감사합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>위 게시물은 의료기관에서<br>의료법 제56조와 57조의 의료법령을 준수한 정보형 포스팅입니다.<br>제 57조 제 3항에 의거하여 의료심의를 받지 아니하였으며<br>제 24조 의료광고 심의의 의료법 시행령을 준수하여 정보형으로 작성하였습니다.<br>제 56조에 의거하여 2024년 10월 29일 개정된 제 23조 의료법 시행령을 준수하였습니다.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->"
+    },
+    {
+      "name": "synthetic",
+      "title": "합성 글 제목",
+      "parsed": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "합성 글 제목"
+          },
+          {
+            "type": "h2",
+            "text": "1. 첫 줄 둘째 줄"
+          },
+          {
+            "type": "p",
+            "text": "A&B <태그> AB \"따옴표\" '홑' 공백 전각 줄바꿈\n둘째 줄\n셋째 줄"
+          },
+          {
+            "type": "p",
+            "text": "새 문단 &unknown; &#0; &#x110000;"
+          },
+          {
+            "type": "p",
+            "text": "선 모양 인용은 문단"
+          },
+          {
+            "type": "quote",
+            "text": "진짜 인용 1\n진짜 인용 2"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w800",
+            "alt": "흐린 & 사진"
+          },
+          {
+            "type": "p",
+            "text": "사진 설명"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/G/anim.gif?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/D/dup.jpg?x=a+b&type=w800",
+            "alt": "type 두 번·빈 조각"
+          },
+          {
+            "type": "img",
+            "src": "https://blogfiles.pstatic.net/S/strip.png?type=w2",
+            "alt": "홑따옴표 alt"
+          },
+          {
+            "type": "p",
+            "text": "스크립트\n마지막 굵게 문단"
+          }
+        ],
+        "text": "제목 되풀이\n\n합성 글 제목\n\n1. 첫 줄\n\n둘째 줄\n\nA&B <태그> AB \"따옴표\" '홑' 공백 전각 줄바꿈\n\n둘째 줄\n셋째 줄\n\n새 문단 &unknown; &#0; &#x110000;\n\n선 모양 인용은 문단\n\n진짜 인용 1\n\n진짜 인용 2\n\n사진 설명\n\n지도는 빼기\n\n마지막 굵게 문단"
+      },
+      "media": {
+        "https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w800": {
+          "id": 1001,
+          "url": "https://example.test/wp-content/uploads/m1001.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/G/anim.gif?type=w800": {
+          "id": 1002,
+          "url": "https://example.test/wp-content/uploads/m1002.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/D/dup.jpg?x=a+b&type=w800": {
+          "id": 1003,
+          "url": "https://example.test/wp-content/uploads/m1003.jpg"
+        },
+        "https://blogfiles.pstatic.net/S/strip.png?type=w2": {
+          "id": 1004,
+          "url": "https://example.test/wp-content/uploads/m1004.jpg"
+        }
+      },
+      "rendered": "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">1. 첫 줄 둘째 줄</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>A&amp;B &lt;태그&gt; AB &quot;따옴표&quot; &#039;홑&#039; 공백 전각 줄바꿈<br>둘째 줄<br>셋째 줄</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>새 문단 &amp;unknown; &amp;#0; &amp;#x110000;</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>선 모양 인용은 문단</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>진짜 인용 1<br>진짜 인용 2</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:image {\"id\":1001,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1001.jpg\" alt=\"흐린 &amp; 사진\" class=\"wp-image-1001\"/><figcaption class=\"wp-element-caption\">흐린 &amp; 사진</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>사진 설명</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1002,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1002.jpg\" alt=\"\" class=\"wp-image-1002\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1003,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1003.jpg\" alt=\"type 두 번·빈 조각\" class=\"wp-image-1003\"/><figcaption class=\"wp-element-caption\">type 두 번·빈 조각</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1004,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1004.jpg\" alt=\"홑따옴표 alt\" class=\"wp-image-1004\"/><figcaption class=\"wp-element-caption\">홑따옴표 alt</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>스크립트<br>마지막 굵게 문단</p>\n<!-- /wp:paragraph -->",
+      "renderedNoMedia": "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">1. 첫 줄 둘째 줄</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>A&amp;B &lt;태그&gt; AB &quot;따옴표&quot; &#039;홑&#039; 공백 전각 줄바꿈<br>둘째 줄<br>셋째 줄</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>새 문단 &amp;unknown; &amp;#0; &amp;#x110000;</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>선 모양 인용은 문단</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>진짜 인용 1<br>진짜 인용 2</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>사진 설명</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>스크립트<br>마지막 굵게 문단</p>\n<!-- /wp:paragraph -->"
+    }
+  ]
+}

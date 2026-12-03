@@ -38,6 +38,8 @@ export const ALLOWED_SPECIALIST = ['응급의학과 전문의'];
 const GAP_SPAN = 8;
 const TAIL_SPAN = 12;
 const SENTENCE_ENDS = ['.', '!', '?', '\n'];
+/** 마디를 끊는 말(부정 꼬리를 찾는 범위를 여기서 자른다). PHP 쪽 CLAUSE_BREAKS 와 같은 값·같은 순서. */
+const CLAUSE_BREAKS = ['지만', '으나', '는데', ','];
 const STOPS = ['.', '!', '?', '\n', ',', '·', '|', '(', ')', '/'];
 
 const chars = (s: string): string[] => Array.from(s);
@@ -85,7 +87,12 @@ export function adHits(text: string): AdHit[] {
       // ⑥ 부정 꼬리
       let stop = Math.min(t.length, end + TAIL_SPAN);
       for (let j = end; j < stop; j++) if (SENTENCE_ENDS.includes(t[j])) stop = j;
-      const tail = t.slice(end, stop).join('');
+      let tail = t.slice(end, stop).join('');
+      // 부정 꼬리는 같은 마디 안에서만 본다 — "최고지만 과장하지 않습니다"처럼 뒤 마디의 부정이 앞 낱말을 풀어 주지 않게(교차 검증 2차).
+      for (const b of CLAUSE_BREAKS) {
+        const at = tail.indexOf(b);
+        if (at >= 0) tail = tail.slice(0, at);
+      }
       if (NEGATION_TAILS.some((n) => tail.includes(n))) continue;
       hits.push({ match: t.slice(i, end).join(''), index: i, rule: r.rule });
     }

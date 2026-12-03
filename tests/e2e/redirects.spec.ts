@@ -2,7 +2,7 @@
  * Task 10 — 옛 주소 301(크롤러 눈: 쿠키 없는 요청, 리다이렉트 따라가지 않음).
  *
  * 계획 Task 10 Step 2 E2E(`pnpm fixtures` 상태): config/redirects.csv 모든 행이 301 이고 Location 을 따라가면 200(실제 공개 URL).
- *   + 쿼리 붙은 옛 주소(/sub/….php?…)도 301.
+ *   + 쿼리 붙은 옛 주소(/egffq3z1?… 등)도 301.
  *   + 공개 목적지 규칙: Location = 대상이 공개면 대상, 아니면 그 1차 허브(공개일 때), 아니면 홈.
  *   + 실제 있는 페이지·글은 건드리지 않음(새 주소는 200 그대로).
  * 시드 페이지 상태를 바꾼 시험은 끝에 되돌린다.
@@ -69,7 +69,7 @@ const hubOf = (to: string) => {
 
 test('CSV 모든 행 — 익명 301 · Location 은 같은 사이트 · 따라가면 200 · 공개 목적지 규칙(대상 → 1차 허브 → 홈)', async ({ baseURL }) => {
   const origin = new URL(baseURL!).origin;
-  expect(ROWS.length).toBe(30);
+  expect(ROWS.length).toBe(20);
   const bad: string[] = [];
   const seen: string[] = [];
   const direct = new Map<string, number>();
@@ -105,11 +105,11 @@ test('CSV 모든 행 — 익명 301 · Location 은 같은 사이트 · 따라�
 
 test('쿼리 붙은 옛 주소도 301(글 번호·쪽 번호·추적 쿼리·쿼리 여러 개)', async ({ baseURL }) => {
   const cases: [string, string][] = [
-    ['/sub/column.php?idx=12', '/columns/'],
-    ['/sub/column_list.php?page=2', '/columns/'],
-    ['/sub/spine/hl_01.php?utm_source=naver', '/spine/lumbar-disc/'],
-    ['/sub/introduce.php?a=1&b=2', '/about/'],
-    ['/sub/injection/general_01.php?ptype=view&idx=5566', '/injection/manual-therapy/'],
+    ['/blog?page=2', '/columns/'],
+    ['/blog/brand-blog-first-post?idx=12', '/columns/'],
+    ['/egffq3z1?utm_source=naver', '/injection/c-arm-nerve-block/'],
+    ['/profile?a=1&b=2', '/about/doctors/park-kwangho/'],
+    ['/2fw4zvhl?ptype=view&idx=5566', '/injection/manual-therapy/'],
   ];
   for (const [from, to] of cases) {
     const res = await raw(baseURL!, from);
@@ -127,12 +127,18 @@ test('실제 있는 페이지·글·목록은 건드리지 않음 · 표에 없�
   for (const p of ['/', '/spine/', '/joint/frozen-shoulder/', '/notices/', '/guide/hours/', post]) {
     expect((await raw(baseURL!, p)).status, p).toBe(200);
   }
-  expect((await raw(baseURL!, '/sub/no_such_page.php')).status).toBe(404);
-  expect((await raw(baseURL!, '/sub/spine/hl_99.php')).status).toBe(404);
+  expect((await raw(baseURL!, '/blog/no-such-post')).status).toBe(404);
+  expect((await raw(baseURL!, '/egffq3z9')).status).toBe(404);
+  // 옛 사이트와 같은 주소를 새 허브가 그대로 받는다(301 표에 없음) — 끝 슬래시만 붙는다.
+  for (const kept of ['/spine', '/joint', '/injection']) {
+    const res = await raw(baseURL!, kept);
+    expect(res.status, kept).toBe(301);
+    expect(new URL(res.location, baseURL).pathname, kept).toBe(`${kept}/`);
+  }
 });
 
 test('공개 목적지 규칙(실제 응답) — 대상을 비공개로 바꾸면 301 이 1차 허브로, 되돌리면 대상으로', async ({ baseURL }) => {
-  const found = await restGet(admin, `/aju/v1/pages/by-path?path=${encodeURIComponent('joint/frozen-shoulder')}`);
+  const found = await restGet(admin, `/aju/v1/pages/by-path?path=${encodeURIComponent('injection/c-arm-nerve-block')}`);
   expect(found.status).toBe(200);
   const id = Number(found.body.id);
   expect(String(found.body.status)).toBe('publish');
@@ -144,10 +150,10 @@ test('공개 목적지 규칙(실제 응답) — 대상을 비공개로 바꾸�
   };
   try {
     expect((await restPost(admin, `/wp/v2/pages/${id}`, { status: 'private' })).status).toBe(200);
-    expect(await loc('/sub/orthodontics/orthodontics_01.php')).toBe('/joint/');
-    expect((await raw(baseURL!, '/joint/')).status).toBe(200);
+    expect(await loc('/egffq3z1')).toBe('/injection/');
+    expect((await raw(baseURL!, '/injection/')).status).toBe(200);
   } finally {
     expect((await restPost(admin, `/wp/v2/pages/${id}`, { status: 'publish' })).status).toBe(200);
   }
-  expect(await loc('/sub/orthodontics/orthodontics_01.php')).toBe('/joint/frozen-shoulder/');
+  expect(await loc('/egffq3z1')).toBe('/injection/c-arm-nerve-block/');
 });

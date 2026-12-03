@@ -95,7 +95,7 @@ docs/{runbook-cafe24,manuscript-review-notes,ported-tests}.md
 
 **Files:** `content/sitemap.json`, `aju-core/config/redirects.csv`, `src/Nav.php`·`Routes.php`·`Redirects.php`(허브 목록·게시판 소속), `tests/unit/redirects-csv.test.ts`, `aju-core/tests/{nav,routes,redirects}.test.php`
 
-- [ ] **Step 1:** `sitemap.json` — 설계서 §4 의 phase 1 고정 페이지 27개(허브 6·사실 쪽 7·진료 14 — 여기에 `/consult/`·`/notices/`·`/columns/`·홈을 더하면 31주소) + phase 2 5개, `kind`(hub·clinic·entity·info·guide), `legacy`.
+- [ ] **Step 1:** `sitemap.json` — 설계서 §4 의 phase 1 고정 페이지 28개(허브 6·사실 쪽 7·진료 14·가이드 1 — 여기에 `/consult/`·`/notices/`·`/columns/`·홈을 더하면 32주소) + phase 2 5개, `kind`(hub·clinic·entity·info·guide), `legacy`.
 - [ ] **Step 2:** `redirects.csv` — `/profile`→`/about/doctors/park-kwangho/`, `/egffq3z1`→`/injection/c-arm-nerve-block/`, `/2fw4zvhl`→`/injection/manual-therapy/`, `/70vjeqoe`→`/about/equipment/`, `/9vwds7us`→`/guide/fees/`, `/15d4k7lc`→`/guide/hours/`, `/blog`·`/blog/블로그`·견본 글 9개→`/columns/`, `/price`→`/guide/fees/`, `/location`→`/guide/hours/`, `/news`→`/notices/`. 시험: 각 행 301 + 도착 쪽 제목, `/spine/`·`/joint/`·`/injection/` 은 200.
 - [ ] **Step 3:** Commit `feat(nav): 사이트맵 31주소·허브 6개·옛 주소 301`
 
@@ -152,7 +152,7 @@ docs/{runbook-cafe24,manuscript-review-notes,ported-tests}.md
 
 ## 자체 점검 (작성자)
 
-- 설계서 §4 의 주소 31개(홈 포함)가 Task 4·6·7·8 에 모두 있다(홈 1 — Task 6 · 허브 6 · 사실 쪽 6 + 처리방침 1 — Task 7·8 · 진료 14 · 상담 1 · 게시판 2).
+- 설계서 §4 의 주소 32개(홈 포함 — 교차 검증 뒤 T3 가이드 `guide/first-visit` 1쪽을 더함)가 Task 4·6·7·8 에 모두 있다(홈 1 — Task 6 · 허브 6 · 사실 쪽 6 + 처리방침 1 — Task 7·8 · 진료 14 · 상담 1 · 게시판 2).
 - 설계서 §6A 의 이 병원 고유 규칙(진료과 표방·전문의 1개·재생)이 Task 2 시험 문장에 있다.
-- 병원 질문은 Q3(심평원에 없는 비급여 22항목) 하나만 남았다 — 기본값이 Task 3 에 있다.
+- 병원 질문은 Q3(심평원에 없는 비급여 25항목) 하나만 남았다 — 기본값이 Task 3 에 있다.
 - 운영 쓰기·결제가 필요한 단계는 없다.

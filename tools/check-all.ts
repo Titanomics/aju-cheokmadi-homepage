@@ -31,9 +31,24 @@ export function summarizeSteps(steps: StepResult[]): { text: string; exitCode: n
   return { text: lines.join('\n'), exitCode: ok ? 0 : 1 };
 }
 
+/**
+ * 하위 단계를 돌릴 pnpm 명령 — [실행 파일, 앞에 붙일 인자]. pnpm 스크립트 안에서는 npm_execpath 가 지금 실행 중인 pnpm 이다
+ * (pnpm 12 = pnpm-native.exe 같은 실행 파일, 예전 판 = pnpm.cjs). 실행 파일이면 그대로, .js 면 `node <그 경로>` 로, 없으면 PATH 의 pnpm.
+ * `corepack pnpm check:all` 처럼 pnpm 이 PATH 에 없는 PC 에서도 하위 단계가 돈다.
+ */
+export function pnpmCommand(env: NodeJS.ProcessEnv, node: string = process.execPath): [string, string[]] {
+  const exec = env.npm_execpath?.trim() ?? '';
+  if (!/(^|[\\/])pnpm[^\\/]*$/i.test(exec)) return ['pnpm', []];
+  return /\.[cm]?js$/i.test(exec) ? [node, [exec]] : [exec, []];
+}
+
+/** shell 로 실행할 때(Windows) 공백이 든 경로를 한 인자로 지키게 따옴표로 감싼다. */
+export const shellQuote = (arg: string): string => (/[\s&()^]/.test(arg) && !/^".*"$/.test(arg) ? `"${arg}"` : arg);
+
 function run(cmd: string, args: string[], env: NodeJS.ProcessEnv): Promise<number> {
   return new Promise((done) => {
-    const child = spawn(cmd, args, { cwd: ROOT, env, stdio: 'inherit', shell: process.platform === 'win32' });
+    const shell = process.platform === 'win32';
+    const child = spawn(shell ? shellQuote(cmd) : cmd, shell ? args.map(shellQuote) : args, { cwd: ROOT, env, stdio: 'inherit', shell });
     child.once('exit', (code) => done(code ?? 1));
     child.once('error', () => done(1));
   });
@@ -59,7 +74,11 @@ async function main(): Promise<number> {
     return ok;
   };
   const skip = (name: string, note: string) => steps.push({ name, ok: null, seconds: 0, note });
-  const pnpm = (...args: string[]) => async () => (await run('pnpm', args, env)) === 0;
+  // pnpm 이 PATH 에 없는 PC(`corepack pnpm check:all` 로 실행)에서도 돌게, 지금 이 스크립트를 실행한 pnpm(npm_execpath)을 그대로 쓴다.
+  const pnpm = (...args: string[]) => async () => {
+    const [cmd, pre] = pnpmCommand(process.env);
+    return (await run(cmd, [...pre, ...args], env)) === 0;
+  };
 
   await step('단위 시험(pnpm test)', pnpm('test'));
   await step('배포 zip(pnpm build-zip)', pnpm('build-zip'));

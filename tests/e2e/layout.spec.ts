@@ -12,7 +12,7 @@ const RUN = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}
 const SITEMAP = JSON.parse(readFileSync(new URL('../../content/sitemap.json', import.meta.url), 'utf8')) as {
   pages: { path: string; title: string; parent: string | null; kind: string; menu_order: number }[];
 };
-const T2 = 'injection/manual-therapy';
+const T2 = 'injection/c-arm-nerve-block';
 const WIDTHS = [390, 768, 1024, 1440];
 
 // Playground 는 요청이 느리다(페이지 하나 만들기·화면 하나 열기에 수 초) → 시험마다 넉넉히.
@@ -170,10 +170,10 @@ test('1440 — 1차 메뉴에 마우스를 올리면 전폭 메가메뉴(허브 
     const panel = page.locator('.aju-mega');
     const firstSub = gnb.locator('.aju-gnb__sub').first();
     await expect(firstSub).toBeHidden();
-    await top.nth(6).hover();
+    await top.nth(4).hover(); // 비수술치료(허브 6개 가운데 다섯째)
     await expect(panel).toBeVisible();
     await expect(firstSub).toBeVisible();
-    await expect(gnb.getByRole('link', { name: '사랑니 발치', exact: true })).toBeVisible();
+    await expect(gnb.getByRole('link', { name: 'C-arm 유도 신경차단술', exact: true })).toBeVisible();
     const box = await panel.boundingBox();
     const vw = await page.evaluate(() => document.documentElement.clientWidth);
     expect(box && Math.round(box.x) <= 0 && Math.round(box.x + box.width) >= vw, `전폭 ${JSON.stringify(box)} / ${vw}`).toBe(true);
@@ -198,7 +198,7 @@ test('390 — 메뉴 버튼 한 번으로 드로어가 열리고 2차 메뉴 칩
     await drawer.locator('summary').click();
     await expect(drawer.locator('.aju-drawer__hub')).toHaveCount(SITEMAP.pages.filter((p) => p.kind === 'hub').length);
     // 공지사항·원장 칼럼은 목적지(Task 9 목록 주소)가 열리기 전엔 메뉴에 없다(수정 1 R03) — 열린 고정 항목 상담만.
-    for (const name of ['진료시간·오시는 길·주차', '사랑니 발치', '상담·예약 안내']) {
+    for (const name of ['진료시간·오시는 길·주차', 'C-arm 유도 신경차단술', '상담·예약 안내']) {
       await expect(drawer.locator('.aju-drawer__chips').getByRole('link', { name, exact: true }), name).toBeVisible();
     }
     const n = await chips.count();
@@ -320,7 +320,7 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
   try {
     const res = await page.goto(`/${T2}/`);
     expect(res?.status()).toBe(200);
-    await expect(page.locator('.aju-subvisual')).toContainText('일반진료');
+    await expect(page.locator('.aju-subvisual')).toContainText('비수술치료');
     expect(await page.locator('.aju-subvisual h1').count(), '서브 비주얼은 H1 아님').toBe(0);
     await expect(page.locator('h1')).toHaveCount(1);
 
@@ -329,19 +329,19 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
     const crumbLinks = await crumbs.locator('a').evaluateAll((as) => as.map((a) => [a.textContent!.trim(), new URL((a as HTMLAnchorElement).href).pathname]));
     expect(crumbLinks).toEqual([
       ['홈', '/'],
-      ['일반진료', '/injection/'],
+      ['비수술치료', '/injection/'],
     ]);
-    await expect(crumbs.locator('[aria-current="page"]')).toHaveText('사랑니 발치');
+    await expect(crumbs.locator('[aria-current="page"]')).toHaveText('C-arm 유도 신경차단술');
 
     const tabs = page.locator('nav.aju-tabs');
     const tabHrefs = await tabs.locator('a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
     expect(tabHrefs).toEqual(expect.arrayContaining([`/${T2}/`, '/injection/eswt/', '/injection/prolotherapy/']));
-    await expect(tabs.locator('a[aria-current="page"]')).toHaveText('사랑니 발치');
+    await expect(tabs.locator('a[aria-current="page"]')).toHaveText('C-arm 유도 신경차단술');
 
-    // 사랑니 발치는 일반진료의 첫 쪽 — 이전은 없고 다음 = 턱관절 치료(메뉴 순서).
+    // C-arm 유도 신경차단술는 비수술치료의 첫 쪽 — 이전은 없고 다음 = 초음파 유도 주사·시술(메뉴 순서).
     const pn = page.locator('nav.aju-prevnext');
-    expect(path(await pn.locator('a[rel="next"]').getAttribute('href'))).toBe('/injection/eswt/');
-    await expect(pn.locator('a[rel="next"]')).toHaveText(/^\s*다음\s*턱관절 치료\s*$/);
+    expect(path(await pn.locator('a[rel="next"]').getAttribute('href'))).toBe('/injection/ultrasound-guided/');
+    await expect(pn.locator('a[rel="next"]')).toHaveText(/^\s*다음\s*초음파 유도 주사·시술\s*$/);
 
     // 관련 페이지(템플릿 — 수정 3): 같은 1차 허브(성장)의 게시된 하위 메뉴 순서 앞 3개, 자기 제외.
     const related = await page.locator('section.aju-related a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
@@ -366,8 +366,8 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
   const list = graph.find((n) => n['@type'] === 'BreadcrumbList');
   expect(list.itemListElement.map((i: any) => [i.item.name, new URL(i.item['@id']).pathname])).toEqual([
     ['홈', '/'],
-    ['일반진료', '/injection/'],
-    ['사랑니 발치', `/${T2}/`],
+    ['비수술치료', '/injection/'],
+    ['C-arm 유도 신경차단술', `/${T2}/`],
   ]);
 });
 
@@ -556,12 +556,12 @@ test('R01 390 드로어 — 열린 동안 뒤쪽(머리 나머지·본문·바�
   }
 });
 
-test('R02 390 T2 — 첫 표시 때 현재 형제 탭(사랑니 발치)이 탭 줄 안에 보이고, 페이지 세로 위치는 움직이지 않는다', async ({ browser, baseURL }) => {
+test('R02 390 T2 — 첫 표시 때 현재 형제 탭(C-arm 유도 신경차단술)이 탭 줄 안에 보이고, 페이지 세로 위치는 움직이지 않는다', async ({ browser, baseURL }) => {
   const page = await open(browser, baseURL!, 390);
   try {
     await page.goto(`/${T2}/`);
     const tabs = page.locator('nav.aju-tabs');
-    await expect(tabs.locator('a[aria-current="page"]')).toHaveText('사랑니 발치');
+    await expect(tabs.locator('a[aria-current="page"]')).toHaveText('C-arm 유도 신경차단술');
     const where = () =>
       page.evaluate(() => {
         const nav = document.querySelector('nav.aju-tabs')!.getBoundingClientRect();
@@ -618,7 +618,7 @@ test('R03 — 목적지가 없는(게시 글 0건) 원장 칼럼(/columns/) 링�
   }
 });
 
-test('R04 — 일반진료 허브가 초안이면 T2 화면 브레드크럼과 JSON-LD BreadcrumbList 가 같은 항목(이름·주소·순서) — 비공개 허브는 양쪽에서 생략', async ({ browser, baseURL }) => {
+test('R04 — 비수술치료 허브가 초안이면 T2 화면 브레드크럼과 JSON-LD BreadcrumbList 가 같은 항목(이름·주소·순서) — 비공개 허브는 양쪽에서 생략', async ({ browser, baseURL }) => {
   const growth = await ensurePage(admin, 'injection');
   const t2 = await ensurePage(admin, T2);
   try {
@@ -644,7 +644,7 @@ test('R04 — 일반진료 허브가 초안이면 T2 화면 브레드크럼과 J
     expect(screen, '화면 = JSON-LD').toEqual(ld);
     expect(screen).toEqual([
       ['홈', '/'],
-      ['사랑니 발치', `/${T2}/`],
+      ['C-arm 유도 신경차단술', `/${T2}/`],
     ]);
   } finally {
     await restPost(admin, `/wp/v2/pages/${growth.id}`, { status: 'publish' });

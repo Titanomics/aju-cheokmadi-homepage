@@ -15,7 +15,9 @@ final class AdRules {
 	private const GAP_SPAN  = 8;
 	private const TAIL_SPAN = 12;
 	private const SENTENCE_ENDS = array( '.', '!', '?', "\n" );
-	private const STOPS     = array( '.', '!', '?', "\n", ',', '·', '|', '(', ')', '/' );
+	/** 마디를 끊는 말(부정 꼬리를 찾는 범위를 여기서 자른다). TypeScript 쪽 CLAUSE_BREAKS 와 같은 값·같은 순서. */
+	private const CLAUSE_BREAKS = array( '지만', '으나', '는데', ',' );
+	private const STOPS    = array( '.', '!', '?', "\n", ',', '·', '|', '(', ')', '/' );
 
 	/** @var array{negationTails: list<string>, banned: list<array<string, mixed>>}|null */
 	private static ?array $data = null;
@@ -149,6 +151,13 @@ final class AdRules {
 					}
 				}
 				$tail = implode( '', array_slice( $t, $end, $stop - $end ) );
+				// 부정 꼬리는 같은 마디 안에서만 본다 — "최고지만 과장하지 않습니다"처럼 뒤 마디의 부정이 앞 낱말을 풀어 주지 않게(교차 검증 2차).
+				foreach ( self::CLAUSE_BREAKS as $break ) {
+					$at = mb_strpos( $tail, $break, 0, 'UTF-8' );
+					if ( false !== $at ) {
+						$tail = mb_substr( $tail, 0, $at, 'UTF-8' );
+					}
+				}
 				foreach ( $data['negationTails'] as $neg ) {
 					if ( str_contains( $tail, (string) $neg ) ) {
 						continue 2;

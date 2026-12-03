@@ -39,8 +39,11 @@ test('홈 — 사이트 이름·MedicalClinic 구조화 데이터·원장 1명·
   expect(ld).toContain('031-615-4555');
   expect(ld).toContain('평남로 941');
   expect(ld).toContain('070-7585-4555');
-  expect(ld, '진료과를 병원 분야로 선언하지 않는다(전문의 과목은 응급의학과뿐)').not.toContain('medicalSpecialty');
-  expect(ld, '빈 우편번호는 내지 않는다').not.toContain('"postalCode"');
+  const nodes = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => (JSON.parse(m[1])['@graph'] ?? [JSON.parse(m[1])]) as Record<string, unknown>[]);
+  const clinic = nodes.find((n) => n['@type'] === 'MedicalClinic')!;
+  expect(clinic, '병원 노드').toBeTruthy();
+  expect('medicalSpecialty' in clinic, '병원 노드에 진료과 선언 없음(전문의 과목은 응급의학과뿐 — 원장 Person 의 전문 과목은 원장 쪽 구조화 데이터)').toBe(false);
+  expect('postalCode' in (clinic.address as object), '빈 우편번호는 내지 않는다').toBe(false);
   expect((html.match(/aju-doctor__name[" ]/g) ?? []).length, '원장 1명').toBe(1);
   expect(html).toContain('박광호');
   expect(visible(html), '병원 정의 문장').toContain('아주척마디의원은 경기도 평택시 비전동에 있는 척추·관절 통증을 진료하는 의원입니다.');

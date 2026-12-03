@@ -165,5 +165,28 @@
   "Yeti",
   "Googlebot"
  ],
- "llmsTxtBytes": 0
+ "llmsTxtBytes": 0,
+ "oldSitemap": [
+  "/",
+  "/profile",
+  "/spine",
+  "/joint",
+  "/injection",
+  "/egffq3z1",
+  "/2fw4zvhl",
+  "/70vjeqoe",
+  "/9vwds7us",
+  "/15d4k7lc",
+  "/blog",
+  "/blog/블로그",
+  "/blog/brand-blog-first-post",
+  "/blog/what-makes-people-read-to-the-end",
+  "/blog/flow-before-sentences",
+  "/blog/how-good-titles-attract-attention",
+  "/blog/how-to-work-when-you-cant-focus",
+  "/blog/when-to-update-published-posts",
+  "/blog/how-to-start-the-first-sentence",
+  "/blog/rhythm-of-a-consistent-blog",
+  "/blog/can-short-posts-be-good-content"
+ ]
 }

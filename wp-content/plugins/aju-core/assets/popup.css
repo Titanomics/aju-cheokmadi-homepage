@@ -67,8 +67,8 @@
 	font-size: 1rem;
 	font-weight: 700;
 	line-height: 1.4;
-	color: var(--aju-navy, #153b7a);
-	background: var(--aju-tint, #f0f9fd);
+	color: var(--aju-navy, #142C52);
+	background: var(--aju-tint, #EEF5F6);
 	border-bottom: 1px solid var(--aju-line, #e5e0d6);
 	word-break: keep-all;
 	overflow-wrap: anywhere;
@@ -107,7 +107,7 @@
 
 .aju-popup__more a {
 	font-weight: 700;
-	color: var(--aju-navy, #153b7a);
+	color: var(--aju-navy, #142C52);
 }
 
 .aju-popup__actions {
@@ -133,7 +133,7 @@
 
 .aju-popup__actions .aju-popup__close {
 	color: #fff;
-	background: var(--aju-navy, #153b7a);
+	background: var(--aju-navy, #142C52);
 }
 
 .aju-popup__actions button:hover {
@@ -143,7 +143,7 @@
 .aju-popup__actions button:focus-visible,
 .aju-popup__media:focus-visible,
 .aju-popup__more a:focus-visible {
-	outline: 3px solid var(--aju-sky-ink, #0074a6);
+	outline: 3px solid var(--aju-sky, #288491);
 	outline-offset: -3px;
 }
 

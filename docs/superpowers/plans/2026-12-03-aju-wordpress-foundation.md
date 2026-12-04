@@ -111,7 +111,7 @@ docs/{runbook-cafe24,manuscript-review-notes,ported-tests}.md
 
 **Files:** `themes/aju/theme.json`·`assets/css/site.css`(색 토큰), `assets/img/**`(approved 만), `assets/img/brand/logo.svg`·`og.png`, `patterns/home-*.php`·`entity-*.php`, `inc/class-blocks.php`(홈 고민 6칸·클리닉 카드·둘러보기·장비 카드), `parts/*.html`
 
-- [ ] **Step 1:** 색 남색 `#142C52`·청록 `#288591`. 로고 SVG(심벌 도형 + 글자). 복사해 온 이미지 0, approved 22파일(사진·로고 21 + 공유 그림 1) 중 쓰는 것만 복사 → `tests/unit/leak.test.ts` 의 해시 대조 PASS.
+- [ ] **Step 1:** 색 남색 `#142C52`·청록 `#288491`. 로고 SVG(심벌 도형 + 글자). 복사해 온 이미지 0, approved 22파일(사진·로고 21 + 공유 그림 1) 중 쓰는 것만 복사 → `tests/unit/leak.test.ts` 의 해시 대조 PASS.
 - [ ] **Step 2:** 홈(T1): 히어로 문구·고민 6칸·철학 3가지·의료진 1명·클리닉 카드 3·둘러보기·오시는 길. 문구는 §6A 검사 통과(`tests/unit/templates-copy.test.ts`).
 - [ ] **Step 3:** Commit `feat(theme): 아주척마디의원 색·로고·홈·사진`
 

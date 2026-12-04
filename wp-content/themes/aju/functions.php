@@ -2,7 +2,7 @@
 /**
  * aju 자식 테마(부모 Twenty Twenty-Five) — Task 7 공통 틀·홈(T1)·진료 상세(T2).
  *
- * 디자인(설계서 §7): 로고 원본 주조색(네이비 #153B7A·스카이 #009FE3 — theme.json 팔레트, 근거 docs/design/colors.md),
+ * 디자인(설계서 §7): 로고 원본 주조색(남색 #142C52·청록 #288491 — theme.json 팔레트, 근거 analysis/aju/content/photo-inventory.md),
  * 바탕 흰색·웜 아이보리, 코드로 그린 선 아이콘, 병원 원본 사진만(assets/img — 목록 docs/design/photos.md).
  * 배제: 블랙·골드·화보 톤, 가격·이벤트 압박 카드, 스크롤에 따라 흐려지는 애니메이션, 고정폭.
  *

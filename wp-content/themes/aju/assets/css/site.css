@@ -1,6 +1,7 @@
 /*
  * 아주척마디의원 자식 테마 화면 — Task 7 공통 틀·홈(T1)·진료 상세(T2).
- * 색 = 로고 원본 추출값(theme.json 팔레트, docs/design/colors.md). 스카이 #5FB3BC 는 흰 바탕 2.97:1 → 글자에 쓰지 않고 장식(띠·밑줄·점)에만.
+ * 색 = 로고 원본 실측 #288491(theme.json 팔레트, analysis/aju/content/photo-inventory.md). 흰 바탕 4.38:1이므로 장식·심벌에 사용.
+ * 글자만 #257A86(흰색 4.99:1·틴트 #EEF5F6 4.52:1). 옅은 청록은 로고색과 흰색을 섞은 값(2026-12-04).
  * 폭: 고정 width·min-width 없음(max-width 만), 390~1440 에서 가로 넘침 없음(tests/e2e/layout.spec.ts).
  * 움직임: 스크롤에 따라 글이 흐려지는 효과 없음. 메뉴 전환만 짧게, prefers-reduced-motion 이면 끈다.
  * 구간: 모바일 하단 4분할 바 < 1280px ≤ PC 우측 퀵바 · 모바일 드로어 < 1200px ≤ PC 메가메뉴.
@@ -9,16 +10,16 @@
 :root {
 	--aju-navy: var(--wp--preset--color--navy, #142C52);
 	--aju-navy-deep: #0F2342;
-	--aju-sky: var(--wp--preset--color--sky, #5FB3BC);
-	--aju-sky-ink: var(--wp--preset--color--sky-ink, #1E6F7A);
-	--aju-tint: var(--wp--preset--color--sky-tint, #EFF7F8);
+	--aju-sky: var(--wp--preset--color--sky, #288491);
+	--aju-sky-ink: var(--wp--preset--color--sky-ink, #257A86);
+	--aju-tint: var(--wp--preset--color--sky-tint, #EEF5F6);
 	--aju-ink: var(--wp--preset--color--ink, #2A2726);
 	--aju-muted: var(--wp--preset--color--muted, #6d6d6d);
 	--aju-ivory: var(--wp--preset--color--ivory, #faf7f2);
 	--aju-line: var(--wp--preset--color--line, #e5e0d6);
 	--aju-line-strong: var(--wp--preset--color--line-strong, #8a8378);
-	--aju-on-navy: #D6E6EA;
-	--aju-on-navy-soft: #A9CBD1;
+	--aju-on-navy: #D4E6E9; /* 로고 청록 20% + 흰색 80% */
+	--aju-on-navy-soft: #A9CED3; /* 로고 청록 40% + 흰색 60% */
 	--aju-gutter: 16px;
 	--aju-max: 1120px;
 	--aju-header-max: 1320px;
@@ -628,7 +629,7 @@ html:has(.aju-drawer[open]) {
 	min-height: 44px;
 	max-width: 100%;
 	padding: 10px 16px;
-	border: 1px solid rgba(0, 159, 227, 0.4);
+	border: 1px solid rgba(40, 132, 145, 0.4);
 	border-radius: 999px;
 	background: var(--aju-tint);
 	color: var(--aju-navy);
@@ -1144,7 +1145,7 @@ body .aju-section__inner > * {
 .aju-concerns > li.is-featured .aju-concern {
 	grid-template-columns: 64px minmax(0, 1fr) 20px;
 	padding: 22px 24px;
-	border-color: rgba(0, 159, 227, 0.45);
+	border-color: rgba(40, 132, 145, 0.45);
 	background: var(--aju-tint);
 }
 
@@ -1258,7 +1259,7 @@ body .aju-hours-today > * {
 
 .aju-hours-today {
 	padding: 24px;
-	border: 1px solid #cdebf8;
+	border: 1px solid #C9E0E4; /* 로고 청록 25% + 흰색 75% */
 	border-radius: 20px;
 	background: #fff;
 }
@@ -1315,7 +1316,7 @@ body .aju-hours-today > * {
 	width: 38%;
 	font-weight: 700;
 	color: var(--aju-navy);
-	background: #fbfdfe;
+	background: #FBFDFD; /* 로고 청록 2% + 흰색 98% */
 }
 
 .aju-hours-exceptions {
@@ -1637,7 +1638,7 @@ body .aju-doctor__text > * {
 .aju-location dt .aju-icon {
 	width: 20px;
 	height: 20px;
-	color: var(--aju-sky-ink);
+	color: var(--aju-sky);
 }
 
 .aju-location dd {
@@ -1660,7 +1661,7 @@ body .aju-doctor__text > * {
 
 .aju-subvisual {
 	background-color: var(--aju-navy);
-	background-image: radial-gradient(circle at 88% 30%, rgba(0, 159, 227, 0.38) 0, rgba(0, 159, 227, 0) 38%);
+	background-image: radial-gradient(circle at 88% 30%, rgba(40, 132, 145, 0.38) 0, rgba(40, 132, 145, 0) 38%);
 	color: #fff;
 }
 
@@ -2001,7 +2002,7 @@ body .aju-sec > * {
 }
 
 .aju-faq[open] {
-	border-color: rgba(0, 159, 227, 0.45);
+	border-color: rgba(40, 132, 145, 0.45);
 }
 
 .aju-faq__summary {
@@ -2037,7 +2038,7 @@ body .aju-sec > * {
 }
 
 .aju-faq__summary:focus-visible {
-	outline: 3px solid var(--aju-sky-ink);
+	outline: 3px solid var(--aju-sky);
 	outline-offset: 2px;
 }
 
